@@ -2,12 +2,6 @@ import { errorResponse } from "@/lib/api-error"
 import { requireRole } from "@/lib/tenant"
 import { NextResponse } from "next/server"
 
-/**
- * GET /api/admin/leave-policies
- * 
- * Returns all leave policies.
- * Requires admin or HR authentication.
- */
 export async function GET() {
   try {
     await requireRole("OWNER", "HR_ADMIN")
@@ -73,12 +67,6 @@ export async function GET() {
   }
 }
 
-/**
- * POST /api/admin/leave-policies
- * 
- * Creates a new leave policy.
- * Requires admin authentication.
- */
 export async function POST(request: Request) {
   try {
     await requireRole("OWNER")

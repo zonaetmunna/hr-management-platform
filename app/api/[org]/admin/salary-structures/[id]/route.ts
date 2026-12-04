@@ -67,12 +67,6 @@ const salaryStructures = [
   }
 ];
 
-/**
- * GET /api/admin/salary-structures/[id]
- * 
- * Returns a specific salary structure by ID.
- * Requires admin or HR authentication.
- */
 export async function GET(
   _request: Request,
   { params }: { params: { id: string } }
@@ -94,12 +88,6 @@ export async function GET(
   }
 }
 
-/**
- * PUT /api/admin/salary-structures/[id]
- * 
- * Updates a salary structure.
- * Requires admin authentication.
- */
 export async function PUT(
   request: Request,
   { params }: { params: { id: string } }
@@ -141,12 +129,6 @@ export async function PUT(
   }
 }
 
-/**
- * DELETE /api/admin/salary-structures/[id]
- * 
- * Deletes a salary structure.
- * Requires admin authentication.
- */
 export async function DELETE(
   _request: Request,
   { params }: { params: { id: string } }

@@ -4,6 +4,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { BellRing, Calendar, Info } from "lucide-react"
 import React from "react"
+import { formatDate } from "@/lib/format"
 
 /**
  * Employee Announcements Page
@@ -120,11 +121,6 @@ function AnnouncementCard({ announcement }: { announcement: any }) {
   const icon = announcement.isImportant ? Info : 
               announcement.category === "Events" ? Calendar : BellRing
   
-  const formatDate = (dateString: string) => {
-    const date = new Date(dateString)
-    return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
-  }
-
   return (
     <Card>
       <CardHeader className="pb-2">

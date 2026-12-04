@@ -20,6 +20,6 @@
 | Send invite emails | planned | `server/invites/invite-service.ts` |
 | Managers only approve leave for their own department | planned | `server/leaves/leave-service.ts` |
 | Move job fields (position, department) from `User` to `Membership` | planned | `prisma/schema.prisma` |
-| Split the older route files (300-450 lines) into route + service | planned | `app/api/[org]/employee`, `app/api/[org]/hr` |
+| Split the older route files (300-450 lines) into route + service | done | `app/api/[org]/employee`, `app/api/[org]/hr`, `server/` |
 | Leave balances from real policies instead of fixed numbers | planned | `app/api/[org]/employee/leaves` |
 | Audit log for role changes and invites | planned | new `server/audit/` |

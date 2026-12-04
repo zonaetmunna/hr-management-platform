@@ -1,397 +1,55 @@
 import { errorResponse } from "@/lib/api-error"
 import { requireRole } from "@/lib/tenant"
+import { payrollFilterSchema, payslipSchema, type PayslipUpdate } from "@/server/payroll/payroll-schema"
+import { createPayslip, listPayroll, updatePayslip } from "@/server/payroll/payroll-service"
 import { NextResponse } from "next/server"
-import * as z from "zod"
 
-// Payroll filter schema
-const payrollFilterSchema = z.object({
-  userId: z.string().optional(),
-  department: z.string().optional(),
-  month: z.string().transform(val => parseInt(val, 10)).optional(),
-  year: z.string().transform(val => parseInt(val, 10)).optional(),
-  status: z.string().optional(),
-  page: z.string().transform(val => parseInt(val, 10)).optional(),
-  limit: z.string().transform(val => parseInt(val, 10)).optional(),
-})
-
-// Payslip schema for validation
-const payslipSchema = z.object({
-  userId: z.string(),
-  month: z.number().min(1).max(12),
-  year: z.number().min(2000).max(2100),
-  basicSalary: z.number().min(0),
-  allowances: z.number().min(0),
-  deductions: z.number().min(0),
-  status: z.enum(["pending", "approved", "paid"]).default("pending")
-})
-
-/**
- * GET /api/hr/payroll
- * 
- * Fetches payslips with filtering options.
- * Requires HR or admin authentication.
- * 
- * @returns {Promise<NextResponse>} List of payslips
- */
 export async function GET(request: Request) {
   try {
-    const { db } = await requireRole("OWNER", "HR_ADMIN")
-
-    // Parse URL and query parameters
-    const url = new URL(request.url)
-    const searchParams = Object.fromEntries(url.searchParams.entries())
-    
-    // Default values - current month and year if not specified
-    const currentDate = new Date()
-    const defaultPage = 1
-    const defaultLimit = 20
-    const defaultMonth = currentDate.getMonth() + 1 // JavaScript months are 0-indexed
-    const defaultYear = currentDate.getFullYear()
-    
-    // Validate query parameters
-    const validationResult = payrollFilterSchema.safeParse(searchParams)
-    
-    if (!validationResult.success) {
+    const tenant = await requireRole("OWNER", "HR_ADMIN")
+    const searchParams = Object.fromEntries(new URL(request.url).searchParams.entries())
+    const parsed = payrollFilterSchema.safeParse(searchParams)
+    if (!parsed.success) {
       return NextResponse.json(
-        { error: "Invalid query parameters", details: validationResult.error.errors },
+        { error: "Invalid query parameters", details: parsed.error.errors },
         { status: 400 }
       )
     }
-    
-    // Extract parameters
-    const { 
-      userId, 
-      department, 
-      month = defaultMonth, 
-      year = defaultYear,
-      status,
-      page = defaultPage, 
-      limit = defaultLimit 
-    } = validationResult.data
-    
-    // Build the where clause for filtering
-    const where: any = {}
-    
-    if (userId) {
-      where.userId = userId
-    }
-    
-    if (department) {
-      where.user = {
-        departmentId: department
-      }
-    }
-    
-    if (month) {
-      where.month = month
-    }
-    
-    if (year) {
-      where.year = year
-    }
-    
-    if (status) {
-      where.status = status
-    }
-    
-    // Get total count for pagination
-    const totalRecords = await db.payslip.count({ where })
-    
-    // Calculate pagination values
-    const skip = (page - 1) * limit
-    const totalPages = Math.ceil(totalRecords / limit)
-    
-    // Fetch payslips
-    const payslips = await db.payslip.findMany({
-      where,
-      include: {
-        user: {
-          select: {
-            id: true,
-            name: true,
-            email: true,
-            position: true,
-            avatar: true,
-            department: {
-              select: {
-                id: true,
-                name: true
-              }
-            }
-          }
-        }
-      },
-      orderBy: [
-        { year: 'desc' },
-        { month: 'desc' }
-      ],
-      skip,
-      take: limit
-    })
-    
-    // Process data for frontend
-    const formattedPayslips = payslips.map(payslip => {
-      // Add initials for avatar fallback
-      const initials = payslip.user.name
-        ? payslip.user.name
-            .split(' ')
-            .map(part => part.charAt(0).toUpperCase())
-            .slice(0, 2)
-            .join('')
-        : ''
-      
-      // Format month name for display
-      const monthNames = [
-        "January", "February", "March", "April", "May", "June",
-        "July", "August", "September", "October", "November", "December"
-      ]
-      const monthName = monthNames[payslip.month - 1]
-      
-      return {
-        ...payslip,
-        monthName,
-        periodLabel: `${monthName} ${payslip.year}`,
-        user: {
-          ...payslip.user,
-          initials
-        }
-      }
-    })
-    
-    // Calculate summary statistics
-    const totalAmount = formattedPayslips.reduce((sum, payslip) => sum + payslip.netSalary, 0)
-    const averageSalary = formattedPayslips.length ? totalAmount / formattedPayslips.length : 0
-    
-    // Construct response with pagination data and summary
-    const response = {
-      payslips: formattedPayslips,
-      summary: {
-        totalAmount,
-        averageSalary,
-        employeeCount: formattedPayslips.length,
-        month,
-        year
-      },
-      pagination: {
-        total: totalRecords,
-        page,
-        limit,
-        totalPages
-      }
-    }
-    
-    return NextResponse.json(response)
+
+    return NextResponse.json(await listPayroll(tenant, parsed.data))
   } catch (error) {
     return errorResponse(error, "Error fetching payroll data:")
   }
 }
 
-/**
- * POST /api/hr/payroll
- * 
- * Creates a new payslip.
- * Requires HR or admin authentication.
- * 
- * @returns {Promise<NextResponse>} Created payslip
- */
 export async function POST(request: Request) {
   try {
-    const { db, organization } = await requireRole("OWNER", "HR_ADMIN")
-
-    // Parse request body
-    const body = await request.json()
-    
-    // Validate body
-    const validationResult = payslipSchema.safeParse(body)
-    
-    if (!validationResult.success) {
+    const tenant = await requireRole("OWNER", "HR_ADMIN")
+    const parsed = payslipSchema.safeParse(await request.json())
+    if (!parsed.success) {
       return NextResponse.json(
-        { error: "Invalid payslip data", details: validationResult.error.errors },
+        { error: "Invalid payslip data", details: parsed.error.errors },
         { status: 400 }
       )
     }
-    
-    const { userId, month, year, basicSalary, allowances, deductions, status } = validationResult.data
-    
-    // Check if user exists
-    const user = await db.user.findUnique({
-      where: { id: userId }
-    })
-    
-    if (!user) {
-      return NextResponse.json(
-        { error: "User not found" },
-        { status: 404 }
-      )
-    }
-    
-    // Check if payslip for this month and year already exists for this user
-    const existingPayslip = await db.payslip.findFirst({
-      where: {
-        userId,
-        month,
-        year
-      }
-    })
-    
-    if (existingPayslip) {
-      return NextResponse.json(
-        { error: "Payslip already exists for this month and year" },
-        { status: 409 }
-      )
-    }
-    
-    // Calculate net salary
-    const netSalary = basicSalary + allowances - deductions
-    
-    // Create the payslip
-    const payslip = await db.payslip.create({
-      data: {
-        organizationId: organization.id,
-        userId,
-        month,
-        year,
-        basicSalary,
-        allowances,
-        deductions,
-        netSalary,
-        status
-      },
-      include: {
-        user: {
-          select: {
-            name: true,
-            email: true,
-            position: true
-          }
-        }
-      }
-    })
-    
-    return NextResponse.json(
-      { 
-        payslip, 
-        message: "Payslip created successfully" 
-      }, 
-      { status: 201 }
-    )
+
+    const payslip = await createPayslip(tenant, parsed.data)
+    return NextResponse.json({ payslip, message: "Payslip created successfully" }, { status: 201 })
   } catch (error) {
     return errorResponse(error, "Error creating payslip:")
   }
 }
 
-/**
- * PUT /api/hr/payroll
- * 
- * Updates a payslip's status or details.
- * Requires HR or admin authentication.
- * 
- * @returns {Promise<NextResponse>} Updated payslip
- */
 export async function PUT(request: Request) {
   try {
-    const { db } = await requireRole("OWNER", "HR_ADMIN")
-
-    // Parse request body
-    const body = await request.json()
-    
-    // Validate the payslip ID
+    const tenant = await requireRole("OWNER", "HR_ADMIN")
+    const body: PayslipUpdate = await request.json()
     if (!body.id) {
-      return NextResponse.json(
-        { error: "Payslip ID is required" },
-        { status: 400 }
-      )
+      return NextResponse.json({ error: "Payslip ID is required" }, { status: 400 })
     }
-    
-    // Check if the payslip exists
-    const existingPayslip = await db.payslip.findUnique({
-      where: { id: body.id }
-    })
-    
-    if (!existingPayslip) {
-      return NextResponse.json(
-        { error: "Payslip not found" },
-        { status: 404 }
-      )
-    }
-    
-    // Prepare update data
-    const updateData: any = {}
-    
-    // We'll only allow updating certain fields
-    if (body.basicSalary !== undefined) {
-      updateData.basicSalary = body.basicSalary
-    }
-    
-    if (body.allowances !== undefined) {
-      updateData.allowances = body.allowances
-    }
-    
-    if (body.deductions !== undefined) {
-      updateData.deductions = body.deductions
-    }
-    
-    if (body.status !== undefined) {
-      // Validate status
-      if (!["pending", "approved", "paid"].includes(body.status)) {
-        return NextResponse.json(
-          { error: "Invalid status. Must be one of: pending, approved, paid" },
-          { status: 400 }
-        )
-      }
-      updateData.status = body.status
-    }
-    
-    // Recalculate net salary if any component has changed
-    if (updateData.basicSalary !== undefined || 
-        updateData.allowances !== undefined || 
-        updateData.deductions !== undefined) {
-      
-      const basicSalary = updateData.basicSalary !== undefined 
-        ? updateData.basicSalary 
-        : existingPayslip.basicSalary
-        
-      const allowances = updateData.allowances !== undefined 
-        ? updateData.allowances 
-        : existingPayslip.allowances
-        
-      const deductions = updateData.deductions !== undefined 
-        ? updateData.deductions 
-        : existingPayslip.deductions
-      
-      updateData.netSalary = basicSalary + allowances - deductions
-    }
-    
-    // Update the payslip
-    const updatedPayslip = await db.payslip.update({
-      where: { id: body.id },
-      data: updateData,
-      include: {
-        user: {
-          select: {
-            id: true,
-            name: true,
-            email: true,
-            position: true
-          }
-        }
-      }
-    })
-    
-    // Prepare response message based on status
-    let message = "Payslip updated successfully"
-    
-    if (body.status === "approved") {
-      message = "Payslip has been approved"
-    } else if (body.status === "paid") {
-      message = "Payslip has been marked as paid"
-    }
-    
-    return NextResponse.json({
-      payslip: updatedPayslip,
-      message
-    })
+
+    return NextResponse.json(await updatePayslip(tenant, body))
   } catch (error) {
     return errorResponse(error, "Error updating payslip:")
   }
-} 
+}

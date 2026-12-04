@@ -3,12 +3,6 @@ import { errorResponse } from "@/lib/api-error"
 import { requireRole } from "@/lib/tenant"
 import { NextResponse } from "next/server"
 
-/**
- * GET /api/admin/departments
- * 
- * Returns all departments.
- * Requires admin authentication.
- */
 export async function GET() {
   try {
     const { db } = await requireRole("OWNER", "HR_ADMIN")
@@ -38,12 +32,6 @@ export async function GET() {
   }
 }
 
-/**
- * POST /api/admin/departments
- * 
- * Creates a new department.
- * Requires admin authentication.
- */
 export async function POST(request: Request) {
   try {
     const { db, organization } = await requireRole("OWNER")

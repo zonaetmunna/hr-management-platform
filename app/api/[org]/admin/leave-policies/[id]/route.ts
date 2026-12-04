@@ -64,12 +64,6 @@ type Params = {
   };
 };
 
-/**
- * GET /api/admin/leave-policies/[id]
- * 
- * Returns a specific leave policy by ID.
- * Requires admin or HR authentication.
- */
 export async function GET(
   request: NextRequest,
   { params }: Params
@@ -91,12 +85,6 @@ export async function GET(
   }
 }
 
-/**
- * PUT /api/admin/leave-policies/[id]
- * 
- * Updates a leave policy.
- * Requires admin authentication.
- */
 export async function PUT(
   request: NextRequest,
   { params }: Params
@@ -136,12 +124,6 @@ export async function PUT(
   }
 }
 
-/**
- * DELETE /api/admin/leave-policies/[id]
- * 
- * Deletes a leave policy.
- * Requires admin authentication.
- */
 export async function DELETE(
   request: NextRequest,
   { params }: Params

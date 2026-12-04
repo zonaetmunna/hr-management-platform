@@ -19,15 +19,28 @@ app/[org]/(admin|hr|team-lead|employee)/...   pages per section
 app/api/[org]/leaves/                          approval queue, decision, history
 app/api/[org]/payroll/export/                  CSV download
 app/api/[org]/invites/                         create and list invites
-app/api/[org]/(admin|hr|employee)/...          older CRUD routes, now tenant-scoped
+app/api/[org]/(admin|hr|employee)/...          older CRUD routes, now thin and tenant-scoped
 app/api/organizations/                         create an org (no tenant yet)
 app/api/invites/[token]/                       accept an invite (no tenant yet)
 server/leaves/        leave-schema, leave-workflow (state machine), leave-service (db)
 server/invites/       invite-service
 server/members/       member-schema, member-service (users inside an org)
 server/organizations/ organization-service
-server/payroll/       payroll-export (CSV stream)
-lib/                  prisma, db, tenant, auth, roles, session, http-error, api-error, csv
+server/payroll/       payroll-schema, payroll-service, payroll-export (CSV stream)
+server/attendance/    attendance-schema, attendance-service (HR), employee-attendance-service, attendance-stats
+server/documents/     document-schema, document-service (HR), employee-document-service
+server/dashboard/     hr-dashboard-service, employee-dashboard-service (+ mock events)
+server/appraisals/    appraisal-schema, appraisal-service
+server/onboarding/    onboarding-schema, onboarding-service, onboarding-mock
+server/goals/         goal-service
+server/support/       ticket-types, ticket-service
+server/announcements/ announcement-service
+server/users/         current-user (load the signed-in user inside a tenant)
+components/shared/    StatCard, StatusBadge, TableToolbar, RowActionsMenu, TrendNote
+components/dashboard/<role>/<screen>.tsx       composes a screen from its <screen>/ folder
+components/dashboard/<role>/<screen>/          sections, dialogs, tables, mock-data.ts, types.ts
+hooks/                fetching and form state per screen (use-hr-dashboard, use-employee-leaves, ...)
+lib/                  prisma, db, tenant, auth, roles, session, http-error, api-error, csv, format
 ```
 
 ## Request flow

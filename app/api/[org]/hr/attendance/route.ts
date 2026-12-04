@@ -1,256 +1,50 @@
 import { errorResponse } from "@/lib/api-error"
 import { requireRole } from "@/lib/tenant"
+import {
+  attendanceEntrySchema,
+  attendanceFilterSchema,
+  attendanceUpdateSchema,
+} from "@/server/attendance/attendance-schema"
+import {
+  assertAttendanceExists,
+  createAttendance,
+  listAttendance,
+  updateAttendance,
+} from "@/server/attendance/attendance-service"
 import { NextResponse } from "next/server"
-import * as z from "zod"
 
-// Attendance filter schema
-const attendanceFilterSchema = z.object({
-  userId: z.string().optional(),
-  department: z.string().optional(),
-  startDate: z.string().optional(),
-  endDate: z.string().optional(),
-  status: z.string().optional(),
-  page: z.string().transform(val => parseInt(val, 10)).optional(),
-  limit: z.string().transform(val => parseInt(val, 10)).optional(),
-})
-
-// Attendance entry schema for validation
-const attendanceEntrySchema = z.object({
-  userId: z.string(),
-  date: z.string().refine(val => !isNaN(Date.parse(val)), {
-    message: "Invalid date format",
-  }),
-  checkIn: z.string().refine(val => !isNaN(Date.parse(val)), {
-    message: "Invalid check-in time format",
-  }).optional(),
-  checkOut: z.string().refine(val => !isNaN(Date.parse(val)), {
-    message: "Invalid check-out time format",
-  }).optional(),
-  status: z.enum(["present", "absent", "late", "half-day", "work-from-home"]).default("present")
-})
-
-/**
- * GET /api/hr/attendance
- * 
- * Fetches attendance records with filtering options.
- * Requires HR or admin authentication.
- * 
- * @returns {Promise<NextResponse>} List of attendance records
- */
 export async function GET(request: Request) {
   try {
-    const { db } = await requireRole("OWNER", "HR_ADMIN")
-
-    // Parse URL and query parameters
-    const url = new URL(request.url)
-    const searchParams = Object.fromEntries(url.searchParams.entries())
-    
-    // Default values
-    const defaultPage = 1
-    const defaultLimit = 20
-    
-    // Validate query parameters
-    const validationResult = attendanceFilterSchema.safeParse(searchParams)
-    
-    if (!validationResult.success) {
+    const tenant = await requireRole("OWNER", "HR_ADMIN")
+    const searchParams = Object.fromEntries(new URL(request.url).searchParams.entries())
+    const parsed = attendanceFilterSchema.safeParse(searchParams)
+    if (!parsed.success) {
       return NextResponse.json(
-        { error: "Invalid query parameters", details: validationResult.error.errors },
+        { error: "Invalid query parameters", details: parsed.error.errors },
         { status: 400 }
       )
     }
-    
-    // Extract parameters
-    const { 
-      userId, 
-      department, 
-      startDate, 
-      endDate, 
-      status, 
-      page = defaultPage, 
-      limit = defaultLimit 
-    } = validationResult.data
-    
-    // Build the where clause for filtering
-    const where: any = {}
-    
-    if (userId) {
-      where.userId = userId
-    }
-    
-    if (department) {
-      where.user = {
-        departmentId: department
-      }
-    }
-    
-    if (startDate || endDate) {
-      where.date = {}
-      
-      if (startDate) {
-        where.date.gte = new Date(startDate)
-      }
-      
-      if (endDate) {
-        where.date.lte = new Date(endDate)
-      }
-    }
-    
-    if (status) {
-      where.status = status
-    }
-    
-    // Get total count for pagination
-    const totalRecords = await db.attendance.count({ where })
-    
-    // Calculate pagination values
-    const skip = (page - 1) * limit
-    const totalPages = Math.ceil(totalRecords / limit)
-    
-    // Fetch attendance records
-    const attendanceRecords = await db.attendance.findMany({
-      where,
-      include: {
-        user: {
-          select: {
-            id: true,
-            name: true,
-            email: true,
-            position: true,
-            avatar: true,
-            department: {
-              select: {
-                id: true,
-                name: true
-              }
-            }
-          }
-        }
-      },
-      orderBy: [
-        { date: 'desc' },
-        { checkIn: 'desc' }
-      ],
-      skip,
-      take: limit
-    })
-    
-    // Process data for frontend
-    const formattedRecords = attendanceRecords.map(record => {
-      // Add initials for avatar fallback
-      const initials = record.user.name
-        ? record.user.name
-            .split(' ')
-            .map(part => part.charAt(0).toUpperCase())
-            .slice(0, 2)
-            .join('')
-        : ''
-      
-      return {
-        ...record,
-        user: {
-          ...record.user,
-          initials
-        }
-      }
-    })
-    
-    // Construct response with pagination data
-    const response = {
-      attendanceRecords: formattedRecords,
-      pagination: {
-        total: totalRecords,
-        page,
-        limit,
-        totalPages
-      }
-    }
-    
-    return NextResponse.json(response)
+
+    return NextResponse.json(await listAttendance(tenant, parsed.data))
   } catch (error) {
     return errorResponse(error, "Error fetching attendance records:")
   }
 }
 
-/**
- * POST /api/hr/attendance
- * 
- * Creates a new attendance record.
- * Requires HR or admin authentication.
- * 
- * @returns {Promise<NextResponse>} Created attendance record
- */
 export async function POST(request: Request) {
   try {
-    const { db, organization } = await requireRole("OWNER", "HR_ADMIN")
-
-    // Parse request body
-    const body = await request.json()
-    
-    // Validate body
-    const validationResult = attendanceEntrySchema.safeParse(body)
-    
-    if (!validationResult.success) {
+    const tenant = await requireRole("OWNER", "HR_ADMIN")
+    const parsed = attendanceEntrySchema.safeParse(await request.json())
+    if (!parsed.success) {
       return NextResponse.json(
-        { error: "Invalid attendance data", details: validationResult.error.errors },
+        { error: "Invalid attendance data", details: parsed.error.errors },
         { status: 400 }
       )
     }
-    
-    const { userId, date, checkIn, checkOut, status } = validationResult.data
-    
-    // Check if user exists
-    const user = await db.user.findUnique({
-      where: { id: userId }
-    })
-    
-    if (!user) {
-      return NextResponse.json(
-        { error: "User not found" },
-        { status: 404 }
-      )
-    }
-    
-    // Check if attendance record already exists for this date and user
-    const existingRecord = await db.attendance.findFirst({
-      where: {
-        userId,
-        date: new Date(date)
-      }
-    })
-    
-    if (existingRecord) {
-      return NextResponse.json(
-        { error: "Attendance record already exists for this date" },
-        { status: 409 }
-      )
-    }
-    
-    // Create the attendance record
-    const attendanceRecord = await db.attendance.create({
-      data: {
-        organizationId: organization.id,
-        userId,
-        date: new Date(date),
-        checkIn: checkIn ? new Date(checkIn) : null,
-        checkOut: checkOut ? new Date(checkOut) : null,
-        status
-      },
-      include: {
-        user: {
-          select: {
-            name: true,
-            email: true,
-            position: true
-          }
-        }
-      }
-    })
-    
+
+    const attendance = await createAttendance(tenant, parsed.data)
     return NextResponse.json(
-      { 
-        attendance: attendanceRecord, 
-        message: "Attendance record created successfully" 
-      }, 
+      { attendance, message: "Attendance record created successfully" },
       { status: 201 }
     )
   } catch (error) {
@@ -258,100 +52,28 @@ export async function POST(request: Request) {
   }
 }
 
-/**
- * PUT /api/hr/attendance
- * 
- * Updates an existing attendance record.
- * Requires HR or admin authentication.
- * 
- * @returns {Promise<NextResponse>} Updated attendance record
- */
 export async function PUT(request: Request) {
   try {
-    const { db } = await requireRole("OWNER", "HR_ADMIN")
-
-    // Parse request body
+    const tenant = await requireRole("OWNER", "HR_ADMIN")
     const body = await request.json()
-    
-    // Validate the attendance ID
     if (!body.id) {
+      return NextResponse.json({ error: "Attendance ID is required" }, { status: 400 })
+    }
+
+    // The existence check runs before validation so a missing record still returns 404.
+    await assertAttendanceExists(tenant, body.id)
+
+    const parsed = attendanceUpdateSchema.safeParse(body)
+    if (!parsed.success) {
       return NextResponse.json(
-        { error: "Attendance ID is required" },
+        { error: "Invalid update data", details: parsed.error.errors },
         { status: 400 }
       )
     }
-    
-    // Check if the attendance record exists
-    const existingRecord = await db.attendance.findUnique({
-      where: { id: body.id }
-    })
-    
-    if (!existingRecord) {
-      return NextResponse.json(
-        { error: "Attendance record not found" },
-        { status: 404 }
-      )
-    }
-    
-    // Validate update data
-    const updateSchema = z.object({
-      id: z.string(),
-      checkIn: z.string().refine(val => !isNaN(Date.parse(val)), {
-        message: "Invalid check-in time format",
-      }).optional(),
-      checkOut: z.string().refine(val => !isNaN(Date.parse(val)), {
-        message: "Invalid check-out time format",
-      }).optional(),
-      status: z.enum(["present", "absent", "late", "half-day", "work-from-home"]).optional()
-    })
-    
-    const validationResult = updateSchema.safeParse(body)
-    
-    if (!validationResult.success) {
-      return NextResponse.json(
-        { error: "Invalid update data", details: validationResult.error.errors },
-        { status: 400 }
-      )
-    }
-    
-    const { id, checkIn, checkOut, status } = validationResult.data
-    
-    // Prepare update data
-    const updateData: any = {}
-    
-    if (checkIn !== undefined) {
-      updateData.checkIn = checkIn ? new Date(checkIn) : null
-    }
-    
-    if (checkOut !== undefined) {
-      updateData.checkOut = checkOut ? new Date(checkOut) : null
-    }
-    
-    if (status !== undefined) {
-      updateData.status = status
-    }
-    
-    // Update the attendance record
-    const updatedRecord = await db.attendance.update({
-      where: { id },
-      data: updateData,
-      include: {
-        user: {
-          select: {
-            id: true,
-            name: true,
-            email: true,
-            position: true
-          }
-        }
-      }
-    })
-    
-    return NextResponse.json({
-      attendance: updatedRecord,
-      message: "Attendance record updated successfully"
-    })
+
+    const attendance = await updateAttendance(tenant, parsed.data)
+    return NextResponse.json({ attendance, message: "Attendance record updated successfully" })
   } catch (error) {
     return errorResponse(error, "Error updating attendance record:")
   }
-} 
+}

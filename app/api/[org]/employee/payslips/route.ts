@@ -1,4 +1,5 @@
 import { errorResponse } from "@/lib/api-error";
+import { MONTH_NAMES } from "@/lib/format";
 import { getTenant } from "@/lib/tenant";
 import { NextResponse } from "next/server";
 
@@ -19,15 +20,6 @@ interface Payslip {
   status: string;
 }
 
-/**
- * GET /api/employee/payslips
- * 
- * Fetch payslips for the authenticated employee.
- * Optional query parameters:
- * - year: Filter payslips by year
- * 
- * @returns {Promise<NextResponse>} JSON response with payslips data
- */
 export async function GET(request: Request) {
   try {
     const { db, userId } = await getTenant();
@@ -81,15 +73,9 @@ export async function GET(request: Request) {
     
     // Format payslips for better readability
     const formattedPayslips = payslips.map((p: Payslip) => {
-      // Get month name
-      const monthNames = [
-        "January", "February", "March", "April", "May", "June",
-        "July", "August", "September", "October", "November", "December"
-      ]
-      
       return {
         id: p.id,
-        period: `${monthNames[p.month - 1]} ${p.year}`,
+        period: `${MONTH_NAMES[p.month - 1]} ${p.year}`,
         issueDate: new Date(p.year, p.month - 1, 28), // Assume payslips issued on 28th
         status: p.status,
         grossAmount: p.basicSalary + p.allowances,

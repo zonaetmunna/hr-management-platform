@@ -1,15 +1,9 @@
 import { errorResponse } from "@/lib/api-error"
+import { getInitials } from "@/lib/format"
 import { getTenant } from "@/lib/tenant"
 import { NextResponse } from "next/server"
 import { z } from "zod"
 
-/**
- * GET /api/employee/profile
- * 
- * Fetch profile data for the authenticated employee.
- * 
- * @returns {Promise<NextResponse>} JSON response with profile data
- */
 export async function GET() {
   try {
     const { db, userId } = await getTenant()
@@ -105,14 +99,6 @@ export async function GET() {
   }
 }
 
-/**
- * PUT /api/employee/profile
- * 
- * Update profile data for the authenticated employee.
- * 
- * @param {Request} request - The request object with profile data
- * @returns {Promise<NextResponse>} JSON response with updated profile
- */
 export async function PUT(request: Request) {
   try {
     const { db, userId } = await getTenant()
@@ -161,17 +147,4 @@ export async function PUT(request: Request) {
     return errorResponse(error, "[EMPLOYEE_PROFILE_PUT]")
   }
 }
-
-/**
- * Helper function to get the initials from a name
- * 
- * @param {string} name - The full name
- * @returns {string} The initials (up to 2 characters)
- */
-function getInitials(name: string): string {
-  return name
-    .split(' ')
-    .map(part => part.charAt(0).toUpperCase())
-    .slice(0, 2)
-    .join('')
-} 
+ 

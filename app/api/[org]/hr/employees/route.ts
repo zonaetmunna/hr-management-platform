@@ -1,4 +1,5 @@
 import { errorResponse } from "@/lib/api-error"
+import { getInitials } from "@/lib/format"
 import { ROLES } from "@/lib/roles"
 import { requireRole } from "@/lib/tenant"
 import { createMemberSchema } from "@/server/members/member-schema"
@@ -15,14 +16,6 @@ const employeeFilterSchema = z.object({
   limit: z.string().transform(val => parseInt(val, 10)).optional(),
 })
 
-/**
- * GET /api/hr/employees
- * 
- * Fetches all employees with filtering options.
- * Requires HR or admin authentication.
- * 
- * @returns {Promise<NextResponse>} List of employees
- */
 export async function GET(request: Request) {
   try {
     const { db, organization } = await requireRole("OWNER", "HR_ADMIN")
@@ -104,19 +97,11 @@ export async function GET(request: Request) {
     
     // Add employee initials for avatar fallback
     const employeesWithInitials = employees.map((employee) => {
-      const initials = employee.name
-        ? employee.name
-            .split(' ')
-            .map((part: string) => part.charAt(0).toUpperCase())
-            .slice(0, 2)
-            .join('')
-        : ''
-      
       const { memberships, ...rest } = employee
       return {
         ...rest,
         role: memberships[0]?.role,
-        initials
+        initials: getInitials(employee.name)
       }
     })
     
