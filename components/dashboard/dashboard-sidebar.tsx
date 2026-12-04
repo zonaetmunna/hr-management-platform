@@ -24,17 +24,22 @@ import {
   UserPlus,
   Users
 } from "lucide-react"
+import { useCurrentTenant } from "@/components/tenant/tenant-provider"
+import type { Section } from "@/lib/roles"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 
 interface DashboardSidebarProps {
   isOpen?: boolean;
-  userRole?: string;
+  section: Section;
   onLogout?: () => void;
 }
 
-export function DashboardSidebar({ isOpen, userRole, onLogout }: DashboardSidebarProps) {
+export function DashboardSidebar({ isOpen, section, onLogout }: DashboardSidebarProps) {
   const pathname = usePathname()
+  const { slug } = useCurrentTenant()
+  // Menu hrefs are written without the org; every link lives under /<slug>.
+  const orgHref = (href: string) => `/${slug}${href}`
 
   // Define menu items based on user role
   const adminMenuItems = [
@@ -49,6 +54,12 @@ export function DashboardSidebar({ isOpen, userRole, onLogout }: DashboardSideba
       href: "/admin/users",
       icon: Users,
       id: "users"
+    },
+    {
+      title: "Invites",
+      href: "/admin/invites",
+      icon: Mail,
+      id: "invites"
     },
     {
       title: "Roles & Permissions",
@@ -227,36 +238,36 @@ export function DashboardSidebar({ isOpen, userRole, onLogout }: DashboardSideba
   const extraModules = [
     {
       title: "Recruitment",
-      href: `/${userRole}/recruitment`,
+      href: `/${section}/recruitment`,
       icon: Briefcase,
     },
     {
       title: "Training",
-      href: `/${userRole}/training`,
+      href: `/${section}/training`,
       icon: GraduationCap,
     },
     {
       title: "Performance",
-      href: `/${userRole}/performance`,
+      href: `/${section}/performance`,
       icon: TrendingUp,
     },
     {
       title: "Expenses",
-      href: `/${userRole}/expenses`,
+      href: `/${section}/expenses`,
       icon: Receipt,
     },
     {
       title: "Assets",
-      href: `/${userRole}/assets`,
+      href: `/${section}/assets`,
       icon: Laptop,
     },
   ]
 
   // Determine which menu to display based on user role
   const menuItems = 
-    userRole === "admin" ? adminMenuItems : 
-    userRole === "hr" ? hrMenuItems :
-    userRole === "team_lead" ? teamLeadMenuItems : 
+    section === "admin" ? adminMenuItems : 
+    section === "hr" ? hrMenuItems :
+    section === "team-lead" ? teamLeadMenuItems : 
     employeeMenuItems;
 
   if (!isOpen) {
@@ -266,7 +277,7 @@ export function DashboardSidebar({ isOpen, userRole, onLogout }: DashboardSideba
   return (
     <div className="fixed inset-y-0 left-0 z-20 w-64 transform border-r bg-background transition-transform duration-200 ease-in-out md:relative md:translate-x-0">
       <div className="flex h-16 items-center border-b px-6">
-        <Link href={`/${userRole}/dashboard`} className="flex items-center gap-2 font-semibold">
+        <Link href={orgHref(`/${section}/dashboard`)} className="flex items-center gap-2 font-semibold">
           <Package2 className="h-6 w-6" />
           <span>HR System</span>
         </Link>
@@ -276,9 +287,9 @@ export function DashboardSidebar({ isOpen, userRole, onLogout }: DashboardSideba
           {menuItems.map((item) => (
             <Link
               key={item.href}
-              href={item.href}
+              href={orgHref(item.href)}
               className={`flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors ${
-                pathname === item.href
+                pathname === orgHref(item.href)
                   ? "bg-primary text-primary-foreground"
                   : "text-muted-foreground hover:bg-muted hover:text-foreground"
               }`}
@@ -289,7 +300,7 @@ export function DashboardSidebar({ isOpen, userRole, onLogout }: DashboardSideba
           ))}
         </nav>
 
-        {userRole === "admin" && (
+        {section === "admin" && (
           <>
             <div className="px-3 py-2 mt-6">
               <h2 className="mb-2 px-4 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
@@ -299,9 +310,9 @@ export function DashboardSidebar({ isOpen, userRole, onLogout }: DashboardSideba
                 {extraModules.map((item) => (
                   <Link
                     key={item.href}
-                    href={item.href}
+                    href={orgHref(item.href)}
                     className={`flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors ${
-                      pathname === item.href
+                      pathname === orgHref(item.href)
                         ? "bg-primary text-primary-foreground"
                         : "text-muted-foreground hover:bg-muted hover:text-foreground"
                     }`}

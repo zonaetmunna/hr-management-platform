@@ -17,6 +17,7 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
+import { useOrgApi } from "@/hooks/use-org-api"
 
 // Type definition for payslip
 type Payslip = {
@@ -40,6 +41,7 @@ type Payslip = {
  * @returns {JSX.Element} The employee payslips component
  */
 export function EmployeePayslips() {
+  const apiPath = useOrgApi()
   const [payslips, setPayslips] = useState<Payslip[]>([])
   const [isLoading, setIsLoading] = useState(true)
   const [year, setYear] = useState<string>(new Date().getFullYear().toString())
@@ -63,7 +65,7 @@ export function EmployeePayslips() {
     try {
       setIsLoading(true)
       
-      const response = await fetch(`/api/employee/payslips?year=${year}`)
+      const response = await fetch(apiPath(`/employee/payslips?year=${year}`))
       
       if (!response.ok) {
         throw new Error("Failed to load payslips")

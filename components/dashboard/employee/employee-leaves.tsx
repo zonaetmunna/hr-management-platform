@@ -43,6 +43,7 @@ import {
 } from "@/components/ui/select"
 import { Textarea } from "@/components/ui/textarea"
 import { cn } from "@/lib/utils"
+import { useOrgApi } from "@/hooks/use-org-api"
 
 // Define the form schema
 const formSchema = z.object({
@@ -67,6 +68,7 @@ type Leave = {
 }
 
 export function EmployeeLeaves() {
+  const apiPath = useOrgApi()
   const [leaves, setLeaves] = useState<Leave[]>([])
   const [leaveBalances, setLeaveBalances] = useState({
     annual: { total: 30, used: 0, remaining: 30 },
@@ -92,7 +94,7 @@ export function EmployeeLeaves() {
   async function fetchLeaves() {
     try {
       setIsLoading(true)
-      const response = await fetch("/api/employee/leaves")
+      const response = await fetch(apiPath("/employee/leaves"))
       
       if (!response.ok) {
         throw new Error("Failed to fetch leaves")
@@ -120,7 +122,7 @@ export function EmployeeLeaves() {
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
     try {
-      const response = await fetch("/api/employee/leaves", {
+      const response = await fetch(apiPath("/employee/leaves"), {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -154,6 +156,12 @@ export function EmployeeLeaves() {
         return (
           <Badge variant="outline" className="text-red-600 bg-red-50 dark:bg-red-900/20">
             <X className="mr-1 h-3 w-3" /> Rejected
+          </Badge>
+        )
+      case "manager_approved":
+        return (
+          <Badge variant="outline" className="text-blue-600 bg-blue-50 dark:bg-blue-900/20">
+            <AlertCircle className="mr-1 h-3 w-3" /> Awaiting HR
           </Badge>
         )
       case "pending":

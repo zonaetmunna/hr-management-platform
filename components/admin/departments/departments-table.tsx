@@ -19,6 +19,7 @@ import {
 import { MoreHorizontal, Pencil, Trash2 } from "lucide-react"
 import { useEffect, useState } from "react"
 import { DepartmentForm } from "./department-form"
+import { useOrgApi } from "@/hooks/use-org-api"
 
 interface Department {
   id: string
@@ -28,6 +29,7 @@ interface Department {
 }
 
 export function DepartmentsTable() {
+  const apiPath = useOrgApi()
   const [departments, setDepartments] = useState<Department[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
@@ -41,7 +43,7 @@ export function DepartmentsTable() {
 
   async function fetchDepartments() {
     try {
-      const response = await fetch("/api/admin/departments")
+      const response = await fetch(apiPath("/admin/departments"))
       if (!response.ok) {
         throw new Error("Failed to fetch departments")
       }
@@ -58,7 +60,7 @@ export function DepartmentsTable() {
     if (!confirm("Are you sure you want to delete this department?")) return
 
     try {
-      const response = await fetch(`/api/admin/departments/${id}`, {
+      const response = await fetch(apiPath(`/admin/departments/${id}`), {
         method: "DELETE",
       })
 

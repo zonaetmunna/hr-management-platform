@@ -1,7 +1,6 @@
 import { redirect } from "next/navigation"
 
+// Signed-in users never get here: middleware sends them to their org.
 export default function Home() {
-  // In a real application, you would check authentication here
-  // For demo purposes, we'll just redirect to login
   redirect("/login")
 }

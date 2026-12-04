@@ -19,16 +19,19 @@ import {
 import { MoreHorizontal, Pencil, Trash2 } from "lucide-react"
 import { useEffect, useState } from "react"
 import { UserForm } from "./user-form"
+import { useOrgApi } from "@/hooks/use-org-api"
+import { ROLE_LABELS, type Role } from "@/lib/roles"
 
 interface User {
   id: string
   name: string | null
   email: string
-  role: string
+  role: Role
   departmentId: string | null
 }
 
 export function UsersTable() {
+  const apiPath = useOrgApi()
   const [users, setUsers] = useState<User[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
@@ -42,7 +45,7 @@ export function UsersTable() {
 
   async function fetchUsers() {
     try {
-      const response = await fetch("/api/admin/users")
+      const response = await fetch(apiPath("/admin/users"))
       if (!response.ok) {
         throw new Error("Failed to fetch users")
       }
@@ -59,7 +62,7 @@ export function UsersTable() {
     if (!confirm("Are you sure you want to delete this user?")) return
 
     try {
-      const response = await fetch(`/api/admin/users/${id}`, {
+      const response = await fetch(apiPath(`/admin/users/${id}`), {
         method: "DELETE",
       })
 
@@ -115,7 +118,7 @@ export function UsersTable() {
             <TableRow key={user.id}>
               <TableCell>{user.name || "-"}</TableCell>
               <TableCell>{user.email}</TableCell>
-              <TableCell>{user.role}</TableCell>
+              <TableCell>{ROLE_LABELS[user.role]}</TableCell>
               <TableCell>
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>

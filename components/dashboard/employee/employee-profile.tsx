@@ -20,6 +20,7 @@ import { format } from "date-fns"
 import { Briefcase, Calendar, Edit, FileText, GraduationCap, Mail, MapPin, Phone } from "lucide-react"
 import { useEffect, useState } from "react"
 import { toast } from "sonner"
+import { useOrgApi } from "@/hooks/use-org-api"
 
 // Define TypeScript interfaces for our data
 interface Education {
@@ -66,6 +67,7 @@ interface FormData {
 }
 
 export function EmployeeProfile() {
+  const apiPath = useOrgApi()
   const [isEditProfileOpen, setIsEditProfileOpen] = useState(false)
   const [profileData, setProfileData] = useState<ProfileData | null>(null)
   const [isLoading, setIsLoading] = useState(true)
@@ -85,7 +87,7 @@ export function EmployeeProfile() {
   async function fetchProfileData() {
     try {
       setIsLoading(true)
-      const response = await fetch("/api/employee/profile")
+      const response = await fetch(apiPath("/employee/profile"))
       
       if (!response.ok) {
         throw new Error("Failed to fetch profile data")
@@ -113,7 +115,7 @@ export function EmployeeProfile() {
 
   async function handleProfileUpdate() {
     try {
-      const response = await fetch("/api/employee/profile", {
+      const response = await fetch(apiPath("/employee/profile"), {
         method: "PUT",
         headers: {
           "Content-Type": "application/json"

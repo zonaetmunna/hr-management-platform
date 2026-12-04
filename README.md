@@ -1,111 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# HR Management Platform
 
-## Getting Started
+Multi-tenant HR system: many companies share one Postgres database, each one isolated by
+`organizationId` in the app and by Row Level Security in the database. Built as a university
+project, now reshaped into a small SaaS.
 
-First, run the development server:
+What sets it apart from a basic HR CRUD app:
+
+- Companies sign up, create an organization and invite their team by link.
+- Leave requests go through two approval steps (manager, then HR) with a full status history.
+- Payroll for a month can be downloaded as a streamed CSV.
+
+## Stack
+
+Next.js 15 (App Router), React 19, TypeScript, Prisma 6, PostgreSQL, NextAuth (credentials, JWT),
+Tailwind CSS 4, shadcn/ui, TanStack Query.
+
+## Folder layout
+
+```
+app/
+  [org]/                 dashboard pages, one folder per section: (admin) (hr) (team-lead) (employee)
+  api/[org]/             tenant API routes, payroll/export, leaves, invites
+  api/organizations/     create an organization
+  api/invites/[token]/   accept an invite
+  login/ signup/ onboarding/ invite/[token]/
+components/              UI (leaves/, invites/, payroll/, tenant/, dashboard/, ui/)
+hooks/                   client hooks, incl. use-org-api for /api/<org> URLs
+lib/                     prisma client, tenant db extension, getTenant/requireRole, auth, roles
+server/                  services: leaves, invites, members, organizations, payroll
+prisma/                  schema, migrations (incl. the RLS migration), seed
+middleware.ts            session + membership check, sets the org header
+```
+
+## Quick start
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
+cp .env.example .env        # then fill in DATABASE_URL and NEXTAUTH_SECRET
+pnpm prisma:migrate:dev
+pnpm prisma:seed
 pnpm dev
-# or
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000 and sign in as `owner@acme.test` / `password123`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Docs
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## HR Management System Components
-
-### EmployeeProfile
-
-The `EmployeeProfile` component is used to display and manage an employee's personal information, education, experience, skills, and documents.
-
-#### Features
-
-- Display employee personal information
-- View education history
-- View work experience
-- View skills and documents
-- Edit profile information through a dialog
-
-#### Usage
-
-```tsx
-import { EmployeeProfile } from "@/components/dashboard/employee/employee-profile";
-
-export default function EmployeeDashboard() {
-  return (
-    <div className="container mx-auto">
-      <EmployeeProfile />
-    </div>
-  );
-}
-```
-
-#### API Integration
-
-The component integrates with the following API endpoints:
-
-- `GET /api/employee/profile` - Fetches employee profile data
-- `PUT /api/employee/profile` - Updates employee profile data
-
-#### Data Structure
-
-The component expects the following data structure from the API:
-
-```typescript
-interface ProfileData {
-  name: string;
-  email: string;
-  phone?: string;
-  address?: string;
-  bio?: string;
-  avatar?: string;
-  initials?: string;
-  position?: string;
-  department?: string;
-  joinDate?: string;
-  education: Education[];
-  experience: Experience[];
-  skills: string[];
-  documents: Document[];
-}
-
-interface Education {
-  degree: string;
-  institution: string;
-  year: string;
-}
-
-interface Experience {
-  position: string;
-  company: string;
-  duration: string;
-}
-
-interface Document {
-  name: string;
-  type: string;
-  size: string;
-}
-```
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [Architecture](docs/architecture.md): how tenancy, RLS and the leave workflow fit together
+- [Features](docs/features.md): what is done, partial and planned
+- [How to run](docs/how-to-run.md): setup, env vars, troubleshooting

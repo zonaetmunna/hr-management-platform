@@ -15,6 +15,8 @@ import {
 } from "lucide-react"
 import { useRouter } from "next/navigation"
 import { useEffect, useState } from "react"
+import { useOrgApi } from "@/hooks/use-org-api"
+import { useCurrentTenant } from "@/components/tenant/tenant-provider"
 
 interface DashboardStats {
   totalUsers: number
@@ -56,6 +58,8 @@ const recentActivities: RecentActivity[] = [
 ]
 
 export function AdminDashboard() {
+  const apiPath = useOrgApi()
+  const { slug } = useCurrentTenant()
   const router = useRouter()
   const [stats, setStats] = useState<DashboardStats>({
     totalUsers: 0,
@@ -76,7 +80,7 @@ export function AdminDashboard() {
     async function fetchStats() {
       try {
         setLoading(true)
-        const response = await fetch("/api/admin/dashboard/stats")
+        const response = await fetch(apiPath("/admin/dashboard/stats"))
         if (!response.ok) {
           throw new Error("Failed to fetch dashboard statistics")
         }
@@ -107,16 +111,16 @@ export function AdminDashboard() {
   const handleQuickAction = (action: string) => {
     switch (action) {
       case "addUser":
-        router.push("/admin/users?new=true")
+        router.push(`/${slug}/admin/users?new=true`)
         break
       case "addDepartment":
-        router.push("/admin/departments?new=true")
+        router.push(`/${slug}/admin/departments?new=true`)
         break
       case "setHoliday":
-        router.push("/admin/leave-policies?action=holiday")
+        router.push(`/${slug}/admin/leave-policies?action=holiday`)
         break
       case "runPayroll":
-        router.push("/admin/salary-structures?action=run")
+        router.push(`/${slug}/admin/salary-structures?action=run`)
         break
       default:
         break

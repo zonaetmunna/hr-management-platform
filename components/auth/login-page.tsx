@@ -7,18 +7,19 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { Input } from "@/components/ui/input"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { ShieldCheck } from "lucide-react"
-import { signIn, useSession } from "next-auth/react"
-import { useRouter } from "next/navigation"
-import { useEffect, useState } from "react"
+import { signIn } from "next-auth/react"
+import Link from "next/link"
+import { useRouter, useSearchParams } from "next/navigation"
+import { useState } from "react"
 import { useForm } from "react-hook-form"
 import * as z from "zod"
 
-// Sample credentials for demonstration (these should exist in your database from the seed)
+// Created by prisma/seed.ts in the "acme" organization.
 const SAMPLE_CREDENTIALS = [
-  { email: "admin@example.com", password: "admin123", role: "admin" },
-  { email: "hr@example.com", password: "hr123", role: "hr" },
-  { email: "itlead@example.com", password: "lead123", role: "team_lead" },
-  { email: "itemployee1@example.com", password: "employee123", role: "employee" },
+  { email: "owner@acme.test", password: "password123", role: "Owner" },
+  { email: "hr@acme.test", password: "password123", role: "HR Admin" },
+  { email: "manager@acme.test", password: "password123", role: "Manager" },
+  { email: "employee@acme.test", password: "password123", role: "Employee" },
 ]
 
 const formSchema = z.object({
@@ -28,28 +29,11 @@ const formSchema = z.object({
 
 export function LoginPage() {
   const router = useRouter()
-  const { data: session } = useSession()
+  const searchParams = useSearchParams()
   const [error, setError] = useState<string | null>(null)
   const [isLoading, setIsLoading] = useState(false)
   const [showCredentials, setShowCredentials] = useState(false)
   
-  // Redirect if already logged in
-  useEffect(() => {
-    if (session?.user) {
-      if (session.user.role === "admin") {
-        router.push("/admin/dashboard")
-      } else if (session.user.role === "hr") {
-        router.push("/hr/dashboard")
-      } else if (session.user.role === "team_lead") {
-        router.push("/team-lead/dashboard")
-      } else if (session.user.role === "employee") {
-        router.push("/employee/dashboard")
-      } else {
-        router.push("/dashboard")
-      }
-    }
-  }, [session, router])
-
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -74,8 +58,9 @@ export function LoginPage() {
         throw new Error(result?.error || "Failed to authenticate")
       }
 
-      // The useSession hook will automatically detect the session change
-      // and trigger the useEffect above to handle the redirection
+      // "/" lets middleware send the user to their org, or to onboarding if they have none.
+      router.push(searchParams.get("callbackUrl") ?? "/")
+      router.refresh()
     } catch (err) {
       setError(err instanceof Error ? err.message : "Authentication failed")
     } finally {
@@ -163,7 +148,13 @@ export function LoginPage() {
             )}
           </div>
         </CardContent>
-        <CardFooter className="flex justify-center">
+        <CardFooter className="flex flex-col items-center gap-2">
+          <p className="text-sm text-muted-foreground">
+            New here?{" "}
+            <Link href={`/signup?${searchParams.toString()}`} className="underline">
+              Create an account
+            </Link>
+          </p>
           <p className="text-xs text-muted-foreground">
             © {new Date().getFullYear()} HR Management System. All rights reserved.
           </p>

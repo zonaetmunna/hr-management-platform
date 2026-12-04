@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { toast } from 'sonner'
+import { useOrgApi } from '@/hooks/use-org-api'
 
 // Types
 export interface SalaryStructure {
@@ -27,10 +28,11 @@ interface CreateSalaryStructureData {
 
 // Fetch all salary structures
 export function useSalaryStructures() {
+  const apiPath = useOrgApi()
   return useQuery({
-    queryKey: ['salary-structures'],
+    queryKey: [apiPath('/admin/salary-structures')],
     queryFn: async () => {
-      const response = await fetch('/api/admin/salary-structures')
+      const response = await fetch(apiPath('/admin/salary-structures'))
       if (!response.ok) {
         throw new Error('Failed to fetch salary structures')
       }
@@ -41,10 +43,11 @@ export function useSalaryStructures() {
 
 // Fetch a single salary structure by ID
 export function useSalaryStructure(id: string) {
+  const apiPath = useOrgApi()
   return useQuery({
-    queryKey: ['salary-structures', id],
+    queryKey: [apiPath(`/admin/salary-structures/${id}`)],
     queryFn: async () => {
-      const response = await fetch(`/api/admin/salary-structures/${id}`)
+      const response = await fetch(apiPath(`/admin/salary-structures/${id}`))
       if (!response.ok) {
         throw new Error('Failed to fetch salary structure')
       }
@@ -56,11 +59,12 @@ export function useSalaryStructure(id: string) {
 
 // Create a new salary structure
 export function useCreateSalaryStructure() {
+  const apiPath = useOrgApi()
   const queryClient = useQueryClient()
   
   return useMutation({
     mutationFn: async (data: CreateSalaryStructureData) => {
-      const response = await fetch('/api/admin/salary-structures', {
+      const response = await fetch(apiPath('/admin/salary-structures'), {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -77,7 +81,7 @@ export function useCreateSalaryStructure() {
     },
     onSuccess: () => {
       // Invalidate the salary structures query to refetch the data
-      queryClient.invalidateQueries({ queryKey: ['salary-structures'] })
+      queryClient.invalidateQueries({ queryKey: [apiPath('/admin/salary-structures')] })
       toast.success('Salary structure created successfully')
     },
     onError: (error) => {
@@ -88,11 +92,12 @@ export function useCreateSalaryStructure() {
 
 // Update a salary structure
 export function useUpdateSalaryStructure(id: string) {
+  const apiPath = useOrgApi()
   const queryClient = useQueryClient()
   
   return useMutation({
     mutationFn: async (data: CreateSalaryStructureData) => {
-      const response = await fetch(`/api/admin/salary-structures/${id}`, {
+      const response = await fetch(apiPath(`/admin/salary-structures/${id}`), {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -109,8 +114,8 @@ export function useUpdateSalaryStructure(id: string) {
     },
     onSuccess: () => {
       // Invalidate both the collection and the individual item
-      queryClient.invalidateQueries({ queryKey: ['salary-structures'] })
-      queryClient.invalidateQueries({ queryKey: ['salary-structures', id] })
+      queryClient.invalidateQueries({ queryKey: [apiPath('/admin/salary-structures')] })
+      queryClient.invalidateQueries({ queryKey: [apiPath(`/admin/salary-structures/${id}`)] })
       toast.success('Salary structure updated successfully')
     },
     onError: (error) => {
@@ -121,11 +126,12 @@ export function useUpdateSalaryStructure(id: string) {
 
 // Delete a salary structure
 export function useDeleteSalaryStructure() {
+  const apiPath = useOrgApi()
   const queryClient = useQueryClient()
   
   return useMutation({
     mutationFn: async (id: string) => {
-      const response = await fetch(`/api/admin/salary-structures/${id}`, {
+      const response = await fetch(apiPath(`/admin/salary-structures/${id}`), {
         method: 'DELETE',
       })
       
@@ -137,7 +143,7 @@ export function useDeleteSalaryStructure() {
       return response.json()
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['salary-structures'] })
+      queryClient.invalidateQueries({ queryKey: [apiPath('/admin/salary-structures')] })
       toast.success('Salary structure deleted successfully')
     },
     onError: (error) => {

@@ -24,6 +24,8 @@ import {
 } from "lucide-react"
 import Link from "next/link"
 import { useEffect, useState } from "react"
+import { useOrgApi } from "@/hooks/use-org-api"
+import { useCurrentTenant } from "@/components/tenant/tenant-provider"
 
 /**
  * HR Dashboard Component
@@ -34,6 +36,8 @@ import { useEffect, useState } from "react"
  * @returns {JSX.Element} The HR dashboard
  */
 export function HRDashboard() {
+  const apiPath = useOrgApi()
+  const { slug } = useCurrentTenant()
   const [dashboardData, setDashboardData] = useState<any>(null)
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
@@ -42,7 +46,7 @@ export function HRDashboard() {
     async function fetchDashboardData() {
       try {
         setIsLoading(true)
-        const response = await fetch('/api/hr/dashboard')
+        const response = await fetch(apiPath("/hr/dashboard"))
         
         if (!response.ok) {
           throw new Error('Failed to fetch dashboard data')
@@ -173,7 +177,7 @@ export function HRDashboard() {
               </CardContent>
               <CardFooter>
                 <Button variant="ghost" size="sm" asChild>
-                  <Link href="/hr/employees" className="gap-1">
+                  <Link href={`/${slug}/hr/employees`} className="gap-1">
                     View Employees <ChevronRight className="h-4 w-4" />
                   </Link>
                 </Button>
@@ -265,7 +269,7 @@ export function HRDashboard() {
               </CardContent>
               <CardFooter>
                 <Button variant="ghost" size="sm" asChild>
-                  <Link href="/hr/leaves" className="gap-1">
+                  <Link href={`/${slug}/hr/leaves`} className="gap-1">
                     View All Leaves <ChevronRight className="h-4 w-4" />
                   </Link>
                 </Button>
@@ -325,7 +329,7 @@ export function HRDashboard() {
               </CardContent>
               <CardFooter>
                 <Button variant="ghost" size="sm" asChild>
-                  <Link href="/hr/payroll" className="gap-1">
+                  <Link href={`/${slug}/hr/payroll`} className="gap-1">
                     Manage Payroll <ChevronRight className="h-4 w-4" />
                   </Link>
                 </Button>
@@ -379,13 +383,13 @@ export function HRDashboard() {
               </CardHeader>
               <CardContent className="space-y-2">
                 <Button variant="outline" className="w-full justify-start" asChild>
-                  <Link href="/hr/employees">
+                  <Link href={`/${slug}/hr/employees`}>
                     <Users className="mr-2 h-4 w-4" />
                     View All Employees
                   </Link>
                 </Button>
                 <Button variant="outline" className="w-full justify-start" asChild>
-                  <Link href="/hr/onboarding">
+                  <Link href={`/${slug}/hr/onboarding`}>
                     <UserPlus className="mr-2 h-4 w-4" />
                     Onboard New Employee
                   </Link>
@@ -400,13 +404,13 @@ export function HRDashboard() {
               </CardHeader>
               <CardContent className="space-y-2">
                 <Button variant="outline" className="w-full justify-start" asChild>
-                  <Link href="/hr/leaves">
+                  <Link href={`/${slug}/hr/leaves`}>
                     <Calendar className="mr-2 h-4 w-4" />
                     View Leave Requests
                   </Link>
                 </Button>
                 <Button variant="outline" className="w-full justify-start" asChild>
-                  <Link href="/hr/leaves?filter=pending">
+                  <Link href={`/${slug}/hr/leaves?filter=pending`}>
                     <AlertCircle className="mr-2 h-4 w-4" />
                     Pending Approvals
                   </Link>
@@ -421,13 +425,13 @@ export function HRDashboard() {
               </CardHeader>
               <CardContent className="space-y-2">
                 <Button variant="outline" className="w-full justify-start" asChild>
-                  <Link href="/hr/attendance">
+                  <Link href={`/${slug}/hr/attendance`}>
                     <Clock className="mr-2 h-4 w-4" />
                     View Attendance
                   </Link>
                 </Button>
                 <Button variant="outline" className="w-full justify-start" asChild>
-                  <Link href="/hr/payroll">
+                  <Link href={`/${slug}/hr/payroll`}>
                     <CreditCard className="mr-2 h-4 w-4" />
                     Process Payroll
                   </Link>

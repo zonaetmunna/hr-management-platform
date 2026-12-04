@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/card";
 import { Loader2 } from "lucide-react";
 import { useEffect, useState } from 'react';
+import { useOrgApi } from "@/hooks/use-org-api";
 
 interface Project {
   id: string;
@@ -21,6 +22,7 @@ interface Project {
 }
 
 export function ProjectManagement() {
+  const apiPath = useOrgApi();
   const [projects, setProjects] = useState<Project[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -32,7 +34,7 @@ export function ProjectManagement() {
   const fetchProjects = async () => {
     try {
       // TODO: Replace with actual API call
-      const response = await fetch('/api/projects');
+      const response = await fetch(apiPath('/projects'));
       if (!response.ok) {
         throw new Error('Failed to fetch projects');
       }

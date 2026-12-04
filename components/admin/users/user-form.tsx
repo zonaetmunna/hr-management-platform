@@ -29,6 +29,7 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { useEffect, useState } from "react"
 import { useForm } from "react-hook-form"
 import * as z from "zod"
+import { useOrgApi } from "@/hooks/use-org-api"
 
 interface Department {
   id: string
@@ -59,6 +60,7 @@ const formSchema = z.object({
 })
 
 export function UserForm({ open, onOpenChange, user, onSuccess }: UserFormProps) {
+  const apiPath = useOrgApi()
   const isEditing = !!user
   const [departments, setDepartments] = useState<Department[]>([])
   const [loading, setLoading] = useState(false)
@@ -70,7 +72,7 @@ export function UserForm({ open, onOpenChange, user, onSuccess }: UserFormProps)
       name: "",
       email: "",
       password: "",
-      role: "employee",
+      role: "EMPLOYEE",
       departmentId: undefined,
     },
   })
@@ -93,7 +95,7 @@ export function UserForm({ open, onOpenChange, user, onSuccess }: UserFormProps)
         name: "",
         email: "",
         password: "",
-        role: "employee",
+        role: "EMPLOYEE",
         departmentId: undefined,
       })
     }
@@ -101,7 +103,7 @@ export function UserForm({ open, onOpenChange, user, onSuccess }: UserFormProps)
 
   async function fetchDepartments() {
     try {
-      const response = await fetch("/api/admin/departments")
+      const response = await fetch(apiPath("/admin/departments"))
       if (!response.ok) {
         throw new Error("Failed to fetch departments")
       }
@@ -117,7 +119,7 @@ export function UserForm({ open, onOpenChange, user, onSuccess }: UserFormProps)
     setError(null)
 
     try {
-      const url = isEditing ? `/api/admin/users/${user.id}` : "/api/admin/users"
+      const url = isEditing ? apiPath(`/admin/users/${user.id}`) : apiPath("/admin/users")
       const method = isEditing ? "PATCH" : "POST"
 
       // If editing and password is empty, remove it from the payload
@@ -208,10 +210,10 @@ export function UserForm({ open, onOpenChange, user, onSuccess }: UserFormProps)
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
-                      <SelectItem value="admin">Admin</SelectItem>
-                      <SelectItem value="hr">HR</SelectItem>
-                      <SelectItem value="team-lead">Team Lead</SelectItem>
-                      <SelectItem value="employee">Employee</SelectItem>
+                      <SelectItem value="OWNER">Owner</SelectItem>
+                      <SelectItem value="HR_ADMIN">HR Admin</SelectItem>
+                      <SelectItem value="MANAGER">Manager</SelectItem>
+                      <SelectItem value="EMPLOYEE">Employee</SelectItem>
                     </SelectContent>
                   </Select>
                   <FormMessage />

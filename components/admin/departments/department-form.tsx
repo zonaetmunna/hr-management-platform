@@ -22,6 +22,7 @@ import { useState } from "react"
 import { useForm } from "react-hook-form"
 import { toast } from "sonner"
 import * as z from "zod"
+import { useOrgApi } from "@/hooks/use-org-api"
 
 const formSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters"),
@@ -46,6 +47,7 @@ export function DepartmentForm({
   department,
   onSuccess,
 }: DepartmentFormProps) {
+  const apiPath = useOrgApi()
   const [loading, setLoading] = useState(false)
 
   const form = useForm<z.infer<typeof formSchema>>({
@@ -60,8 +62,8 @@ export function DepartmentForm({
     try {
       setLoading(true)
       const url = department
-        ? `/api/admin/departments/${department.id}`
-        : "/api/admin/departments"
+        ? apiPath(`/admin/departments/${department.id}`)
+        : apiPath("/admin/departments")
       const method = department ? "PUT" : "POST"
 
       const response = await fetch(url, {

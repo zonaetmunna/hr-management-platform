@@ -26,12 +26,9 @@ const eslintConfig = [
       "node_modules/**",
       
       // Specific problematic files
-      "app/test-prisma/**/*.ts",
-      "app/test-prisma/**/*.tsx",
       "app/api/**/*.ts",
       "app/api/**/*.tsx",
-      "components/ui/chart.tsx",
-      "app/dashboard/page.tsx"
+      "components/ui/chart.tsx"
     ]
   }
 ];

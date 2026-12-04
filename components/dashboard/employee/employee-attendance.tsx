@@ -11,6 +11,7 @@ import { format } from "date-fns"
 import { Calendar, CheckCircle, ChevronLeft, ChevronRight, Clock, Download, XCircle } from "lucide-react"
 import { useEffect, useState } from "react"
 import { toast } from "react-hot-toast"
+import { useOrgApi } from "@/hooks/use-org-api"
 
 // Mock attendance data for the current employee
 const mockAttendanceData: AttendanceRecord[] = [
@@ -111,6 +112,7 @@ interface AttendanceRecord {
  * @returns {JSX.Element} The employee attendance component
  */
 export function EmployeeAttendance() {
+  const apiPath = useOrgApi()
   const [month, setMonth] = useState<string>(format(new Date(), 'MMMM yyyy'))
   const [attendanceData, setAttendanceData] = useState<AttendanceRecord[]>([])
   const [summary, setSummary] = useState({
@@ -167,7 +169,7 @@ export function EmployeeAttendance() {
       const monthNumber = monthNames.indexOf(monthName) + 1
       
       // Fetch attendance data for the selected month
-      const response = await fetch(`/api/employee/attendance?month=${year}-${monthNumber.toString().padStart(2, '0')}`)
+      const response = await fetch(apiPath(`/employee/attendance?month=${year}-${monthNumber.toString().padStart(2, '0')}`))
       
       if (!response.ok) {
         throw new Error("Failed to fetch attendance data")
@@ -212,7 +214,7 @@ export function EmployeeAttendance() {
   // Function to handle check-in for today
   const handleCheckIn = async () => {
     try {
-      const response = await fetch('/api/employee/attendance', {
+      const response = await fetch(apiPath("/employee/attendance"), {
         method: 'POST',
       })
       
@@ -233,7 +235,7 @@ export function EmployeeAttendance() {
   // Function to handle check-out for today
   const handleCheckOut = async () => {
     try {
-      const response = await fetch('/api/employee/attendance', {
+      const response = await fetch(apiPath("/employee/attendance"), {
         method: 'PUT',
       })
       
