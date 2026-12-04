@@ -49,3 +49,10 @@ Open http://localhost:3000 and sign in as `owner@acme.test` / `password123`.
 - [Architecture](docs/architecture.md): how tenancy, RLS and the leave workflow fit together
 - [Features](docs/features.md): what is done, partial and planned
 - [How to run](docs/how-to-run.md): setup, env vars, troubleshooting
+
+## Versions
+
+| Version | Stack | Where |
+|---|---|---|
+| v1 | Single-company HR system (university project): Next.js, Prisma, NextAuth | tag `v1.0.0` |
+| v2 | Multi-tenant HR SaaS: org per URL, PostgreSQL RLS, leave approval workflow, payroll CSV export, split services | branch `v2` (becomes `main`, tag `v2.0.0`) |
