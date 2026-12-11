@@ -10,11 +10,13 @@ export async function GET(request: NextRequest) {
     const user = await findCurrentUser(tenant)
     const { searchParams } = new URL(request.url)
 
-    return NextResponse.json(await listGoals(tenant, user, {
-      category: searchParams.get("category"),
-      status: searchParams.get("status"),
-      targetUserId: searchParams.get("userId"),
-    }))
+    return NextResponse.json(
+      await listGoals(tenant, user, {
+        category: searchParams.get("category"),
+        status: searchParams.get("status"),
+        targetUserId: searchParams.get("userId"),
+      }),
+    )
   } catch (error) {
     return errorResponse(error, "Error fetching goals:")
   }

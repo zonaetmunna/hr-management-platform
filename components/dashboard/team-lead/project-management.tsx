@@ -1,57 +1,52 @@
-'use client';
+"use client"
 
-import { Alert, AlertDescription } from "@/components/ui/alert";
-import { Button } from "@/components/ui/button";
-import {
-    Card,
-    CardContent,
-    CardHeader,
-    CardTitle,
-} from "@/components/ui/card";
-import { Loader2 } from "lucide-react";
-import { useCallback, useEffect, useState } from 'react';
-import { useOrgApi } from "@/hooks/use-org-api";
+import { Alert, AlertDescription } from "@/components/ui/alert"
+import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Loader2 } from "lucide-react"
+import { useCallback, useEffect, useState } from "react"
+import { useOrgApi } from "@/hooks/use-org-api"
 
 interface Project {
-  id: string;
-  name: string;
-  description: string;
-  status: 'active' | 'completed' | 'on-hold';
-  startDate: string;
-  endDate: string;
+  id: string
+  name: string
+  description: string
+  status: "active" | "completed" | "on-hold"
+  startDate: string
+  endDate: string
 }
 
 export function ProjectManagement() {
-  const apiPath = useOrgApi();
-  const [projects, setProjects] = useState<Project[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const apiPath = useOrgApi()
+  const [projects, setProjects] = useState<Project[]>([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState<string | null>(null)
 
   const fetchProjects = useCallback(async () => {
     try {
-      const response = await fetch(apiPath('/projects'));
+      const response = await fetch(apiPath("/projects"))
       if (!response.ok) {
-        throw new Error('Failed to fetch projects');
+        throw new Error("Failed to fetch projects")
       }
-      const data = await response.json();
-      setProjects(data);
+      const data = await response.json()
+      setProjects(data)
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to load projects');
+      setError(err instanceof Error ? err.message : "Failed to load projects")
     } finally {
-      setLoading(false);
+      setLoading(false)
     }
-  }, [apiPath]);
+  }, [apiPath])
 
   useEffect(() => {
-    fetchProjects();
-  }, [fetchProjects]);
+    fetchProjects()
+  }, [fetchProjects])
 
   if (loading) {
     return (
       <div className="flex items-center justify-center h-full">
         <Loader2 className="h-8 w-8 animate-spin" />
       </div>
-    );
+    )
   }
 
   if (error) {
@@ -59,7 +54,7 @@ export function ProjectManagement() {
       <Alert variant="destructive">
         <AlertDescription>{error}</AlertDescription>
       </Alert>
-    );
+    )
   }
 
   return (
@@ -68,7 +63,7 @@ export function ProjectManagement() {
         <h1 className="text-2xl font-bold">Project Management</h1>
         <Button>Add New Project</Button>
       </div>
-      
+
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {projects.map((project) => (
           <Card key={project.id}>
@@ -78,11 +73,15 @@ export function ProjectManagement() {
             <CardContent>
               <p className="text-sm text-gray-500">{project.description}</p>
               <div className="mt-2">
-                <span className={`inline-block px-2 py-1 rounded-full text-xs ${
-                  project.status === 'active' ? 'bg-green-100 text-green-800' :
-                  project.status === 'completed' ? 'bg-blue-100 text-blue-800' :
-                  'bg-yellow-100 text-yellow-800'
-                }`}>
+                <span
+                  className={`inline-block px-2 py-1 rounded-full text-xs ${
+                    project.status === "active"
+                      ? "bg-green-100 text-green-800"
+                      : project.status === "completed"
+                        ? "bg-blue-100 text-blue-800"
+                        : "bg-yellow-100 text-yellow-800"
+                  }`}
+                >
                   {project.status.charAt(0).toUpperCase() + project.status.slice(1)}
                 </span>
               </div>
@@ -95,5 +94,5 @@ export function ProjectManagement() {
         ))}
       </div>
     </div>
-  );
-} 
+  )
+}

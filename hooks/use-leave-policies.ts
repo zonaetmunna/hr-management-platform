@@ -1,6 +1,6 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { toast } from 'sonner'
-import { useOrgApi } from '@/hooks/use-org-api'
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
+import { toast } from "sonner"
+import { useOrgApi } from "@/hooks/use-org-api"
 
 // Types
 export interface LeavePolicy {
@@ -26,14 +26,14 @@ interface CreateLeavePolicyData {
 export function useLeavePolicies() {
   const apiPath = useOrgApi()
   return useQuery({
-    queryKey: [apiPath('/admin/leave-policies')],
+    queryKey: [apiPath("/admin/leave-policies")],
     queryFn: async () => {
-      const response = await fetch(apiPath('/admin/leave-policies'))
+      const response = await fetch(apiPath("/admin/leave-policies"))
       if (!response.ok) {
-        throw new Error('Failed to fetch leave policies')
+        throw new Error("Failed to fetch leave policies")
       }
       return response.json() as Promise<LeavePolicy[]>
-    }
+    },
   })
 }
 
@@ -45,11 +45,11 @@ export function useLeavePolicy(id: string) {
     queryFn: async () => {
       const response = await fetch(apiPath(`/admin/leave-policies/${id}`))
       if (!response.ok) {
-        throw new Error('Failed to fetch leave policy')
+        throw new Error("Failed to fetch leave policy")
       }
       return response.json() as Promise<LeavePolicy>
     },
-    enabled: !!id
+    enabled: !!id,
   })
 }
 
@@ -57,32 +57,32 @@ export function useLeavePolicy(id: string) {
 export function useCreateLeavePolicy() {
   const apiPath = useOrgApi()
   const queryClient = useQueryClient()
-  
+
   return useMutation({
     mutationFn: async (data: CreateLeavePolicyData) => {
-      const response = await fetch(apiPath('/admin/leave-policies'), {
-        method: 'POST',
+      const response = await fetch(apiPath("/admin/leave-policies"), {
+        method: "POST",
         headers: {
-          'Content-Type': 'application/json',
+          "Content-Type": "application/json",
         },
         body: JSON.stringify(data),
       })
-      
+
       if (!response.ok) {
         const errorData = await response.json()
-        throw new Error(errorData.error || 'Failed to create leave policy')
+        throw new Error(errorData.error || "Failed to create leave policy")
       }
-      
+
       return response.json()
     },
     onSuccess: () => {
       // Invalidate the leave policies query to refetch the data
-      queryClient.invalidateQueries({ queryKey: [apiPath('/admin/leave-policies')] })
-      toast.success('Leave policy created successfully')
+      queryClient.invalidateQueries({ queryKey: [apiPath("/admin/leave-policies")] })
+      toast.success("Leave policy created successfully")
     },
     onError: (error) => {
-      toast.error(error instanceof Error ? error.message : 'Failed to create leave policy')
-    }
+      toast.error(error instanceof Error ? error.message : "Failed to create leave policy")
+    },
   })
 }
 
@@ -90,33 +90,33 @@ export function useCreateLeavePolicy() {
 export function useUpdateLeavePolicy(id: string) {
   const apiPath = useOrgApi()
   const queryClient = useQueryClient()
-  
+
   return useMutation({
     mutationFn: async (data: CreateLeavePolicyData) => {
       const response = await fetch(apiPath(`/admin/leave-policies/${id}`), {
-        method: 'PUT',
+        method: "PUT",
         headers: {
-          'Content-Type': 'application/json',
+          "Content-Type": "application/json",
         },
         body: JSON.stringify(data),
       })
-      
+
       if (!response.ok) {
         const errorData = await response.json()
-        throw new Error(errorData.error || 'Failed to update leave policy')
+        throw new Error(errorData.error || "Failed to update leave policy")
       }
-      
+
       return response.json()
     },
     onSuccess: () => {
       // Invalidate both the collection and the individual item
-      queryClient.invalidateQueries({ queryKey: [apiPath('/admin/leave-policies')] })
+      queryClient.invalidateQueries({ queryKey: [apiPath("/admin/leave-policies")] })
       queryClient.invalidateQueries({ queryKey: [apiPath(`/admin/leave-policies/${id}`)] })
-      toast.success('Leave policy updated successfully')
+      toast.success("Leave policy updated successfully")
     },
     onError: (error) => {
-      toast.error(error instanceof Error ? error.message : 'Failed to update leave policy')
-    }
+      toast.error(error instanceof Error ? error.message : "Failed to update leave policy")
+    },
   })
 }
 
@@ -124,26 +124,26 @@ export function useUpdateLeavePolicy(id: string) {
 export function useDeleteLeavePolicy() {
   const apiPath = useOrgApi()
   const queryClient = useQueryClient()
-  
+
   return useMutation({
     mutationFn: async (id: string) => {
       const response = await fetch(apiPath(`/admin/leave-policies/${id}`), {
-        method: 'DELETE',
+        method: "DELETE",
       })
-      
+
       if (!response.ok) {
         const errorData = await response.json()
-        throw new Error(errorData.error || 'Failed to delete leave policy')
+        throw new Error(errorData.error || "Failed to delete leave policy")
       }
-      
+
       return response.json()
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: [apiPath('/admin/leave-policies')] })
-      toast.success('Leave policy deleted successfully')
+      queryClient.invalidateQueries({ queryKey: [apiPath("/admin/leave-policies")] })
+      toast.success("Leave policy deleted successfully")
     },
     onError: (error) => {
-      toast.error(error instanceof Error ? error.message : 'Failed to delete leave policy')
-    }
+      toast.error(error instanceof Error ? error.message : "Failed to delete leave policy")
+    },
   })
-} 
+}

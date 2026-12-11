@@ -4,7 +4,8 @@ export const feedbackToTeam = [
     recipient: "John Smith",
     position: "Senior Developer",
     date: "2023-07-01",
-    content: "Great job on the new authentication system. Your code was clean, well-documented, and delivered on time. I especially appreciated how you handled the edge cases we discussed.",
+    content:
+      "Great job on the new authentication system. Your code was clean, well-documented, and delivered on time. I especially appreciated how you handled the edge cases we discussed.",
     status: "Delivered",
     type: "Positive",
   },
@@ -13,7 +14,8 @@ export const feedbackToTeam = [
     recipient: "Emily Johnson",
     position: "Frontend Developer",
     date: "2023-06-28",
-    content: "Your work on the UI components has been solid, but I'd like to see more attention to accessibility standards. Let's schedule some time to review the WCAG guidelines together.",
+    content:
+      "Your work on the UI components has been solid, but I'd like to see more attention to accessibility standards. Let's schedule some time to review the WCAG guidelines together.",
     status: "Delivered",
     type: "Constructive",
   },
@@ -22,7 +24,8 @@ export const feedbackToTeam = [
     recipient: "Michael Davis",
     position: "Backend Developer",
     date: "2023-06-25",
-    content: "I've noticed your API documentation could use improvement. Please ensure all endpoints are properly documented with examples and error responses for better team collaboration.",
+    content:
+      "I've noticed your API documentation could use improvement. Please ensure all endpoints are properly documented with examples and error responses for better team collaboration.",
     status: "Delivered",
     type: "Constructive",
   },
@@ -31,7 +34,8 @@ export const feedbackToTeam = [
     recipient: "Sarah Wilson",
     position: "UI/UX Designer",
     date: "2023-06-20",
-    content: "The latest design system components you created are excellent - they're consistent, intuitive, and address all the requirements. The team has already mentioned how much easier they are to implement.",
+    content:
+      "The latest design system components you created are excellent - they're consistent, intuitive, and address all the requirements. The team has already mentioned how much easier they are to implement.",
     status: "Delivered",
     type: "Positive",
   },
@@ -52,7 +56,8 @@ export const feedbackFromTeam = [
     sender: "John Smith",
     position: "Senior Developer",
     date: "2023-06-30",
-    content: "I appreciate the autonomy you give me on projects while still providing guidance when needed. Our weekly check-ins have been very valuable for staying aligned.",
+    content:
+      "I appreciate the autonomy you give me on projects while still providing guidance when needed. Our weekly check-ins have been very valuable for staying aligned.",
     type: "Positive",
   },
   {
@@ -60,7 +65,8 @@ export const feedbackFromTeam = [
     sender: "Emily Johnson",
     position: "Frontend Developer",
     date: "2023-06-27",
-    content: "Sometimes our sprint planning meetings run longer than necessary. Could we try a more structured agenda to make them more efficient?",
+    content:
+      "Sometimes our sprint planning meetings run longer than necessary. Could we try a more structured agenda to make them more efficient?",
     type: "Constructive",
   },
   {
@@ -68,7 +74,8 @@ export const feedbackFromTeam = [
     sender: "Team",
     position: "Anonymous Feedback",
     date: "2023-06-22",
-    content: "The new project management process is working well, but we'd appreciate more notice when deadlines change. It can be difficult to adjust our schedules on short notice.",
+    content:
+      "The new project management process is working well, but we'd appreciate more notice when deadlines change. It can be difficult to adjust our schedules on short notice.",
     type: "Constructive",
   },
 ]

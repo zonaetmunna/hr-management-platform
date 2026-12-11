@@ -10,7 +10,10 @@ const memberSelect = {
   user: { select: { id: true, name: true, email: true, departmentId: true } },
 } as const
 
-type MemberRow = { role: string; user: { id: string; name: string | null; email: string; departmentId: string | null } }
+type MemberRow = {
+  role: string
+  user: { id: string; name: string | null; email: string; departmentId: string | null }
+}
 
 // The users table in the UI shows one row per person with their role in this org.
 function toMemberView(row: MemberRow) {

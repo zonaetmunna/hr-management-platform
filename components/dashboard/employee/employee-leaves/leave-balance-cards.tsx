@@ -18,9 +18,7 @@ export function LeaveBalanceCards({ balances }: { balances: LeaveBalances }) {
             <CardDescription>{description}</CardDescription>
           </CardHeader>
           <CardContent>
-            <div className="text-3xl font-bold">
-              {balances[key].remaining} days
-            </div>
+            <div className="text-3xl font-bold">{balances[key].remaining} days</div>
             <p className="text-sm text-muted-foreground">
               Remaining from {balances[key].total} days allowance
             </p>

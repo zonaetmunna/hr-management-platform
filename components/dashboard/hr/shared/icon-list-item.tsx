@@ -10,7 +10,14 @@ interface IconListItemProps {
   action: ReactNode
 }
 
-export function IconListItem({ icon: Icon, circleClassName, iconClassName, title, subtitle, action }: IconListItemProps) {
+export function IconListItem({
+  icon: Icon,
+  circleClassName,
+  iconClassName,
+  title,
+  subtitle,
+  action,
+}: IconListItemProps) {
   return (
     <div className="flex items-center justify-between">
       <div className="flex items-center gap-3">

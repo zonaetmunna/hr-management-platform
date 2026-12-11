@@ -31,7 +31,11 @@ const languageOptions = [
 export function GeneralTab() {
   return (
     <TabsContent value="general" className="space-y-4">
-      <SettingsCard title="General Settings" description="Manage basic system configuration." footer={<SaveButton />}>
+      <SettingsCard
+        title="General Settings"
+        description="Manage basic system configuration."
+        footer={<SaveButton />}
+      >
         <SettingField id="company-name" label="Company Name">
           <Input id="company-name" defaultValue="Acme Corporation" />
         </SettingField>
@@ -61,7 +65,11 @@ export function GeneralTab() {
         />
       </SettingsCard>
 
-      <SettingsCard title="Company Information" description="Update your company details." footer={<SaveButton />}>
+      <SettingsCard
+        title="Company Information"
+        description="Update your company details."
+        footer={<SaveButton />}
+      >
         <SettingField id="company-address" label="Company Address">
           <Textarea id="company-address" defaultValue="123 Main St, San Francisco, CA 94105" />
         </SettingField>

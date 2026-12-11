@@ -31,7 +31,7 @@ async function isInTeam({ db }: Tenant, manager: User, memberId: string) {
 async function assertCanChangeGoal(tenant: Tenant, user: User, goalUserId: string, action: string) {
   const { role } = tenant
   if (goalUserId === user.id || role === "OWNER" || role === "HR_ADMIN") return
-  if (role === "MANAGER" && await isInTeam(tenant, user, goalUserId)) return
+  if (role === "MANAGER" && (await isInTeam(tenant, user, goalUserId))) return
   throw new HttpError(403, `You do not have permission to ${action} this goal`)
 }
 
@@ -41,7 +41,7 @@ export async function listGoals(tenant: Tenant, user: User, filter: GoalFilter) 
   const whereCondition: Prisma.GoalWhereInput = {}
 
   if (targetUserId && (role === "OWNER" || role === "HR_ADMIN" || role === "MANAGER")) {
-    if (role === "MANAGER" && !await isInTeam(tenant, user, targetUserId)) {
+    if (role === "MANAGER" && !(await isInTeam(tenant, user, targetUserId))) {
       throw new HttpError(403, "You do not have permission to view this user's goals")
     }
     whereCondition.userId = targetUserId
@@ -62,9 +62,8 @@ export async function listGoals(tenant: Tenant, user: User, filter: GoalFilter) 
   const totalGoals = goals.length
   const completedGoals = goals.filter((goal) => goal.status === "Completed").length
   const inProgressGoals = goals.filter((goal) => goal.status === "In Progress").length
-  const overallProgress = totalGoals > 0
-    ? Math.round(goals.reduce((acc, goal) => acc + goal.progress, 0) / totalGoals)
-    : 0
+  const overallProgress =
+    totalGoals > 0 ? Math.round(goals.reduce((acc, goal) => acc + goal.progress, 0) / totalGoals) : 0
 
   return { goals, stats: { totalGoals, completedGoals, inProgressGoals, overallProgress } }
 }
@@ -77,7 +76,7 @@ export async function createGoal(tenant: Tenant, user: User, data: GoalInput) {
   let targetUserId = user.id
 
   if (data.userId && (role === "OWNER" || role === "HR_ADMIN" || role === "MANAGER")) {
-    if (role === "MANAGER" && !await isInTeam(tenant, user, data.userId)) {
+    if (role === "MANAGER" && !(await isInTeam(tenant, user, data.userId))) {
       throw new HttpError(403, "You do not have permission to create goals for this user")
     }
     targetUserId = data.userId

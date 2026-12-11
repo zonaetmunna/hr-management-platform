@@ -8,11 +8,46 @@ export interface Role {
 }
 
 export const roles: Role[] = [
-  { id: 1, name: "Admin", description: "Full system access with all permissions", users: 5, permissions: 42, status: "Active" },
-  { id: 2, name: "HR Manager", description: "Manages HR functions and employee data", users: 12, permissions: 28, status: "Active" },
-  { id: 3, name: "Team Lead", description: "Manages team members and projects", users: 24, permissions: 18, status: "Active" },
-  { id: 4, name: "Employee", description: "Basic access to employee self-service", users: 98, permissions: 8, status: "Active" },
-  { id: 5, name: "Contractor", description: "Limited access for external contractors", users: 15, permissions: 5, status: "Inactive" },
+  {
+    id: 1,
+    name: "Admin",
+    description: "Full system access with all permissions",
+    users: 5,
+    permissions: 42,
+    status: "Active",
+  },
+  {
+    id: 2,
+    name: "HR Manager",
+    description: "Manages HR functions and employee data",
+    users: 12,
+    permissions: 28,
+    status: "Active",
+  },
+  {
+    id: 3,
+    name: "Team Lead",
+    description: "Manages team members and projects",
+    users: 24,
+    permissions: 18,
+    status: "Active",
+  },
+  {
+    id: 4,
+    name: "Employee",
+    description: "Basic access to employee self-service",
+    users: 98,
+    permissions: 8,
+    status: "Active",
+  },
+  {
+    id: 5,
+    name: "Contractor",
+    description: "Limited access for external contractors",
+    users: 15,
+    permissions: 5,
+    status: "Inactive",
+  },
 ]
 
 export const permissionGroups = [

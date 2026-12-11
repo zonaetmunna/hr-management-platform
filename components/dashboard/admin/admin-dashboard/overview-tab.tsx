@@ -19,7 +19,7 @@ export function OverviewTab({ stats }: { stats: AdminDashboardStats }) {
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
-              {departmentData.map(dept => {
+              {departmentData.map((dept) => {
                 const percentage = Math.round((dept.employeeCount / totalEmployees) * 100)
                 return (
                   <div className="space-y-2" key={dept.id}>
@@ -57,10 +57,25 @@ export function OverviewTab({ stats }: { stats: AdminDashboardStats }) {
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
-              <SummaryRow label="Total Payroll Amount" value={`$${(stats.totalPayroll / 1000000).toFixed(2)}M`} />
-              <SummaryRow label="Payroll Status" value="In Progress" valueClassName="text-sm font-medium text-amber-500" />
-              <SummaryRow label="Processing Date" value="25th of Month" valueClassName="text-sm font-medium" />
-              <SummaryRow label="Next Payroll" value="12 days remaining" valueClassName="text-sm font-medium" />
+              <SummaryRow
+                label="Total Payroll Amount"
+                value={`$${(stats.totalPayroll / 1000000).toFixed(2)}M`}
+              />
+              <SummaryRow
+                label="Payroll Status"
+                value="In Progress"
+                valueClassName="text-sm font-medium text-amber-500"
+              />
+              <SummaryRow
+                label="Processing Date"
+                value="25th of Month"
+                valueClassName="text-sm font-medium"
+              />
+              <SummaryRow
+                label="Next Payroll"
+                value="12 days remaining"
+                valueClassName="text-sm font-medium"
+              />
             </div>
           </CardContent>
         </Card>

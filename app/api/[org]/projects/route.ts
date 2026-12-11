@@ -26,7 +26,10 @@ export async function POST(request: Request) {
     const { db, organization } = await requireRole("OWNER", "HR_ADMIN", "MANAGER")
     const parsed = projectSchema.safeParse(await request.json())
     if (!parsed.success) {
-      return NextResponse.json({ error: "Missing required fields", details: parsed.error.errors }, { status: 400 })
+      return NextResponse.json(
+        { error: "Missing required fields", details: parsed.error.errors },
+        { status: 400 },
+      )
     }
     const project = await db.project.create({ data: { ...parsed.data, organizationId: organization.id } })
     return NextResponse.json(project, { status: 201 })

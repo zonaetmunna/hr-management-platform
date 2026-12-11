@@ -46,23 +46,23 @@ export async function getEmployeeDashboard({ db, userId }: Tenant) {
   const today = new Date()
   const firstDayOfMonth = new Date(today.getFullYear(), today.getMonth(), 1)
 
-  const currentMonthAttendance = attendances.filter((a: Attendance) =>
-    new Date(a.date) >= firstDayOfMonth && new Date(a.date) <= today
+  const currentMonthAttendance = attendances.filter(
+    (a: Attendance) => new Date(a.date) >= firstDayOfMonth && new Date(a.date) <= today,
   )
   const workingDaysCount = getWorkingDaysCount(firstDayOfMonth, today)
   const presentDaysCount = currentMonthAttendance.filter((a: Attendance) => a.status === "present").length
-  const attendancePercentage = workingDaysCount > 0
-    ? Math.round((presentDaysCount / workingDaysCount) * 100)
-    : 100
+  const attendancePercentage =
+    workingDaysCount > 0 ? Math.round((presentDaysCount / workingDaysCount) * 100) : 100
 
-  const usedLeaves = leaves.filter((l: Leave) =>
-    l.status === "APPROVED" &&
-    new Date(l.startDate).getFullYear() === today.getFullYear()
-  ).reduce((total: number, leave: Leave) => {
-    const start = new Date(leave.startDate)
-    const end = new Date(leave.endDate)
-    return total + Math.ceil((end.getTime() - start.getTime()) / DAY_MS) + 1
-  }, 0)
+  const usedLeaves = leaves
+    .filter(
+      (l: Leave) => l.status === "APPROVED" && new Date(l.startDate).getFullYear() === today.getFullYear(),
+    )
+    .reduce((total: number, leave: Leave) => {
+      const start = new Date(leave.startDate)
+      const end = new Date(leave.endDate)
+      return total + Math.ceil((end.getTime() - start.getTime()) / DAY_MS) + 1
+    }, 0)
 
   const nextMonth = today.getMonth() === 11 ? 0 : today.getMonth() + 1
   const nextYear = today.getMonth() === 11 ? today.getFullYear() + 1 : today.getFullYear()

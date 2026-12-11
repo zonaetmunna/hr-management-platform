@@ -10,8 +10,14 @@ export const attendanceFilterSchema = z.object({
   startDate: z.string().optional(),
   endDate: z.string().optional(),
   status: z.string().optional(),
-  page: z.string().transform(val => parseInt(val, 10)).optional(),
-  limit: z.string().transform(val => parseInt(val, 10)).optional(),
+  page: z
+    .string()
+    .transform((val) => parseInt(val, 10))
+    .optional(),
+  limit: z
+    .string()
+    .transform((val) => parseInt(val, 10))
+    .optional(),
 })
 
 export const attendanceEntrySchema = z.object({

@@ -1,24 +1,17 @@
- "use client"
+"use client"
 
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
-    DropdownMenu,
-    DropdownMenuContent,
-    DropdownMenuItem,
-    DropdownMenuTrigger,
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { Input } from "@/components/ui/input"
 import { Skeleton } from "@/components/ui/skeleton"
-import {
-    Table,
-    TableBody,
-    TableCell,
-    TableHead,
-    TableHeader,
-    TableRow,
-} from "@/components/ui/table"
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { SalaryStructure, useDeleteSalaryStructure, useSalaryStructures } from "@/hooks/use-salary-structures"
 import { MoreHorizontal, Pencil, Plus, Trash2 } from "lucide-react"
 import { useState } from "react"
@@ -28,15 +21,14 @@ export function SalaryStructuresTable() {
   const [search, setSearch] = useState("")
   const [selectedStructure, setSelectedStructure] = useState<SalaryStructure | null>(null)
   const [isFormOpen, setIsFormOpen] = useState(false)
-  
+
   // TanStack Query hooks
   const { data: salaryStructures, isLoading, error } = useSalaryStructures()
   const deleteSalaryStructure = useDeleteSalaryStructure()
 
   // Filter structures based on search
-  const filteredStructures = salaryStructures?.filter((structure) =>
-    structure.name.toLowerCase().includes(search.toLowerCase())
-  ) || []
+  const filteredStructures =
+    salaryStructures?.filter((structure) => structure.name.toLowerCase().includes(search.toLowerCase())) || []
 
   async function handleDelete(id: string) {
     if (!confirm("Are you sure you want to delete this salary structure?")) return
@@ -45,9 +37,9 @@ export function SalaryStructuresTable() {
 
   // Format currency
   const formatCurrency = (amount: number) => {
-    return new Intl.NumberFormat('en-US', {
-      style: 'currency',
-      currency: 'USD',
+    return new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: "USD",
       minimumFractionDigits: 0,
     }).format(amount)
   }
@@ -87,10 +79,12 @@ export function SalaryStructuresTable() {
           onChange={(e) => setSearch(e.target.value)}
           className="max-w-sm"
         />
-        <Button onClick={() => {
-          setSelectedStructure(null)
-          setIsFormOpen(true)
-        }}>
+        <Button
+          onClick={() => {
+            setSelectedStructure(null)
+            setIsFormOpen(true)
+          }}
+        >
           <Plus className="mr-2 h-4 w-4" />
           Add Structure
         </Button>
@@ -98,7 +92,9 @@ export function SalaryStructuresTable() {
 
       {filteredStructures.length === 0 ? (
         <div className="text-center p-8 bg-muted/50 rounded-md">
-          <p className="text-muted-foreground">No salary structures found. Create your first structure to get started.</p>
+          <p className="text-muted-foreground">
+            No salary structures found. Create your first structure to get started.
+          </p>
         </div>
       ) : (
         <Table>
@@ -122,7 +118,9 @@ export function SalaryStructuresTable() {
                 <TableCell>
                   <div className="flex flex-wrap gap-1">
                     {structure.allowances.map((allowance, index) => (
-                      <Badge key={index} variant="outline">{allowance}</Badge>
+                      <Badge key={index} variant="outline">
+                        {allowance}
+                      </Badge>
                     ))}
                   </div>
                 </TableCell>
@@ -143,10 +141,7 @@ export function SalaryStructuresTable() {
                         <Pencil className="mr-2 h-4 w-4" />
                         Edit
                       </DropdownMenuItem>
-                      <DropdownMenuItem
-                        onClick={() => handleDelete(structure.id)}
-                        className="text-red-600"
-                      >
+                      <DropdownMenuItem onClick={() => handleDelete(structure.id)} className="text-red-600">
                         <Trash2 className="mr-2 h-4 w-4" />
                         Delete
                       </DropdownMenuItem>
@@ -159,11 +154,7 @@ export function SalaryStructuresTable() {
         </Table>
       )}
 
-      <SalaryStructureForm
-        open={isFormOpen}
-        onOpenChange={setIsFormOpen}
-        structure={selectedStructure}
-      />
+      <SalaryStructureForm open={isFormOpen} onOpenChange={setIsFormOpen} structure={selectedStructure} />
     </div>
   )
 }

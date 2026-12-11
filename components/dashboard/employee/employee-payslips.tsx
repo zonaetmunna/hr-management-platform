@@ -4,13 +4,7 @@ import { AlertCircle } from "lucide-react"
 import { toast } from "sonner"
 
 import { Button } from "@/components/ui/button"
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { useEmployeePayslips } from "@/hooks/use-employee-payslips"
 
 import { PayslipHistoryCard } from "@/components/dashboard/employee/employee-payslips/payslip-history-card"
@@ -49,8 +43,10 @@ export function EmployeePayslips() {
             <SelectValue placeholder="Select year" />
           </SelectTrigger>
           <SelectContent>
-            {availableYears.map(y => (
-              <SelectItem key={y} value={y}>{y}</SelectItem>
+            {availableYears.map((y) => (
+              <SelectItem key={y} value={y}>
+                {y}
+              </SelectItem>
             ))}
           </SelectContent>
         </Select>
@@ -64,11 +60,7 @@ export function EmployeePayslips() {
         <div className="mt-8 p-4 border border-dashed rounded-md">
           <h3 className="text-sm font-semibold mb-2">Development Testing</h3>
           <div className="space-y-2">
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => toast.success("Test notification")}
-            >
+            <Button variant="outline" size="sm" onClick={() => toast.success("Test notification")}>
               Test Toast
             </Button>
           </div>

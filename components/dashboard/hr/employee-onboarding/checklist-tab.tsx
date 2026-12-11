@@ -18,7 +18,9 @@ export function ChecklistTab() {
             <IconListItem
               key={item.id}
               icon={item.completed ? CheckCircle : Clock}
-              circleClassName={item.completed ? "bg-green-100 dark:bg-green-900/20" : "bg-gray-100 dark:bg-gray-800"}
+              circleClassName={
+                item.completed ? "bg-green-100 dark:bg-green-900/20" : "bg-gray-100 dark:bg-gray-800"
+              }
               iconClassName={item.completed ? "text-green-600" : "text-gray-500"}
               title={item.title}
               subtitle={item.completed ? "Completed" : "Pending"}
@@ -35,7 +37,8 @@ export function ChecklistTab() {
         title="Overall Progress"
         description={
           <>
-            {checklistItems.filter((item) => item.completed).length} of {checklistItems.length} tasks completed
+            {checklistItems.filter((item) => item.completed).length} of {checklistItems.length} tasks
+            completed
           </>
         }
         action={<Button>Update Progress</Button>}

@@ -3,16 +3,19 @@ import { Heading } from "@/components/ui/heading"
 
 /**
  * AdminPerformancePage component
- * 
+ *
  * Displays the performance management dashboard for admin users
- * 
+ *
  * @returns JSX.Element
  */
 export default function AdminPerformancePage() {
   return (
     <div className="flex flex-col gap-4">
-      <Heading title="Performance Management" description="Track and manage employee performance across the organization" />
-      
+      <Heading
+        title="Performance Management"
+        description="Track and manage employee performance across the organization"
+      />
+
       <Card>
         <CardHeader>
           <CardTitle>Performance Dashboard</CardTitle>
@@ -24,4 +27,4 @@ export default function AdminPerformancePage() {
       </Card>
     </div>
   )
-} 
+}

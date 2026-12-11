@@ -34,7 +34,15 @@ function sample(
   allowances: string[],
   departmentId: string,
 ): StructureFields {
-  return { name, baseSalary, maxSalary, bonusPercentage, paymentFrequency: "monthly", allowances, departmentId }
+  return {
+    name,
+    baseSalary,
+    maxSalary,
+    bonusPercentage,
+    paymentFrequency: "monthly",
+    allowances,
+    departmentId,
+  }
 }
 
 function stamp(id: string, fields: StructureFields): SalaryStructure {

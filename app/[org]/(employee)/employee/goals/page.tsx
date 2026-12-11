@@ -1,4 +1,3 @@
- 
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { Progress } from "@/components/ui/progress"
@@ -20,7 +19,8 @@ export default function EmployeeGoalsPage() {
     {
       id: "1",
       title: "Complete Advanced React Training",
-      description: "Finish the advanced React course on Udemy and apply learned techniques in current project.",
+      description:
+        "Finish the advanced React course on Udemy and apply learned techniques in current project.",
       category: "Development",
       target: "July 30, 2023",
       progress: 75,
@@ -65,32 +65,29 @@ export default function EmployeeGoalsPage() {
   ]
 
   // Group goals by category
-  const developmentGoals = goals.filter(g => g.category === "Development")
-  const performanceGoals = goals.filter(g => g.category === "Performance")
-  const teamGoals = goals.filter(g => g.category === "Team")
-  const careerGoals = goals.filter(g => g.category === "Career")
-  const completedGoals = goals.filter(g => g.status === "Completed")
-  const inProgressGoals = goals.filter(g => g.status === "In Progress")
+  const developmentGoals = goals.filter((g) => g.category === "Development")
+  const performanceGoals = goals.filter((g) => g.category === "Performance")
+  const teamGoals = goals.filter((g) => g.category === "Team")
+  const careerGoals = goals.filter((g) => g.category === "Career")
+  const completedGoals = goals.filter((g) => g.status === "Completed")
+  const inProgressGoals = goals.filter((g) => g.status === "In Progress")
 
   // Calculate overall progress
-  const overallProgress = goals.length ? 
-    Math.round(goals.reduce((acc, goal) => acc + goal.progress, 0) / goals.length) : 0
+  const overallProgress = goals.length
+    ? Math.round(goals.reduce((acc, goal) => acc + goal.progress, 0) / goals.length)
+    : 0
 
   return (
     <div className="space-y-6 p-6">
       <div>
         <h2 className="text-3xl font-bold tracking-tight">My Goals</h2>
-        <p className="text-muted-foreground">
-          Track and manage your performance and development goals.
-        </p>
+        <p className="text-muted-foreground">Track and manage your performance and development goals.</p>
       </div>
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">
-              Overall Progress
-            </CardTitle>
+            <CardTitle className="text-sm font-medium">Overall Progress</CardTitle>
             <BarChart2 className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
@@ -100,9 +97,7 @@ export default function EmployeeGoalsPage() {
         </Card>
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">
-              Total Goals
-            </CardTitle>
+            <CardTitle className="text-sm font-medium">Total Goals</CardTitle>
             <Target className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
@@ -111,9 +106,7 @@ export default function EmployeeGoalsPage() {
         </Card>
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">
-              In Progress
-            </CardTitle>
+            <CardTitle className="text-sm font-medium">In Progress</CardTitle>
             <Clock className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
@@ -122,9 +115,7 @@ export default function EmployeeGoalsPage() {
         </Card>
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">
-              Completed
-            </CardTitle>
+            <CardTitle className="text-sm font-medium">Completed</CardTitle>
             <CheckCircle2 className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
@@ -141,31 +132,31 @@ export default function EmployeeGoalsPage() {
           <TabsTrigger value="team">Team</TabsTrigger>
           <TabsTrigger value="career">Career</TabsTrigger>
         </TabsList>
-        
+
         <TabsContent value="all" className="space-y-4 mt-4">
           {goals.map((goal) => (
             <GoalCard key={goal.id} goal={goal} />
           ))}
         </TabsContent>
-        
+
         <TabsContent value="development" className="space-y-4 mt-4">
           {developmentGoals.map((goal) => (
             <GoalCard key={goal.id} goal={goal} />
           ))}
         </TabsContent>
-        
+
         <TabsContent value="performance" className="space-y-4 mt-4">
           {performanceGoals.map((goal) => (
             <GoalCard key={goal.id} goal={goal} />
           ))}
         </TabsContent>
-        
+
         <TabsContent value="team" className="space-y-4 mt-4">
           {teamGoals.map((goal) => (
             <GoalCard key={goal.id} goal={goal} />
           ))}
         </TabsContent>
-        
+
         <TabsContent value="career" className="space-y-4 mt-4">
           {careerGoals.map((goal) => (
             <GoalCard key={goal.id} goal={goal} />
@@ -173,9 +164,7 @@ export default function EmployeeGoalsPage() {
         </TabsContent>
       </Tabs>
 
-      <Button className="mt-6">
-        Request New Goal
-      </Button>
+      <Button className="mt-6">Request New Goal</Button>
     </div>
   )
 }
@@ -192,14 +181,14 @@ interface GoalItem {
 function GoalCard({ goal }: { goal: GoalItem }) {
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'Completed':
-        return 'text-green-600 bg-green-100 dark:bg-green-900/20 dark:text-green-400'
-      case 'In Progress':
-        return 'text-blue-600 bg-blue-100 dark:bg-blue-900/20 dark:text-blue-400'
-      case 'Not Started':
-        return 'text-orange-600 bg-orange-100 dark:bg-orange-900/20 dark:text-orange-400'
+      case "Completed":
+        return "text-green-600 bg-green-100 dark:bg-green-900/20 dark:text-green-400"
+      case "In Progress":
+        return "text-blue-600 bg-blue-100 dark:bg-blue-900/20 dark:text-blue-400"
+      case "Not Started":
+        return "text-orange-600 bg-orange-100 dark:bg-orange-900/20 dark:text-orange-400"
       default:
-        return 'text-gray-600 bg-gray-100 dark:bg-gray-800 dark:text-gray-400'
+        return "text-gray-600 bg-gray-100 dark:bg-gray-800 dark:text-gray-400"
     }
   }
 
@@ -225,5 +214,4 @@ function GoalCard({ goal }: { goal: GoalItem }) {
       </CardFooter>
     </Card>
   )
-} 
- 
+}

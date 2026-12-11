@@ -13,7 +13,16 @@ export interface TrendStat {
   label: string
 }
 
-export function TrendStatCard({ title, icon, iconClassName, value, direction, change, changeClassName, label }: TrendStat) {
+export function TrendStatCard({
+  title,
+  icon,
+  iconClassName,
+  value,
+  direction,
+  change,
+  changeClassName,
+  label,
+}: TrendStat) {
   const Arrow = direction === "up" ? ArrowUpRight : ArrowDownRight
 
   return (

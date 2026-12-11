@@ -45,7 +45,13 @@ export function InviteForm({ onCreated }: { onCreated: () => void }) {
       </CardHeader>
       <CardContent className="space-y-4">
         <form onSubmit={onSubmit} className="flex flex-col gap-3 sm:flex-row">
-          <Input type="email" placeholder="name@company.com" value={email} onChange={(e) => setEmail(e.target.value)} required />
+          <Input
+            type="email"
+            placeholder="name@company.com"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+          />
           <Select value={role} onValueChange={(value) => setRole(value as Role)}>
             <SelectTrigger className="sm:w-48">
               <SelectValue />

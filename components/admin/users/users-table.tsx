@@ -8,14 +8,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { Input } from "@/components/ui/input"
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table"
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { MoreHorizontal, Pencil, Trash2 } from "lucide-react"
 import { useCallback, useEffect, useState } from "react"
 import { UserForm } from "./user-form"
@@ -76,9 +69,10 @@ export function UsersTable() {
     }
   }
 
-  const filteredUsers = users.filter((user) =>
-    user.email.toLowerCase().includes(search.toLowerCase()) ||
-    (user.name && user.name.toLowerCase().includes(search.toLowerCase()))
+  const filteredUsers = users.filter(
+    (user) =>
+      user.email.toLowerCase().includes(search.toLowerCase()) ||
+      (user.name && user.name.toLowerCase().includes(search.toLowerCase())),
   )
 
   if (loading) {
@@ -98,10 +92,14 @@ export function UsersTable() {
           onChange={(e) => setSearch(e.target.value)}
           className="max-w-sm"
         />
-        <Button onClick={() => {
-          setSelectedUser(null)
-          setIsFormOpen(true)
-        }}>Add User</Button>
+        <Button
+          onClick={() => {
+            setSelectedUser(null)
+            setIsFormOpen(true)
+          }}
+        >
+          Add User
+        </Button>
       </div>
 
       <Table>
@@ -136,10 +134,7 @@ export function UsersTable() {
                       <Pencil className="mr-2 h-4 w-4" />
                       Edit
                     </DropdownMenuItem>
-                    <DropdownMenuItem
-                      onClick={() => handleDelete(user.id)}
-                      className="text-red-600"
-                    >
+                    <DropdownMenuItem onClick={() => handleDelete(user.id)} className="text-red-600">
                       <Trash2 className="mr-2 h-4 w-4" />
                       Delete
                     </DropdownMenuItem>
@@ -162,4 +157,4 @@ export function UsersTable() {
       />
     </div>
   )
-} 
+}

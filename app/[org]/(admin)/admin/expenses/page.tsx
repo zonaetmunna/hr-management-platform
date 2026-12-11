@@ -3,16 +3,16 @@ import { Heading } from "@/components/ui/heading"
 
 /**
  * AdminExpensesPage component
- * 
+ *
  * Displays the expense management dashboard for admin users
- * 
+ *
  * @returns JSX.Element
  */
 export default function AdminExpensesPage() {
   return (
     <div className="flex flex-col gap-4">
       <Heading title="Expense Management" description="Track and approve organizational expenses" />
-      
+
       <Card>
         <CardHeader>
           <CardTitle>Expenses Dashboard</CardTitle>
@@ -24,4 +24,4 @@ export default function AdminExpensesPage() {
       </Card>
     </div>
   )
-} 
+}

@@ -3,16 +3,16 @@ import { Heading } from "@/components/ui/heading"
 
 /**
  * AdminTrainingPage component
- * 
+ *
  * Displays the training management dashboard for admin users
- * 
+ *
  * @returns JSX.Element
  */
 export default function AdminTrainingPage() {
   return (
     <div className="flex flex-col gap-4">
       <Heading title="Training" description="Manage employee training programs and resources" />
-      
+
       <Card>
         <CardHeader>
           <CardTitle>Training Dashboard</CardTitle>
@@ -24,4 +24,4 @@ export default function AdminTrainingPage() {
       </Card>
     </div>
   )
-} 
+}

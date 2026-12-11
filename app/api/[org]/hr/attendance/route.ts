@@ -21,7 +21,7 @@ export async function GET(request: Request) {
     if (!parsed.success) {
       return NextResponse.json(
         { error: "Invalid query parameters", details: parsed.error.errors },
-        { status: 400 }
+        { status: 400 },
       )
     }
 
@@ -38,14 +38,14 @@ export async function POST(request: Request) {
     if (!parsed.success) {
       return NextResponse.json(
         { error: "Invalid attendance data", details: parsed.error.errors },
-        { status: 400 }
+        { status: 400 },
       )
     }
 
     const attendance = await createAttendance(tenant, parsed.data)
     return NextResponse.json(
       { attendance, message: "Attendance record created successfully" },
-      { status: 201 }
+      { status: 201 },
     )
   } catch (error) {
     return errorResponse(error, "Error creating attendance record:")
@@ -67,7 +67,7 @@ export async function PUT(request: Request) {
     if (!parsed.success) {
       return NextResponse.json(
         { error: "Invalid update data", details: parsed.error.errors },
-        { status: 400 }
+        { status: 400 },
       )
     }
 

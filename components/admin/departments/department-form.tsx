@@ -1,20 +1,8 @@
 "use client"
 
 import { Button } from "@/components/ui/button"
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog"
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from "@/components/ui/form"
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog"
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { zodResolver } from "@hookform/resolvers/zod"
@@ -41,12 +29,7 @@ interface DepartmentFormProps {
   onSuccess: () => void
 }
 
-export function DepartmentForm({
-  open,
-  onOpenChange,
-  department,
-  onSuccess,
-}: DepartmentFormProps) {
+export function DepartmentForm({ open, onOpenChange, department, onSuccess }: DepartmentFormProps) {
   const apiPath = useOrgApi()
   const [loading, setLoading] = useState(false)
 
@@ -61,9 +44,7 @@ export function DepartmentForm({
   async function onSubmit(values: z.infer<typeof formSchema>) {
     try {
       setLoading(true)
-      const url = department
-        ? apiPath(`/admin/departments/${department.id}`)
-        : apiPath("/admin/departments")
+      const url = department ? apiPath(`/admin/departments/${department.id}`) : apiPath("/admin/departments")
       const method = department ? "PUT" : "POST"
 
       const response = await fetch(url, {
@@ -78,9 +59,7 @@ export function DepartmentForm({
         throw new Error("Failed to save department")
       }
 
-      toast.success(
-        department ? "Department updated successfully" : "Department created successfully"
-      )
+      toast.success(department ? "Department updated successfully" : "Department created successfully")
       onSuccess()
       onOpenChange(false)
     } catch (error) {
@@ -94,9 +73,7 @@ export function DepartmentForm({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>
-            {department ? "Edit Department" : "Add Department"}
-          </DialogTitle>
+          <DialogTitle>{department ? "Edit Department" : "Add Department"}</DialogTitle>
         </DialogHeader>
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
@@ -120,21 +97,14 @@ export function DepartmentForm({
                 <FormItem>
                   <FormLabel>Description</FormLabel>
                   <FormControl>
-                    <Textarea
-                      placeholder="Enter department description"
-                      {...field}
-                    />
+                    <Textarea placeholder="Enter department description" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
               )}
             />
             <div className="flex justify-end space-x-2">
-              <Button
-                type="button"
-                variant="outline"
-                onClick={() => onOpenChange(false)}
-              >
+              <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
                 Cancel
               </Button>
               <Button type="submit" disabled={loading}>
@@ -146,4 +116,4 @@ export function DepartmentForm({
       </DialogContent>
     </Dialog>
   )
-} 
+}

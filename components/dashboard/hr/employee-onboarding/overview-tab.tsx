@@ -3,7 +3,10 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Separator } from "@/components/ui/separator"
-import { onboardingActivities, type OnboardingEmployee } from "@/components/dashboard/hr/employee-onboarding/mock-data"
+import {
+  onboardingActivities,
+  type OnboardingEmployee,
+} from "@/components/dashboard/hr/employee-onboarding/mock-data"
 
 export function OverviewTab({ employee }: { employee: OnboardingEmployee }) {
   const fields = [

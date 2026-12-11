@@ -21,7 +21,9 @@ export function HrPerformanceCard() {
             <div key={kpi.label} className="space-y-2">
               <div className="flex items-center justify-between text-sm">
                 <div className="font-medium">{kpi.label}</div>
-                <div className={kpi.up ? "text-emerald-500 font-medium" : "text-red-500 font-medium"}>{kpi.trend}</div>
+                <div className={kpi.up ? "text-emerald-500 font-medium" : "text-red-500 font-medium"}>
+                  {kpi.trend}
+                </div>
               </div>
               <Progress value={kpi.value} className={kpi.up ? "h-2 bg-emerald-100" : "h-2 bg-red-100"} />
             </div>

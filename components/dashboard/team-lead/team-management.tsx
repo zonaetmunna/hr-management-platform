@@ -215,7 +215,8 @@ export function TeamManagement() {
 
       <div className="flex items-center justify-between">
         <div className="text-sm text-muted-foreground">
-          Showing <strong>{filteredMembers.length}</strong> of <strong>{teamMembers.length}</strong> team members
+          Showing <strong>{filteredMembers.length}</strong> of <strong>{teamMembers.length}</strong> team
+          members
         </div>
         <div className="flex items-center gap-2">
           <Button variant="outline" size="sm" disabled>

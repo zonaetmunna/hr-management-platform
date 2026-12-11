@@ -67,7 +67,7 @@ describe("payroll CSV export", () => {
   })
 
   it("defuses names a spreadsheet would run as a formula", async () => {
-    await prisma.user.update({ where: { id: acme.users.OWNER }, data: { name: "=HYPERLINK(\"x\")" } })
+    await prisma.user.update({ where: { id: acme.users.OWNER }, data: { name: '=HYPERLINK("x")' } })
     await addPayslip(acme, acme.users.OWNER, 11, 1000)
 
     const [, row] = (await exportCsv(acme)).split("\r\n")
@@ -81,7 +81,11 @@ describe("payroll CSV export", () => {
   it("streams every row when there are more than one page (500)", async () => {
     const orgId = acme.organization.id
     await prisma.user.createMany({
-      data: Array.from({ length: 501 }, (_, i) => ({ id: `bulk-${i}`, email: `bulk${i}@acme.test`, password: "x" })),
+      data: Array.from({ length: 501 }, (_, i) => ({
+        id: `bulk-${i}`,
+        email: `bulk${i}@acme.test`,
+        password: "x",
+      })),
     })
     await prisma.membership.createMany({
       data: Array.from({ length: 501 }, (_, i) => ({ organizationId: orgId, userId: `bulk-${i}` })),

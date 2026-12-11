@@ -82,10 +82,46 @@ export const teamAttendanceData = [
 export type AttendanceRecord = (typeof teamAttendanceData)[number]
 
 export const attendanceStats: TrendStat[] = [
-  { title: "Present", icon: CheckCircle, iconClassName: "text-green-500", value: "3", direction: "up", change: "1", changeClassName: "text-green-500", label: "from yesterday" },
-  { title: "Absent", icon: XCircle, iconClassName: "text-red-500", value: "1", direction: "up", change: "1", changeClassName: "text-red-500", label: "from yesterday" },
-  { title: "Late", icon: Clock, iconClassName: "text-amber-500", value: "1", direction: "down", change: "1", changeClassName: "text-green-500", label: "from yesterday" },
-  { title: "On Leave", icon: AlertTriangle, iconClassName: "text-blue-500", value: "0", direction: "down", change: "0", changeClassName: "text-gray-500", label: "from yesterday" },
+  {
+    title: "Present",
+    icon: CheckCircle,
+    iconClassName: "text-green-500",
+    value: "3",
+    direction: "up",
+    change: "1",
+    changeClassName: "text-green-500",
+    label: "from yesterday",
+  },
+  {
+    title: "Absent",
+    icon: XCircle,
+    iconClassName: "text-red-500",
+    value: "1",
+    direction: "up",
+    change: "1",
+    changeClassName: "text-red-500",
+    label: "from yesterday",
+  },
+  {
+    title: "Late",
+    icon: Clock,
+    iconClassName: "text-amber-500",
+    value: "1",
+    direction: "down",
+    change: "1",
+    changeClassName: "text-green-500",
+    label: "from yesterday",
+  },
+  {
+    title: "On Leave",
+    icon: AlertTriangle,
+    iconClassName: "text-blue-500",
+    value: "0",
+    direction: "down",
+    change: "0",
+    changeClassName: "text-gray-500",
+    label: "from yesterday",
+  },
 ]
 
 const LATE_SEGMENT = "h-2 bg-amber-100 [&>div]:bg-amber-500"

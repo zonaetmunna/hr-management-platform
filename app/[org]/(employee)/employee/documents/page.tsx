@@ -61,17 +61,13 @@ export default function EmployeeDocumentsPage() {
     <div className="space-y-6 p-6">
       <div>
         <h2 className="text-3xl font-bold tracking-tight">Documents</h2>
-        <p className="text-muted-foreground">
-          View and download your documents and company resources.
-        </p>
+        <p className="text-muted-foreground">View and download your documents and company resources.</p>
       </div>
 
       <Card>
         <CardHeader>
           <CardTitle>My Documents</CardTitle>
-          <CardDescription>
-            Access all your important documents in one place.
-          </CardDescription>
+          <CardDescription>Access all your important documents in one place.</CardDescription>
         </CardHeader>
         <CardContent>
           <Table>
@@ -106,4 +102,4 @@ export default function EmployeeDocumentsPage() {
       </Card>
     </div>
   )
-} 
+}

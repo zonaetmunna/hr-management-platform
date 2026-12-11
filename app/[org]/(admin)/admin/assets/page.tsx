@@ -3,16 +3,16 @@ import { Heading } from "@/components/ui/heading"
 
 /**
  * AdminAssetsPage component
- * 
+ *
  * Displays the asset management dashboard for admin users
- * 
+ *
  * @returns JSX.Element
  */
 export default function AdminAssetsPage() {
   return (
     <div className="flex flex-col gap-4">
       <Heading title="Asset Management" description="Track and manage organizational assets and equipment" />
-      
+
       <Card>
         <CardHeader>
           <CardTitle>Assets Dashboard</CardTitle>
@@ -24,4 +24,4 @@ export default function AdminAssetsPage() {
       </Card>
     </div>
   )
-} 
+}

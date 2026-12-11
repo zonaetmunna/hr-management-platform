@@ -3,16 +3,16 @@ import { Heading } from "@/components/ui/heading"
 
 /**
  * HRRecruitmentPage component
- * 
+ *
  * Displays the recruitment management dashboard for HR users
- * 
+ *
  * @returns JSX.Element
  */
 export default function HRRecruitmentPage() {
   return (
     <div className="flex flex-col gap-4">
       <Heading title="Recruitment" description="Manage job postings and candidate applications" />
-      
+
       <Card>
         <CardHeader>
           <CardTitle>Recruitment Dashboard</CardTitle>
@@ -24,4 +24,4 @@ export default function HRRecruitmentPage() {
       </Card>
     </div>
   )
-} 
+}

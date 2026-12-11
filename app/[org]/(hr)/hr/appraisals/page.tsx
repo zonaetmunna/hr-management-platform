@@ -3,16 +3,16 @@ import { Heading } from "@/components/ui/heading"
 
 /**
  * HRAppraisalsPage component
- * 
+ *
  * Displays the employee appraisals management dashboard for HR users
- * 
+ *
  * @returns JSX.Element
  */
 export default function HRAppraisalsPage() {
   return (
     <div className="flex flex-col gap-4">
       <Heading title="Employee Appraisals" description="Manage employee performance appraisals" />
-      
+
       <Card>
         <CardHeader>
           <CardTitle>Appraisals Dashboard</CardTitle>
@@ -24,4 +24,4 @@ export default function HRAppraisalsPage() {
       </Card>
     </div>
   )
-} 
+}

@@ -10,14 +10,7 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { Input } from "@/components/ui/input"
 import { Skeleton } from "@/components/ui/skeleton"
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table"
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { LeavePolicy, useDeleteLeavePolicy, useLeavePolicies } from "@/hooks/use-leave-policies"
 import { MoreHorizontal, Pencil, Plus, Trash2 } from "lucide-react"
 import { useState } from "react"
@@ -27,15 +20,14 @@ export function LeavePoliciesTable() {
   const [search, setSearch] = useState("")
   const [selectedPolicy, setSelectedPolicy] = useState<LeavePolicy | null>(null)
   const [isFormOpen, setIsFormOpen] = useState(false)
-  
+
   // TanStack Query hooks
   const { data: leavePolicies, isLoading, error } = useLeavePolicies()
   const deleteLeavePolicy = useDeleteLeavePolicy()
 
   // Filter policies based on search
-  const filteredPolicies = leavePolicies?.filter((policy) =>
-    policy.name.toLowerCase().includes(search.toLowerCase())
-  ) || []
+  const filteredPolicies =
+    leavePolicies?.filter((policy) => policy.name.toLowerCase().includes(search.toLowerCase())) || []
 
   async function handleDelete(id: string) {
     if (!confirm("Are you sure you want to delete this leave policy?")) return
@@ -77,10 +69,12 @@ export function LeavePoliciesTable() {
           onChange={(e) => setSearch(e.target.value)}
           className="max-w-sm"
         />
-        <Button onClick={() => {
-          setSelectedPolicy(null)
-          setIsFormOpen(true)
-        }}>
+        <Button
+          onClick={() => {
+            setSelectedPolicy(null)
+            setIsFormOpen(true)
+          }}
+        >
           <Plus className="mr-2 h-4 w-4" />
           Add Policy
         </Button>
@@ -88,7 +82,9 @@ export function LeavePoliciesTable() {
 
       {filteredPolicies.length === 0 ? (
         <div className="text-center p-8 bg-muted/50 rounded-md">
-          <p className="text-muted-foreground">No leave policies found. Create your first policy to get started.</p>
+          <p className="text-muted-foreground">
+            No leave policies found. Create your first policy to get started.
+          </p>
         </div>
       ) : (
         <Table>
@@ -125,10 +121,7 @@ export function LeavePoliciesTable() {
                         <Pencil className="mr-2 h-4 w-4" />
                         Edit
                       </DropdownMenuItem>
-                      <DropdownMenuItem
-                        onClick={() => handleDelete(policy.id)}
-                        className="text-red-600"
-                      >
+                      <DropdownMenuItem onClick={() => handleDelete(policy.id)} className="text-red-600">
                         <Trash2 className="mr-2 h-4 w-4" />
                         Delete
                       </DropdownMenuItem>
@@ -141,11 +134,7 @@ export function LeavePoliciesTable() {
         </Table>
       )}
 
-      <LeavePolicyForm
-        open={isFormOpen}
-        onOpenChange={setIsFormOpen}
-        policy={selectedPolicy}
-      />
+      <LeavePolicyForm open={isFormOpen} onOpenChange={setIsFormOpen} policy={selectedPolicy} />
     </div>
   )
-} 
+}

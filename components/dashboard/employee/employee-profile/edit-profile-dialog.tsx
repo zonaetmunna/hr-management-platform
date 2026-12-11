@@ -26,7 +26,13 @@ interface EditProfileDialogProps {
   onSave: () => void
 }
 
-export function EditProfileDialog({ open, onOpenChange, formData, onInputChange, onSave }: EditProfileDialogProps) {
+export function EditProfileDialog({
+  open,
+  onOpenChange,
+  formData,
+  onInputChange,
+  onSave,
+}: EditProfileDialogProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogTrigger asChild>

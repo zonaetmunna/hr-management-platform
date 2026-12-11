@@ -6,7 +6,11 @@ import { useCurrentTenant } from "@/components/tenant/tenant-provider"
 import type { Section } from "@/lib/roles"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { getExtraModules, SIDEBAR_NAV, type SidebarNavItem } from "@/components/dashboard/dashboard-sidebar/sidebar-nav"
+import {
+  getExtraModules,
+  SIDEBAR_NAV,
+  type SidebarNavItem,
+} from "@/components/dashboard/dashboard-sidebar/sidebar-nav"
 import { SidebarNavLink } from "@/components/dashboard/dashboard-sidebar/sidebar-nav-link"
 
 interface DashboardSidebarProps {
@@ -42,18 +46,14 @@ export function DashboardSidebar({ isOpen, section, onLogout }: DashboardSidebar
         </Link>
       </div>
       <div className="flex flex-col h-[calc(100vh-4rem)] overflow-y-auto py-4">
-        <nav className="space-y-1 px-2">
-          {SIDEBAR_NAV[section].map(renderLink)}
-        </nav>
+        <nav className="space-y-1 px-2">{SIDEBAR_NAV[section].map(renderLink)}</nav>
 
         {section === "admin" && (
           <div className="px-3 py-2 mt-6">
             <h2 className="mb-2 px-4 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
               Extra Modules
             </h2>
-            <nav className="space-y-1">
-              {getExtraModules(section).map(renderLink)}
-            </nav>
+            <nav className="space-y-1">{getExtraModules(section).map(renderLink)}</nav>
           </div>
         )}
 

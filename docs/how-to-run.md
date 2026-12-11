@@ -18,24 +18,24 @@ pnpm dev
 
 Open http://localhost:3000. Seeded users (password `password123`):
 
-| Email | Role | Lands on |
-| --- | --- | --- |
-| owner@acme.test | Owner | `/acme/admin/dashboard` |
-| hr@acme.test | HR Admin | `/acme/hr/dashboard` |
-| manager@acme.test | Manager | `/acme/team-lead/dashboard` |
-| employee@acme.test | Employee | `/acme/employee/dashboard` |
+| Email              | Role     | Lands on                    |
+| ------------------ | -------- | --------------------------- |
+| owner@acme.test    | Owner    | `/acme/admin/dashboard`     |
+| hr@acme.test       | HR Admin | `/acme/hr/dashboard`        |
+| manager@acme.test  | Manager  | `/acme/team-lead/dashboard` |
+| employee@acme.test | Employee | `/acme/employee/dashboard`  |
 
 To try the full flow: sign up a new account at `/signup`, create an org, invite a second
 email from Admin > Invites, open the link in a private window and sign up with that email.
 
 ## Environment variables
 
-| Name | Example | Notes |
-| --- | --- | --- |
-| `DATABASE_URL` | `postgresql://postgres:postgres@localhost:5432/hr_platform` | Must be PostgreSQL |
-| `NEXTAUTH_URL` | `http://localhost:3000` | Public URL of the app |
-| `NEXTAUTH_SECRET` | long random string | `openssl rand -base64 32` |
-| `PRISMA_GENERATE` | `true` | Used by the Vercel build |
+| Name              | Example                                                     | Notes                     |
+| ----------------- | ----------------------------------------------------------- | ------------------------- |
+| `DATABASE_URL`    | `postgresql://postgres:postgres@localhost:5432/hr_platform` | Must be PostgreSQL        |
+| `NEXTAUTH_URL`    | `http://localhost:3000`                                     | Public URL of the app     |
+| `NEXTAUTH_SECRET` | long random string                                          | `openssl rand -base64 32` |
+| `PRISMA_GENERATE` | `true`                                                      | Used by the Vercel build  |
 
 ## Useful commands
 

@@ -14,7 +14,12 @@ const STATUS_BADGES: Record<string, { tone: StatusTone; label: string; icon: Luc
 
 function LeaveStatusBadge({ status }: { status: string }) {
   const { tone, label, icon } = STATUS_BADGES[status.toLowerCase()] ?? STATUS_BADGES.pending
-  return <StatusBadge tone={tone} icon={icon}> {label}</StatusBadge>
+  return (
+    <StatusBadge tone={tone} icon={icon}>
+      {" "}
+      {label}
+    </StatusBadge>
+  )
 }
 
 export function LeaveHistoryCard({ leaves }: { leaves: Leave[] }) {
@@ -32,16 +37,19 @@ export function LeaveHistoryCard({ leaves }: { leaves: Leave[] }) {
             </p>
           ) : (
             leaves.map((leave) => (
-              <div key={leave.id} className="flex flex-col sm:flex-row sm:items-center justify-between border-b pb-4">
+              <div
+                key={leave.id}
+                className="flex flex-col sm:flex-row sm:items-center justify-between border-b pb-4"
+              >
                 <div className="space-y-1">
                   <div className="font-medium">{leave.type}</div>
                   <div className="text-sm text-muted-foreground">
                     {format(leave.startDate, "PPP")} - {format(leave.endDate, "PPP")}
-                    <span className="ml-2">({differenceInCalendarDays(leave.endDate, leave.startDate) + 1} days)</span>
+                    <span className="ml-2">
+                      ({differenceInCalendarDays(leave.endDate, leave.startDate) + 1} days)
+                    </span>
                   </div>
-                  <div className="text-sm text-muted-foreground">
-                    Reason: {leave.reason}
-                  </div>
+                  <div className="text-sm text-muted-foreground">Reason: {leave.reason}</div>
                 </div>
                 <div className="flex items-center mt-2 sm:mt-0">
                   <div className="text-sm text-muted-foreground mr-4">

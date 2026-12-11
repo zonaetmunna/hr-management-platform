@@ -3,16 +3,16 @@ import { Heading } from "@/components/ui/heading"
 
 /**
  * HRReportsPage component
- * 
+ *
  * Displays the HR reporting dashboard for HR users
- * 
+ *
  * @returns JSX.Element
  */
 export default function HRReportsPage() {
   return (
     <div className="flex flex-col gap-4">
       <Heading title="HR Reports" description="Generate and view HR analytics and reports" />
-      
+
       <Card>
         <CardHeader>
           <CardTitle>Reports Dashboard</CardTitle>
@@ -24,4 +24,4 @@ export default function HRReportsPage() {
       </Card>
     </div>
   )
-} 
+}

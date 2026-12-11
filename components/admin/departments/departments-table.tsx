@@ -8,14 +8,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { Input } from "@/components/ui/input"
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table"
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { MoreHorizontal, Pencil, Trash2 } from "lucide-react"
 import { useCallback, useEffect, useState } from "react"
 import { DepartmentForm } from "./department-form"
@@ -75,7 +68,7 @@ export function DepartmentsTable() {
   }
 
   const filteredDepartments = departments.filter((dept) =>
-    dept.name.toLowerCase().includes(search.toLowerCase())
+    dept.name.toLowerCase().includes(search.toLowerCase()),
   )
 
   if (loading) {
@@ -95,15 +88,21 @@ export function DepartmentsTable() {
           onChange={(e) => setSearch(e.target.value)}
           className="max-w-sm"
         />
-        <Button onClick={() => {
-          setSelectedDepartment(null)
-          setIsFormOpen(true)
-        }}>Add Department</Button>
+        <Button
+          onClick={() => {
+            setSelectedDepartment(null)
+            setIsFormOpen(true)
+          }}
+        >
+          Add Department
+        </Button>
       </div>
 
       {departments.length === 0 && !loading ? (
         <div className="text-center p-8 bg-muted/50 rounded-md">
-          <p className="text-muted-foreground">No departments found. Create your first department to get started.</p>
+          <p className="text-muted-foreground">
+            No departments found. Create your first department to get started.
+          </p>
         </div>
       ) : (
         <Table>
@@ -138,10 +137,7 @@ export function DepartmentsTable() {
                         <Pencil className="mr-2 h-4 w-4" />
                         Edit
                       </DropdownMenuItem>
-                      <DropdownMenuItem
-                        onClick={() => handleDelete(department.id)}
-                        className="text-red-600"
-                      >
+                      <DropdownMenuItem onClick={() => handleDelete(department.id)} className="text-red-600">
                         <Trash2 className="mr-2 h-4 w-4" />
                         Delete
                       </DropdownMenuItem>
@@ -165,4 +161,4 @@ export function DepartmentsTable() {
       />
     </div>
   )
-} 
+}

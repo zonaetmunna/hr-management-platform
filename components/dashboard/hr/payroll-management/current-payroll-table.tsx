@@ -35,7 +35,9 @@ export function CurrentPayrollTable({ records }: { records: PayrollRecord[] }) {
                 <Badge
                   variant="outline"
                   className={
-                    record.status === "Processed" ? "border-green-500 text-green-500" : "border-amber-500 text-amber-500"
+                    record.status === "Processed"
+                      ? "border-green-500 text-green-500"
+                      : "border-amber-500 text-amber-500"
                   }
                 >
                   {record.status}

@@ -46,14 +46,14 @@ export async function listAppraisals({ db }: Tenant, filter: AppraisalFilter) {
     take: limit,
   })
 
-  const formattedAppraisals = appraisals.map(appraisal => ({
+  const formattedAppraisals = appraisals.map((appraisal) => ({
     ...appraisal,
     giver: { ...appraisal.giver, initials: getInitials(appraisal.giver.name) },
     receiver: { ...appraisal.receiver, initials: getInitials(appraisal.receiver.name) },
   }))
 
   const statusCounts = { Draft: 0, Submitted: 0, Completed: 0, Archived: 0 }
-  formattedAppraisals.forEach(a => {
+  formattedAppraisals.forEach((a) => {
     statusCounts[a.status as keyof typeof statusCounts]++
   })
 

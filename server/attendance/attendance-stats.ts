@@ -16,12 +16,13 @@ export function getWorkingDaysCount(startDate: Date, endDate: Date) {
 
 // Average over days with both check-in and check-out, as "Xh Ym".
 export function calculateAverageWorkHours(records: Attendance[]) {
-  const completeRecords = records.filter(record => record.checkIn && record.checkOut)
+  const completeRecords = records.filter((record) => record.checkIn && record.checkOut)
   if (completeRecords.length === 0) return "0h 0m"
 
   const totalMinutes = completeRecords.reduce((total, record) => {
     if (!record.checkIn || !record.checkOut) return total
-    const diffMinutes = (new Date(record.checkOut).getTime() - new Date(record.checkIn).getTime()) / (1000 * 60)
+    const diffMinutes =
+      (new Date(record.checkOut).getTime() - new Date(record.checkIn).getTime()) / (1000 * 60)
     return total + diffMinutes
   }, 0)
 
@@ -38,5 +39,5 @@ export function attendancePercentage(attendedDays: number, workingDays: number) 
 }
 
 export function countByStatus(records: { status: string }[], status: string) {
-  return records.filter(record => record.status === status).length
+  return records.filter((record) => record.status === status).length
 }

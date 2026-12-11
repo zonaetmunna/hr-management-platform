@@ -25,10 +25,7 @@ export async function POST(request: NextRequest) {
 
     const data: NewEmployeeDocument = await request.json()
     if (!data.name || !data.category || !data.url) {
-      return NextResponse.json(
-        { error: "Missing required fields: name, category, url" },
-        { status: 400 }
-      )
+      return NextResponse.json({ error: "Missing required fields: name, category, url" }, { status: 400 })
     }
 
     const document = await createEmployeeDocument(tenant, user, data)

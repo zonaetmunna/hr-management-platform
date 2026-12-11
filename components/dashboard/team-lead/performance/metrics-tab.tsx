@@ -3,7 +3,11 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Progress } from "@/components/ui/progress"
 import { DistributionCard } from "@/components/dashboard/team-lead/performance/distribution-card"
 import { teamMembers, teamMetrics } from "@/components/dashboard/team-lead/performance/mock-data"
-import { excellentPerformers, goodPerformers, needsImprovement } from "@/components/dashboard/team-lead/performance/performance-stats"
+import {
+  excellentPerformers,
+  goodPerformers,
+  needsImprovement,
+} from "@/components/dashboard/team-lead/performance/performance-stats"
 
 const averages = [
   { label: "Average Productivity", value: teamMetrics.averageProductivity },
@@ -48,7 +52,11 @@ export function MetricsTab() {
               total={teamMembers.length}
               rows={performanceDistribution}
             />
-            <DistributionCard title="Project Status" total={teamMetrics.totalProjects} rows={projectDistribution} />
+            <DistributionCard
+              title="Project Status"
+              total={teamMetrics.totalProjects}
+              rows={projectDistribution}
+            />
           </div>
         </div>
       </CardContent>

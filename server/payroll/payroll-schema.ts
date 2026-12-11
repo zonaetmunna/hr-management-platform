@@ -5,11 +5,23 @@ export const PAYSLIP_STATUSES = ["pending", "approved", "paid"] as const
 export const payrollFilterSchema = z.object({
   userId: z.string().optional(),
   department: z.string().optional(),
-  month: z.string().transform(val => parseInt(val, 10)).optional(),
-  year: z.string().transform(val => parseInt(val, 10)).optional(),
+  month: z
+    .string()
+    .transform((val) => parseInt(val, 10))
+    .optional(),
+  year: z
+    .string()
+    .transform((val) => parseInt(val, 10))
+    .optional(),
   status: z.string().optional(),
-  page: z.string().transform(val => parseInt(val, 10)).optional(),
-  limit: z.string().transform(val => parseInt(val, 10)).optional(),
+  page: z
+    .string()
+    .transform((val) => parseInt(val, 10))
+    .optional(),
+  limit: z
+    .string()
+    .transform((val) => parseInt(val, 10))
+    .optional(),
 })
 
 export const payslipSchema = z.object({

@@ -4,20 +4,32 @@ import { Button } from "@/components/ui/button"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 
 import { IconBubble } from "@/components/dashboard/employee/employee-profile/icon-bubble"
-import { ProfileHistoryItem, ProfileSectionCard } from "@/components/dashboard/employee/employee-profile/profile-section-card"
+import {
+  ProfileHistoryItem,
+  ProfileSectionCard,
+} from "@/components/dashboard/employee/employee-profile/profile-section-card"
 import type { ProfileData } from "@/components/dashboard/employee/employee-profile/types"
 
 const TAB_TRIGGER_CLASS = "dark:data-[state=active]:bg-sidebar-primary dark:data-[state=active]:text-white"
-const OUTLINE_BUTTON_CLASS = "dark:border-sidebar-primary/30 dark:text-sidebar-primary-foreground dark:hover:bg-sidebar-primary/10"
+const OUTLINE_BUTTON_CLASS =
+  "dark:border-sidebar-primary/30 dark:text-sidebar-primary-foreground dark:hover:bg-sidebar-primary/10"
 
 export function ProfileTabs({ profile }: { profile: ProfileData }) {
   return (
     <Tabs defaultValue="education" className="w-full">
       <TabsList className="grid w-full grid-cols-4 dark:bg-muted/50">
-        <TabsTrigger value="education" className={TAB_TRIGGER_CLASS}>Education</TabsTrigger>
-        <TabsTrigger value="experience" className={TAB_TRIGGER_CLASS}>Experience</TabsTrigger>
-        <TabsTrigger value="skills" className={TAB_TRIGGER_CLASS}>Skills</TabsTrigger>
-        <TabsTrigger value="documents" className={TAB_TRIGGER_CLASS}>Documents</TabsTrigger>
+        <TabsTrigger value="education" className={TAB_TRIGGER_CLASS}>
+          Education
+        </TabsTrigger>
+        <TabsTrigger value="experience" className={TAB_TRIGGER_CLASS}>
+          Experience
+        </TabsTrigger>
+        <TabsTrigger value="skills" className={TAB_TRIGGER_CLASS}>
+          Skills
+        </TabsTrigger>
+        <TabsTrigger value="documents" className={TAB_TRIGGER_CLASS}>
+          Documents
+        </TabsTrigger>
       </TabsList>
       <TabsContent value="education" className="space-y-4 mt-4">
         <ProfileSectionCard title="Education" description="Your academic background">
@@ -67,7 +79,10 @@ export function ProfileTabs({ profile }: { profile: ProfileData }) {
         <ProfileSectionCard title="Documents" description="Your important documents">
           <div className="space-y-4">
             {profile.documents.map((doc, index) => (
-              <div key={index} className="flex items-center justify-between p-3 rounded-lg bg-primary/5 dark:bg-sidebar-primary/10">
+              <div
+                key={index}
+                className="flex items-center justify-between p-3 rounded-lg bg-primary/5 dark:bg-sidebar-primary/10"
+              >
                 <div className="flex items-center gap-2">
                   <IconBubble icon={FileText} className="bg-primary/10 dark:bg-sidebar-primary/20" />
                   <div>

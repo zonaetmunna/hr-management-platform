@@ -21,7 +21,9 @@ export function HRDashboard() {
     return (
       <div className="flex flex-col items-center justify-center h-64">
         <p className="text-red-500">Error: {error}</p>
-        <Button className="mt-4" onClick={() => window.location.reload()}>Retry</Button>
+        <Button className="mt-4" onClick={() => window.location.reload()}>
+          Retry
+        </Button>
       </div>
     )
   }
@@ -30,9 +32,7 @@ export function HRDashboard() {
     <div className="space-y-6">
       <div>
         <h2 className="text-3xl font-bold tracking-tight">HR Dashboard</h2>
-        <p className="text-muted-foreground">
-          Welcome back! Here&apos;s an overview of your HR department.
-        </p>
+        <p className="text-muted-foreground">Welcome back! Here&apos;s an overview of your HR department.</p>
       </div>
 
       <HrStatCards stats={dashboardData.stats} />

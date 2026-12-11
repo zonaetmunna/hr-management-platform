@@ -1,12 +1,7 @@
 "use client"
 
 import { Button } from "@/components/ui/button"
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle
-} from "@/components/ui/dialog"
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import {
   Form,
   FormControl,
@@ -40,15 +35,11 @@ interface LeavePolicyFormProps {
   policy: LeavePolicy | null
 }
 
-export function LeavePolicyForm({
-  open,
-  onOpenChange,
-  policy,
-}: LeavePolicyFormProps) {
+export function LeavePolicyForm({ open, onOpenChange, policy }: LeavePolicyFormProps) {
   // Query hooks
   const createLeavePolicy = useCreateLeavePolicy()
   const updateLeavePolicy = useUpdateLeavePolicy(policy?.id || "")
-  
+
   const isLoading = createLeavePolicy.isPending || updateLeavePolicy.isPending
 
   const form = useForm<FormValues>({
@@ -88,13 +79,13 @@ export function LeavePolicyForm({
       updateLeavePolicy.mutate(values, {
         onSuccess: () => {
           onOpenChange(false)
-        }
+        },
       })
     } else {
       createLeavePolicy.mutate(values, {
         onSuccess: () => {
           onOpenChange(false)
-        }
+        },
       })
     }
   }
@@ -103,9 +94,7 @@ export function LeavePolicyForm({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>
-            {policy ? "Edit Leave Policy" : "Add Leave Policy"}
-          </DialogTitle>
+          <DialogTitle>{policy ? "Edit Leave Policy" : "Add Leave Policy"}</DialogTitle>
         </DialogHeader>
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
@@ -131,9 +120,7 @@ export function LeavePolicyForm({
                   <FormControl>
                     <Input type="number" min={0} {...field} />
                   </FormControl>
-                  <FormDescription>
-                    Number of leave days allocated per year
-                  </FormDescription>
+                  <FormDescription>Number of leave days allocated per year</FormDescription>
                   <FormMessage />
                 </FormItem>
               )}
@@ -177,21 +164,14 @@ export function LeavePolicyForm({
                 <FormItem>
                   <FormLabel>Description</FormLabel>
                   <FormControl>
-                    <Textarea
-                      placeholder="Enter policy description"
-                      {...field}
-                    />
+                    <Textarea placeholder="Enter policy description" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
               )}
             />
             <div className="flex justify-end space-x-2">
-              <Button
-                type="button"
-                variant="outline"
-                onClick={() => onOpenChange(false)}
-              >
+              <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
                 Cancel
               </Button>
               <Button type="submit" disabled={isLoading}>
@@ -203,4 +183,4 @@ export function LeavePolicyForm({
       </DialogContent>
     </Dialog>
   )
-} 
+}

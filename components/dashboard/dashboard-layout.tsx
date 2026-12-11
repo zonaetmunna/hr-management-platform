@@ -38,7 +38,11 @@ export function DashboardLayout({ children, section }: DashboardLayoutProps) {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <DashboardHeader toggleSidebar={() => setSidebarOpen(!sidebarOpen)} section={section} onLogout={handleLogout} />
+      <DashboardHeader
+        toggleSidebar={() => setSidebarOpen(!sidebarOpen)}
+        section={section}
+        onLogout={handleLogout}
+      />
       <div className="flex flex-1">
         <DashboardSidebar isOpen={sidebarOpen} section={section} onLogout={handleLogout} />
         <main className="flex-1 overflow-y-auto bg-gray-50 p-4 dark:bg-gray-900 md:p-6">{children}</main>

@@ -4,10 +4,28 @@ import { Progress } from "@/components/ui/progress"
 import { AlertTriangle, CheckCircle, Clock } from "lucide-react"
 
 const PAYROLL_STEPS = [
-  { name: "Data Collection", status: "Completed", progress: 100, icon: CheckCircle, iconClassName: "text-green-500" },
-  { name: "Verification", status: "Completed", progress: 100, icon: CheckCircle, iconClassName: "text-green-500" },
+  {
+    name: "Data Collection",
+    status: "Completed",
+    progress: 100,
+    icon: CheckCircle,
+    iconClassName: "text-green-500",
+  },
+  {
+    name: "Verification",
+    status: "Completed",
+    progress: 100,
+    icon: CheckCircle,
+    iconClassName: "text-green-500",
+  },
   { name: "Processing", status: "In Progress", progress: 65, icon: Clock, iconClassName: "text-amber-500" },
-  { name: "Disbursement", status: "Pending", progress: 0, icon: AlertTriangle, iconClassName: "text-gray-400" },
+  {
+    name: "Disbursement",
+    status: "Pending",
+    progress: 0,
+    icon: AlertTriangle,
+    iconClassName: "text-gray-400",
+  },
 ]
 
 export function PayrollProgressCard() {

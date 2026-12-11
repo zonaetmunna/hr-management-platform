@@ -30,8 +30,20 @@ export const departmentData: Department[] = [
 export const recentActivities: RecentActivity[] = [
   { id: "1", type: "user", user: "John Doe", action: "Created a new user account", timestamp: "2 hours ago" },
   { id: "2", type: "leave", user: "Jane Smith", action: "Approved leave request", timestamp: "4 hours ago" },
-  { id: "3", type: "department", user: "Admin", action: "Created new department: Design", timestamp: "Yesterday" },
-  { id: "4", type: "payroll", user: "Finance Manager", action: "Processed monthly payroll", timestamp: "2 days ago" },
+  {
+    id: "3",
+    type: "department",
+    user: "Admin",
+    action: "Created new department: Design",
+    timestamp: "Yesterday",
+  },
+  {
+    id: "4",
+    type: "payroll",
+    user: "Finance Manager",
+    action: "Processed monthly payroll",
+    timestamp: "2 days ago",
+  },
   { id: "5", type: "user", user: "HR Manager", action: "Updated employee profile", timestamp: "3 days ago" },
 ]
 

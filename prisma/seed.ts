@@ -16,8 +16,20 @@ const ORGS = [
 const PEOPLE: Person[] = [
   { key: "owner", name: "Olivia Owner", role: "OWNER", position: "CEO", department: "Operations" },
   { key: "hr", name: "Hana Rahman", role: "HR_ADMIN", position: "HR Lead", department: "HR" },
-  { key: "manager", name: "Marco Diaz", role: "MANAGER", position: "Engineering Manager", department: "Engineering" },
-  { key: "employee", name: "Emma Stone", role: "EMPLOYEE", position: "Software Engineer", department: "Engineering" },
+  {
+    key: "manager",
+    name: "Marco Diaz",
+    role: "MANAGER",
+    position: "Engineering Manager",
+    department: "Engineering",
+  },
+  {
+    key: "employee",
+    name: "Emma Stone",
+    role: "EMPLOYEE",
+    position: "Software Engineer",
+    department: "Engineering",
+  },
 ]
 
 // One request at each step of the approval flow.
@@ -45,7 +57,11 @@ async function createUsers(organizationId: string, slug: string, orgName: string
   return ids
 }
 
-async function seedLeaves(tx: Prisma.TransactionClient, organizationId: string, users: Record<string, string>) {
+async function seedLeaves(
+  tx: Prisma.TransactionClient,
+  organizationId: string,
+  users: Record<string, string>,
+) {
   for (const leave of LEAVES) {
     const start = new Date(Date.now() + leave.startInDays * DAY_MS)
     const created = await tx.leave.create({
@@ -71,7 +87,11 @@ async function seedLeaves(tx: Prisma.TransactionClient, organizationId: string, 
   }
 }
 
-async function seedPayslips(tx: Prisma.TransactionClient, organizationId: string, users: Record<string, string>) {
+async function seedPayslips(
+  tx: Prisma.TransactionClient,
+  organizationId: string,
+  users: Record<string, string>,
+) {
   const lastMonth = new Date()
   lastMonth.setDate(1)
   lastMonth.setMonth(lastMonth.getMonth() - 1)
@@ -95,7 +115,11 @@ async function seedPayslips(tx: Prisma.TransactionClient, organizationId: string
 }
 
 // Tenant tables have FORCE ROW LEVEL SECURITY, so even the seed has to set app.org_id.
-async function seedTenantData(tx: Prisma.TransactionClient, organizationId: string, users: Record<string, string>) {
+async function seedTenantData(
+  tx: Prisma.TransactionClient,
+  organizationId: string,
+  users: Record<string, string>,
+) {
   await tx.$executeRaw`SELECT set_config('app.org_id', ${organizationId}, true)`
 
   for (const name of ["Engineering", "HR", "Operations"]) {
@@ -128,7 +152,9 @@ async function main() {
     const organization = await prisma.organization.create({ data: { name, slug } })
     const users = await createUsers(organization.id, slug, name)
     await prisma.$transaction((tx) => seedTenantData(tx, organization.id, users))
-    console.log(`seeded "${slug}": sign in as owner@${slug}.test (or hr@, manager@, employee@), password ${PASSWORD}`)
+    console.log(
+      `seeded "${slug}": sign in as owner@${slug}.test (or hr@, manager@, employee@), password ${PASSWORD}`,
+    )
   }
 }
 

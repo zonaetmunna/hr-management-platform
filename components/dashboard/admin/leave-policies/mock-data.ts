@@ -63,4 +63,3 @@ export const leavePolicies = [
     status: "Inactive",
   },
 ]
-

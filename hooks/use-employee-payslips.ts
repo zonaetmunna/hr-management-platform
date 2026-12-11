@@ -3,7 +3,11 @@
 import { useCallback, useEffect, useState } from "react"
 import { toast } from "sonner"
 
-import type { ApiPayslip, Payslip, YearSummary } from "@/components/dashboard/employee/employee-payslips/types"
+import type {
+  ApiPayslip,
+  Payslip,
+  YearSummary,
+} from "@/components/dashboard/employee/employee-payslips/types"
 import { useOrgApi } from "@/hooks/use-org-api"
 
 export function useEmployeePayslips() {
@@ -22,34 +26,37 @@ export function useEmployeePayslips() {
   const [availableYears, setAvailableYears] = useState<string[]>([])
   const [error, setError] = useState<string | null>(null)
 
-  const fetchPayslips = useCallback(async (year: string) => {
-    try {
-      setIsLoading(true)
+  const fetchPayslips = useCallback(
+    async (year: string) => {
+      try {
+        setIsLoading(true)
 
-      const response = await fetch(apiPath(`/employee/payslips?year=${year}`))
+        const response = await fetch(apiPath(`/employee/payslips?year=${year}`))
 
-      if (!response.ok) {
-        throw new Error("Failed to load payslips")
+        if (!response.ok) {
+          throw new Error("Failed to load payslips")
+        }
+
+        const data = await response.json()
+
+        const formattedPayslips = data.payslips.map((payslip: ApiPayslip) => ({
+          ...payslip,
+          issueDate: new Date(payslip.issueDate),
+        }))
+
+        setPayslips(formattedPayslips)
+        setYearSummary(data.yearSummary)
+        setAvailableYears(data.availableYears.map((y: number) => y.toString()))
+
+        setIsLoading(false)
+      } catch (error) {
+        setError(error instanceof Error ? error.message : "An error occurred")
+        toast.error("Failed to load payslips")
+        setIsLoading(false)
       }
-
-      const data = await response.json()
-
-      const formattedPayslips = data.payslips.map((payslip: ApiPayslip) => ({
-        ...payslip,
-        issueDate: new Date(payslip.issueDate),
-      }))
-
-      setPayslips(formattedPayslips)
-      setYearSummary(data.yearSummary)
-      setAvailableYears(data.availableYears.map((y: number) => y.toString()))
-
-      setIsLoading(false)
-    } catch (error) {
-      setError(error instanceof Error ? error.message : "An error occurred")
-      toast.error("Failed to load payslips")
-      setIsLoading(false)
-    }
-  }, [apiPath])
+    },
+    [apiPath],
+  )
 
   useEffect(() => {
     fetchPayslips(year)

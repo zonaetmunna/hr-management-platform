@@ -54,7 +54,11 @@ export function EmployeeDocumentsCard({ group }: { group: EmployeeDocumentGroup 
                 <TableCell>
                   <Badge
                     variant="outline"
-                    className={doc.status === "Verified" ? "border-green-500 text-green-500" : "border-amber-500 text-amber-500"}
+                    className={
+                      doc.status === "Verified"
+                        ? "border-green-500 text-green-500"
+                        : "border-amber-500 text-amber-500"
+                    }
                   >
                     {doc.status}
                   </Badge>

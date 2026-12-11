@@ -4,8 +4,14 @@ export const documentFilterSchema = z.object({
   userId: z.string().optional(),
   category: z.string().optional(),
   search: z.string().optional(),
-  page: z.string().transform(val => parseInt(val, 10)).optional(),
-  limit: z.string().transform(val => parseInt(val, 10)).optional(),
+  page: z
+    .string()
+    .transform((val) => parseInt(val, 10))
+    .optional(),
+  limit: z
+    .string()
+    .transform((val) => parseInt(val, 10))
+    .optional(),
 })
 
 export const documentSchema = z.object({

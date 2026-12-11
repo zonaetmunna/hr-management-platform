@@ -1,7 +1,11 @@
 import { getInitials } from "@/lib/format"
 import { HttpError } from "@/lib/http-error"
 import type { Tenant } from "@/lib/tenant"
-import type { AttendanceEntry, AttendanceFilter, AttendanceUpdate } from "@/server/attendance/attendance-schema"
+import type {
+  AttendanceEntry,
+  AttendanceFilter,
+  AttendanceUpdate,
+} from "@/server/attendance/attendance-schema"
 import type { Prisma } from "@prisma/client"
 
 export async function listAttendance(tenant: Tenant, filter: AttendanceFilter) {

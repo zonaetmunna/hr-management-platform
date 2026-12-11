@@ -8,8 +8,14 @@ export const appraisalFilterSchema = z.object({
   giverId: z.string().optional(),
   status: z.string().optional(),
   type: z.string().optional(),
-  page: z.string().transform(val => parseInt(val, 10)).optional(),
-  limit: z.string().transform(val => parseInt(val, 10)).optional(),
+  page: z
+    .string()
+    .transform((val) => parseInt(val, 10))
+    .optional(),
+  limit: z
+    .string()
+    .transform((val) => parseInt(val, 10))
+    .optional(),
 })
 
 export const appraisalSchema = z.object({
@@ -19,16 +25,21 @@ export const appraisalSchema = z.object({
   status: z.enum(APPRAISAL_STATUSES).default("Draft"),
   giverId: z.string(),
   receiverId: z.string(),
-  dueDate: z.string().optional().refine(val => val ? !isNaN(Date.parse(val)) : true, {
-    message: "Invalid date format",
-  }),
-  metrics: z.array(
-    z.object({
-      name: z.string(),
-      rating: z.number().min(1).max(5),
-      comment: z.string().optional(),
-    })
-  ).optional(),
+  dueDate: z
+    .string()
+    .optional()
+    .refine((val) => (val ? !isNaN(Date.parse(val)) : true), {
+      message: "Invalid date format",
+    }),
+  metrics: z
+    .array(
+      z.object({
+        name: z.string(),
+        rating: z.number().min(1).max(5),
+        comment: z.string().optional(),
+      }),
+    )
+    .optional(),
 })
 
 export type AppraisalUpdate = {

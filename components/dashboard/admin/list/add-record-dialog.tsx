@@ -21,7 +21,13 @@ interface AddRecordDialogProps {
   children: ReactNode
 }
 
-export function AddRecordDialog({ triggerLabel, title, description, saveLabel, children }: AddRecordDialogProps) {
+export function AddRecordDialog({
+  triggerLabel,
+  title,
+  description,
+  saveLabel,
+  children,
+}: AddRecordDialogProps) {
   const [open, setOpen] = useState(false)
 
   return (

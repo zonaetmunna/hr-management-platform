@@ -15,8 +15,14 @@ const FEEDBACK_TYPES = ["Regular Feedback", "Performance Review", "Project Feedb
 
 const PROMPTS = [
   { label: "What went well?", placeholder: "Describe what the team member did well..." },
-  { label: "Areas for improvement", placeholder: "Suggest specific areas where the team member could improve..." },
-  { label: "Action items & next steps", placeholder: "List specific actions or resources to help them improve..." },
+  {
+    label: "Areas for improvement",
+    placeholder: "Suggest specific areas where the team member could improve...",
+  },
+  {
+    label: "Action items & next steps",
+    placeholder: "List specific actions or resources to help them improve...",
+  },
 ]
 
 export function NewFeedbackTab() {

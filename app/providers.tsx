@@ -11,15 +11,18 @@ interface ProvidersProps {
 
 export function Providers({ children }: ProvidersProps) {
   // Create a client for React Query that will persist between renders but not across multiple tabs/browser sessions
-  const [queryClient] = useState(() => new QueryClient({
-    defaultOptions: {
-      queries: {
-        staleTime: 60 * 1000, // 1 minute
-        retry: 1,
-        refetchOnWindowFocus: false,
-      },
-    },
-  }))
+  const [queryClient] = useState(
+    () =>
+      new QueryClient({
+        defaultOptions: {
+          queries: {
+            staleTime: 60 * 1000, // 1 minute
+            retry: 1,
+            refetchOnWindowFocus: false,
+          },
+        },
+      }),
+  )
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -29,4 +32,4 @@ export function Providers({ children }: ProvidersProps) {
       </SessionProvider>
     </QueryClientProvider>
   )
-} 
+}

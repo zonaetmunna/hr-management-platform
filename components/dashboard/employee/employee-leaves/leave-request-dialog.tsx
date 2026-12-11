@@ -9,7 +9,7 @@ import {
   DialogDescription,
   DialogFooter,
   DialogHeader,
-  DialogTitle
+  DialogTitle,
 } from "@/components/ui/dialog"
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
@@ -57,7 +57,9 @@ export function LeaveRequestDialog({ open, onOpenChange, form, onSubmit }: Leave
                     </FormControl>
                     <SelectContent>
                       {LEAVE_TYPES.map((type) => (
-                        <SelectItem key={type} value={type}>{type}</SelectItem>
+                        <SelectItem key={type} value={type}>
+                          {type}
+                        </SelectItem>
                       ))}
                     </SelectContent>
                   </Select>
@@ -77,8 +79,7 @@ export function LeaveRequestDialog({ open, onOpenChange, form, onSubmit }: Leave
                 name="endDate"
                 label="End Date"
                 disabled={(date) =>
-                  date < new Date() ||
-                  (form.getValues("startDate") && date < form.getValues("startDate"))
+                  date < new Date() || (form.getValues("startDate") && date < form.getValues("startDate"))
                 }
               />
             </div>
@@ -89,10 +90,7 @@ export function LeaveRequestDialog({ open, onOpenChange, form, onSubmit }: Leave
                 <FormItem>
                   <FormLabel>Reason</FormLabel>
                   <FormControl>
-                    <Textarea
-                      placeholder="Please provide the reason for your leave request"
-                      {...field}
-                    />
+                    <Textarea placeholder="Please provide the reason for your leave request" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>

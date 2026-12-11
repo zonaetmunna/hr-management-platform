@@ -14,10 +14,12 @@ export async function GET(request: NextRequest) {
     await findCurrentUser(tenant)
     const { searchParams } = new URL(request.url)
 
-    return NextResponse.json(await listAnnouncements(tenant, {
-      category: searchParams.get("category"),
-      isImportant: searchParams.get("important") === "true",
-    }))
+    return NextResponse.json(
+      await listAnnouncements(tenant, {
+        category: searchParams.get("category"),
+        isImportant: searchParams.get("important") === "true",
+      }),
+    )
   } catch (error) {
     return errorResponse(error, "Error fetching announcements:")
   }
@@ -31,7 +33,7 @@ export async function POST(request: NextRequest) {
     if (tenant.role !== "OWNER" && tenant.role !== "HR_ADMIN") {
       return NextResponse.json(
         { error: "You do not have permission to create announcements" },
-        { status: 403 }
+        { status: 403 },
       )
     }
 

@@ -9,7 +9,14 @@ interface ActivityItemProps {
   time: string
 }
 
-export function ActivityItem({ icon: Icon, circleClassName, iconClassName, title, description, time }: ActivityItemProps) {
+export function ActivityItem({
+  icon: Icon,
+  circleClassName,
+  iconClassName,
+  title,
+  description,
+  time,
+}: ActivityItemProps) {
   return (
     <div className="flex items-start gap-4">
       <div className={`mt-0.5 rounded-full p-1 ${circleClassName}`}>

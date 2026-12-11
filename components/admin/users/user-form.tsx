@@ -16,7 +16,11 @@ interface UserFormProps {
 }
 
 export function UserForm({ open, onOpenChange, user, onSuccess }: UserFormProps) {
-  const { form, departments, loading, error, isEditing, onSubmit } = useUserForm({ user, onOpenChange, onSuccess })
+  const { form, departments, loading, error, isEditing, onSubmit } = useUserForm({
+    user,
+    onOpenChange,
+    onSuccess,
+  })
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>

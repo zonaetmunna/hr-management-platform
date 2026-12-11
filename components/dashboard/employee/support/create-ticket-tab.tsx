@@ -4,7 +4,8 @@ import { Input } from "@/components/ui/input"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Textarea } from "@/components/ui/textarea"
 
-const LABEL_CLASS = "text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+const LABEL_CLASS =
+  "text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
 
 const SELECT_FIELDS = [
   {
@@ -34,7 +35,9 @@ export function CreateTicketTab() {
     <Card>
       <CardHeader>
         <CardTitle>Create New Support Ticket</CardTitle>
-        <CardDescription>Please provide details about your issue so we can help you effectively.</CardDescription>
+        <CardDescription>
+          Please provide details about your issue so we can help you effectively.
+        </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
         <div className="space-y-2">

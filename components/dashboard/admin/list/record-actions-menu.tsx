@@ -9,7 +9,12 @@ interface RecordActionsMenuProps {
   activateIcon: LucideIcon
 }
 
-export function RecordActionsMenu({ status, editLabel, deleteLabel, activateIcon: ActivateIcon }: RecordActionsMenuProps) {
+export function RecordActionsMenu({
+  status,
+  editLabel,
+  deleteLabel,
+  activateIcon: ActivateIcon,
+}: RecordActionsMenuProps) {
   return (
     <RowActionsMenu>
       <DropdownMenuItem>

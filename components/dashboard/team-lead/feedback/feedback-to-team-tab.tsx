@@ -2,7 +2,10 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
-import { getFeedbackStatusClasses, getFeedbackTypeClasses } from "@/components/dashboard/team-lead/feedback/feedback-classes"
+import {
+  getFeedbackStatusClasses,
+  getFeedbackTypeClasses,
+} from "@/components/dashboard/team-lead/feedback/feedback-classes"
 import { formatDate } from "@/lib/format"
 import { feedbackToTeam } from "@/components/dashboard/team-lead/feedback/mock-data"
 

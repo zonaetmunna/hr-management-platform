@@ -76,7 +76,10 @@ export function SignupForm() {
               {isLoading ? "Creating account..." : "Sign up"}
             </Button>
             <p className="text-sm text-muted-foreground">
-              Already have an account? <Link href="/login" className="underline">Sign in</Link>
+              Already have an account?{" "}
+              <Link href="/login" className="underline">
+                Sign in
+              </Link>
             </p>
           </CardFooter>
         </form>

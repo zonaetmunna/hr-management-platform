@@ -2,10 +2,10 @@
 
 import { Button } from "@/components/ui/button"
 import {
-    DropdownMenu,
-    DropdownMenuContent,
-    DropdownMenuItem,
-    DropdownMenuTrigger,
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { Laptop, Moon, Sun } from "lucide-react"
 import { useEffect, useState } from "react"
@@ -29,9 +29,12 @@ export function ThemeToggle() {
   // Apply theme based on selection
   const applyTheme = (newTheme: "light" | "dark" | "system") => {
     localStorage.setItem("theme", newTheme)
-    
+
     // Apply appropriate theme class
-    if (newTheme === "dark" || (newTheme === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+    if (
+      newTheme === "dark" ||
+      (newTheme === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches)
+    ) {
       document.documentElement.classList.add("dark")
     } else {
       document.documentElement.classList.remove("dark")
@@ -48,7 +51,7 @@ export function ThemeToggle() {
   useEffect(() => {
     if (theme === "system") {
       const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)")
-      
+
       const handleChange = () => {
         if (mediaQuery.matches) {
           document.documentElement.classList.add("dark")
@@ -56,7 +59,7 @@ export function ThemeToggle() {
           document.documentElement.classList.remove("dark")
         }
       }
-      
+
       mediaQuery.addEventListener("change", handleChange)
       return () => mediaQuery.removeEventListener("change", handleChange)
     }
@@ -87,4 +90,4 @@ export function ThemeToggle() {
       </DropdownMenuContent>
     </DropdownMenu>
   )
-} 
+}

@@ -95,8 +95,10 @@ export function useEmployeeAttendance() {
     }
   }
 
-  const handleCheckIn = () => recordAttendance("POST", "Failed to check in", "Check-in recorded successfully!")
-  const handleCheckOut = () => recordAttendance("PUT", "Failed to check out", "Check-out recorded successfully!")
+  const handleCheckIn = () =>
+    recordAttendance("POST", "Failed to check in", "Check-in recorded successfully!")
+  const handleCheckOut = () =>
+    recordAttendance("PUT", "Failed to check out", "Check-out recorded successfully!")
 
   function shiftMonth(offset: number) {
     const currentDate = new Date(month)

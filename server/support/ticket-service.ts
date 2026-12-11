@@ -30,10 +30,12 @@ export async function getTicket({ db, role }: Tenant, user: User, ticketId: stri
   })
   if (!ticket) throw new HttpError(404, "Ticket not found")
 
-  if (ticket.creatorId !== user.id &&
-      ticket.assignedId !== user.id &&
-      !isStaff(role) &&
-      user.departmentId?.toLowerCase() !== ticket.department.toLowerCase()) {
+  if (
+    ticket.creatorId !== user.id &&
+    ticket.assignedId !== user.id &&
+    !isStaff(role) &&
+    user.departmentId?.toLowerCase() !== ticket.department.toLowerCase()
+  ) {
     throw new HttpError(403, "You do not have permission to view this ticket")
   }
 
@@ -52,11 +54,7 @@ export async function listTickets({ db, role }: Tenant, user: User, filter: Tick
   } else if (user.departmentId) {
     whereCondition = {
       ...whereCondition,
-      OR: [
-        { department: user.departmentId },
-        { creatorId: user.id },
-        { assignedId: user.id },
-      ],
+      OR: [{ department: user.departmentId }, { creatorId: user.id }, { assignedId: user.id }],
     }
   } else {
     whereCondition.creatorId = user.id
@@ -110,7 +108,8 @@ export async function updateTicket({ db, organization, role }: Tenant, user: Use
   const existingTicket = await db.supportTicket.findUnique({ where: { id: ticketId } })
   if (!existingTicket) throw new HttpError(404, "Ticket not found")
 
-  const canUpdateTicket = isStaff(role) ||
+  const canUpdateTicket =
+    isStaff(role) ||
     existingTicket.creatorId === user.id ||
     existingTicket.assignedId === user.id ||
     user.departmentId?.toLowerCase() === existingTicket.department.toLowerCase()

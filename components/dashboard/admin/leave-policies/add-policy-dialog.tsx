@@ -36,7 +36,12 @@ export function AddPolicyDialog() {
     >
       <InputRow id="policy-name" label="Policy Name" placeholder="e.g., Annual Leave" />
       <InputRow id="days" label="Days Per Year" type="number" min="0" />
-      <SelectRow id="accrual" label="Accrual Basis" placeholder="Select accrual basis" options={accrualOptions} />
+      <SelectRow
+        id="accrual"
+        label="Accrual Basis"
+        placeholder="Select accrual basis"
+        options={accrualOptions}
+      />
       <InputRow id="carry-over" label="Max Carry Over" type="number" min="0" />
       <SelectRow
         id="applicable-to"
@@ -66,7 +71,12 @@ export function AddPolicyDialog() {
         <Label htmlFor="description" className="text-right pt-2">
           Description
         </Label>
-        <Textarea id="description" placeholder="Enter policy description and details" className="col-span-3" rows={3} />
+        <Textarea
+          id="description"
+          placeholder="Enter policy description and details"
+          className="col-span-3"
+          rows={3}
+        />
       </div>
     </AddRecordDialog>
   )

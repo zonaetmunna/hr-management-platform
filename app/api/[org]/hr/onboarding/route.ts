@@ -20,16 +20,13 @@ export async function POST(request: Request) {
     const parsed = onboardingSchema.safeParse(await request.json())
 
     if (!parsed.success) {
-      return NextResponse.json(
-        { error: "Invalid data", details: parsed.error.errors },
-        { status: 400 }
-      )
+      return NextResponse.json({ error: "Invalid data", details: parsed.error.errors }, { status: 400 })
     }
 
     const onboarding = await startOnboarding(tenant, parsed.data)
     return NextResponse.json(
       { onboarding, message: "Onboarding process initiated successfully" },
-      { status: 201 }
+      { status: 201 },
     )
   } catch (error) {
     return errorResponse(error, "Error creating onboarding record:")

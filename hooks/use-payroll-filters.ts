@@ -15,8 +15,10 @@ export function usePayrollFilters<T extends FilterablePayrollRecord>(records: T[
     department === "all" && payrollStatus === "all"
       ? records
       : records.filter((record) => {
-          const departmentMatch = department === "all" || record.department.toLowerCase() === department.toLowerCase()
-          const statusMatch = payrollStatus === "all" || record.status.toLowerCase() === payrollStatus.toLowerCase()
+          const departmentMatch =
+            department === "all" || record.department.toLowerCase() === department.toLowerCase()
+          const statusMatch =
+            payrollStatus === "all" || record.status.toLowerCase() === payrollStatus.toLowerCase()
           return departmentMatch && statusMatch
         })
 

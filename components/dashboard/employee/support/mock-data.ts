@@ -7,12 +7,14 @@ export const tickets = [
     priority: "High",
     createdAt: "2023-06-25T10:30:00Z",
     updatedAt: "2023-06-26T14:20:00Z",
-    description: "I cannot log into the payroll system since yesterday. I've tried resetting my password but still getting an error message.",
+    description:
+      "I cannot log into the payroll system since yesterday. I've tried resetting my password but still getting an error message.",
     messages: [
       {
         user: "John Smith (IT Support)",
         timestamp: "2023-06-26T14:20:00Z",
-        content: "We're investigating this issue. It appears to be a system-wide problem affecting several users. We'll update you soon.",
+        content:
+          "We're investigating this issue. It appears to be a system-wide problem affecting several users. We'll update you soon.",
       },
     ],
   },
@@ -29,7 +31,8 @@ export const tickets = [
       {
         user: "Maria Rodriguez (Facilities)",
         timestamp: "2023-06-21T11:45:00Z",
-        content: "We've received your request. Please fill out the equipment request form attached and we'll process your request.",
+        content:
+          "We've received your request. Please fill out the equipment request form attached and we'll process your request.",
       },
     ],
   },
@@ -41,12 +44,14 @@ export const tickets = [
     priority: "Normal",
     createdAt: "2023-06-15T13:45:00Z",
     updatedAt: "2023-06-17T10:30:00Z",
-    description: "I have questions about vision coverage in our health plan. Can someone explain what's covered?",
+    description:
+      "I have questions about vision coverage in our health plan. Can someone explain what's covered?",
     messages: [
       {
         user: "Emily Johnson (HR)",
         timestamp: "2023-06-16T09:20:00Z",
-        content: "Vision coverage includes one eye exam per year and $150 allowance for frames or contacts. Would you like me to send you the full benefits document?",
+        content:
+          "Vision coverage includes one eye exam per year and $150 allowance for frames or contacts. Would you like me to send you the full benefits document?",
       },
       {
         user: "You",
@@ -56,7 +61,8 @@ export const tickets = [
       {
         user: "Emily Johnson (HR)",
         timestamp: "2023-06-17T10:30:00Z",
-        content: "I've attached the full benefits document and a list of in-network providers within 5 miles of the office. Let me know if you have any other questions!",
+        content:
+          "I've attached the full benefits document and a list of in-network providers within 5 miles of the office. Let me know if you have any other questions!",
       },
     ],
   },

@@ -4,7 +4,15 @@ import { StatusBadge, type StatusTone } from "@/components/shared/status-badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
-import { CheckCircle, ChevronLeft, ChevronRight, Clock, Download, XCircle, type LucideIcon } from "lucide-react"
+import {
+  CheckCircle,
+  ChevronLeft,
+  ChevronRight,
+  Clock,
+  Download,
+  XCircle,
+  type LucideIcon,
+} from "lucide-react"
 
 import type { AttendanceRecord } from "@/components/dashboard/employee/employee-attendance/types"
 
@@ -16,7 +24,12 @@ interface StatusStyle {
 }
 
 const STATUS_STYLES: Record<string, StatusStyle> = {
-  Present: { icon: CheckCircle, iconClassName: "text-green-500", tone: "success", badgeClassName: "border-green-200" },
+  Present: {
+    icon: CheckCircle,
+    iconClassName: "text-green-500",
+    tone: "success",
+    badgeClassName: "border-green-200",
+  },
   Absent: { icon: XCircle, iconClassName: "text-red-500", tone: "danger", badgeClassName: "border-red-200" },
 }
 
@@ -35,7 +48,13 @@ interface AttendanceRecordsCardProps {
   onNextMonth: () => void
 }
 
-export function AttendanceRecordsCard({ month, records, isLoading, onPreviousMonth, onNextMonth }: AttendanceRecordsCardProps) {
+export function AttendanceRecordsCard({
+  month,
+  records,
+  isLoading,
+  onPreviousMonth,
+  onNextMonth,
+}: AttendanceRecordsCardProps) {
   return (
     <Card>
       <CardHeader>
@@ -78,15 +97,24 @@ export function AttendanceRecordsCard({ month, records, isLoading, onPreviousMon
             <TableBody>
               {isLoading ? (
                 <TableRow>
-                  <TableCell colSpan={5} className="text-center py-8">Loading attendance records...</TableCell>
+                  <TableCell colSpan={5} className="text-center py-8">
+                    Loading attendance records...
+                  </TableCell>
                 </TableRow>
               ) : records.length === 0 ? (
                 <TableRow>
-                  <TableCell colSpan={5} className="text-center py-8">No attendance records found</TableCell>
+                  <TableCell colSpan={5} className="text-center py-8">
+                    No attendance records found
+                  </TableCell>
                 </TableRow>
               ) : (
                 records.map((record) => {
-                  const { icon: StatusIcon, iconClassName, tone, badgeClassName } = STATUS_STYLES[record.status] ?? OTHER_STATUS_STYLE
+                  const {
+                    icon: StatusIcon,
+                    iconClassName,
+                    tone,
+                    badgeClassName,
+                  } = STATUS_STYLES[record.status] ?? OTHER_STATUS_STYLE
                   return (
                     <TableRow key={record.id}>
                       <TableCell>{record.date}</TableCell>

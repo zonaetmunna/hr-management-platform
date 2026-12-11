@@ -14,7 +14,9 @@ export default function EmployeeSupportPage() {
     <div className="space-y-6 p-6">
       <div>
         <h2 className="text-3xl font-bold tracking-tight">Support Center</h2>
-        <p className="text-muted-foreground">Get help with technical issues, HR questions, or facilities requests.</p>
+        <p className="text-muted-foreground">
+          Get help with technical issues, HR questions, or facilities requests.
+        </p>
       </div>
 
       <SupportStatCards />
@@ -43,7 +45,11 @@ export default function EmployeeSupportPage() {
             <TicketCard key={ticket.id} ticket={ticket} />
           ))}
           {activeTickets.length === 0 && (
-            <EmptyTickets icon={CheckCircle} iconClassName="text-green-500" message="You have no active tickets!" />
+            <EmptyTickets
+              icon={CheckCircle}
+              iconClassName="text-green-500"
+              message="You have no active tickets!"
+            />
           )}
         </TabsContent>
 
@@ -58,7 +64,11 @@ export default function EmployeeSupportPage() {
             <TicketCard key={ticket.id} ticket={ticket} />
           ))}
           {resolvedTickets.length === 0 && (
-            <EmptyTickets icon={LifeBuoy} iconClassName="text-muted-foreground" message="No resolved tickets found" />
+            <EmptyTickets
+              icon={LifeBuoy}
+              iconClassName="text-muted-foreground"
+              message="No resolved tickets found"
+            />
           )}
         </TabsContent>
 

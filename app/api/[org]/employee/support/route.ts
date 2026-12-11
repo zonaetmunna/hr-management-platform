@@ -16,10 +16,12 @@ export async function GET(request: NextRequest) {
       return NextResponse.json(await getTicket(tenant, user, ticketId))
     }
 
-    return NextResponse.json(await listTickets(tenant, user, {
-      status: searchParams.get("status"),
-      department: searchParams.get("department"),
-    }))
+    return NextResponse.json(
+      await listTickets(tenant, user, {
+        status: searchParams.get("status"),
+        department: searchParams.get("department"),
+      }),
+    )
   } catch (error) {
     return errorResponse(error, "Error fetching support tickets:")
   }
@@ -29,12 +31,12 @@ export async function POST(request: NextRequest) {
   try {
     const tenant = await getTenant()
     const user = await findCurrentUser(tenant)
-    const data = await request.json() as TicketData
+    const data = (await request.json()) as TicketData
 
     if (!data.title || !data.description || !data.department) {
       return NextResponse.json(
         { error: "Missing required fields: title, description, department" },
-        { status: 400 }
+        { status: 400 },
       )
     }
 
@@ -48,7 +50,7 @@ export async function PUT(request: NextRequest) {
   try {
     const tenant = await getTenant()
     const user = await findCurrentUser(tenant)
-    const data = await request.json() as TicketData
+    const data = (await request.json()) as TicketData
 
     if (!data.id) {
       return NextResponse.json({ error: "Ticket ID is required" }, { status: 400 })

@@ -12,7 +12,7 @@ export async function GET(request: Request) {
     if (!parsed.success) {
       return NextResponse.json(
         { error: "Invalid query parameters", details: parsed.error.errors },
-        { status: 400 }
+        { status: 400 },
       )
     }
 
@@ -29,7 +29,7 @@ export async function POST(request: Request) {
     if (!parsed.success) {
       return NextResponse.json(
         { error: "Invalid payslip data", details: parsed.error.errors },
-        { status: 400 }
+        { status: 400 },
       )
     }
 

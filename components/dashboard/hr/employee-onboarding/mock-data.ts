@@ -94,8 +94,18 @@ export const onboardingActivities = [
   },
 ]
 
-const SUBMITTED = { icon: CheckCircle, circleClassName: "bg-green-100 dark:bg-green-900/20", iconClassName: "text-green-600", action: "View" }
-const PENDING = { icon: AlertCircle, circleClassName: "bg-amber-100 dark:bg-amber-900/20", iconClassName: "text-amber-600", action: "Upload" }
+const SUBMITTED = {
+  icon: CheckCircle,
+  circleClassName: "bg-green-100 dark:bg-green-900/20",
+  iconClassName: "text-green-600",
+  action: "View",
+}
+const PENDING = {
+  icon: AlertCircle,
+  circleClassName: "bg-amber-100 dark:bg-amber-900/20",
+  iconClassName: "text-amber-600",
+  action: "Upload",
+}
 
 export const requiredDocuments = [
   { title: "ID Proof", subtitle: "Submitted on Apr 12, 2023", ...SUBMITTED },
@@ -119,7 +129,22 @@ export const onboardingNotes = [
 ]
 
 export const onboardingTemplates = [
-  { title: "General Employee", description: "Standard onboarding process", summary: "7 steps • 14 days", icon: User },
-  { title: "Technical Roles", description: "For developers and engineers", summary: "9 steps • 21 days", icon: Briefcase },
-  { title: "Management", description: "For team leads and managers", summary: "12 steps • 30 days", icon: Building },
+  {
+    title: "General Employee",
+    description: "Standard onboarding process",
+    summary: "7 steps • 14 days",
+    icon: User,
+  },
+  {
+    title: "Technical Roles",
+    description: "For developers and engineers",
+    summary: "9 steps • 21 days",
+    icon: Briefcase,
+  },
+  {
+    title: "Management",
+    description: "For team leads and managers",
+    summary: "12 steps • 30 days",
+    icon: Building,
+  },
 ]

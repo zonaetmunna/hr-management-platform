@@ -19,7 +19,7 @@ export function ActivitiesTab() {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {recentActivities.map(activity => (
+            {recentActivities.map((activity) => (
               <TableRow key={activity.id}>
                 <TableCell className="font-medium">{activity.user}</TableCell>
                 <TableCell>{activity.action}</TableCell>

@@ -11,9 +11,19 @@ interface PayrollCardProps {
 
 export function PayrollCard({ payroll, slug }: PayrollCardProps) {
   const rows = [
-    { label: "Total Amount", icon: CreditCard, value: `$${payroll.totalAmount.toLocaleString()}`, valueClassName: "font-bold" },
+    {
+      label: "Total Amount",
+      icon: CreditCard,
+      value: `$${payroll.totalAmount.toLocaleString()}`,
+      valueClassName: "font-bold",
+    },
     { label: "Employees", icon: Users, value: payroll.employeeCount, valueClassName: "font-medium" },
-    { label: "Average Salary", icon: BarChart2, value: `$${payroll.averageSalary.toLocaleString()}`, valueClassName: "font-medium" },
+    {
+      label: "Average Salary",
+      icon: BarChart2,
+      value: `$${payroll.averageSalary.toLocaleString()}`,
+      valueClassName: "font-medium",
+    },
     {
       label: "Payment Date",
       icon: Calendar,

@@ -11,7 +11,7 @@ describe("csvLine", () => {
   })
 
   it("quotes cells with commas, quotes or newlines", () => {
-    expect(csvLine(['Doe, Jane', 'say "hi"', "two\nlines"])).toBe('"Doe, Jane","say ""hi""","two\nlines"\r\n')
+    expect(csvLine(["Doe, Jane", 'say "hi"', "two\nlines"])).toBe('"Doe, Jane","say ""hi""","two\nlines"\r\n')
   })
 
   it("prefixes cells a spreadsheet would run as a formula", () => {

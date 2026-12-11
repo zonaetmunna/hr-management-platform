@@ -6,7 +6,15 @@ interface DistributionRow {
   count: number
 }
 
-export function DistributionCard({ title, total, rows }: { title: string; total: number; rows: DistributionRow[] }) {
+export function DistributionCard({
+  title,
+  total,
+  rows,
+}: {
+  title: string
+  total: number
+  rows: DistributionRow[]
+}) {
   return (
     <Card>
       <CardHeader className="pb-2">

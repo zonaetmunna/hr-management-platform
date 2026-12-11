@@ -1,7 +1,10 @@
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { Award } from "lucide-react"
-import { getAveragePerformance, sortedByPerformance } from "@/components/dashboard/team-lead/performance/performance-stats"
+import {
+  getAveragePerformance,
+  sortedByPerformance,
+} from "@/components/dashboard/team-lead/performance/performance-stats"
 
 export function TopPerformersTab() {
   return (

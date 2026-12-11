@@ -15,7 +15,8 @@ import { PayrollStats } from "@/components/dashboard/hr/payroll-management/payro
 
 export function PayrollManagement() {
   const [date, setDate] = useState<Date | undefined>(new Date())
-  const { department, setDepartment, payrollStatus, setPayrollStatus, filteredPayroll } = usePayrollFilters(payrollData)
+  const { department, setDepartment, payrollStatus, setPayrollStatus, filteredPayroll } =
+    usePayrollFilters(payrollData)
 
   return (
     <div className="space-y-6">
@@ -25,7 +26,12 @@ export function PayrollManagement() {
           <p className="text-muted-foreground">Manage and process employee payroll.</p>
         </div>
         <div className="flex items-center gap-2">
-          <DatePickerButton date={date} onSelect={setDate} dateFormat="MMMM yyyy" placeholder="Select month" />
+          <DatePickerButton
+            date={date}
+            onSelect={setDate}
+            dateFormat="MMMM yyyy"
+            placeholder="Select month"
+          />
           <Button>
             <DollarSign className="mr-2 h-4 w-4" />
             Run Payroll

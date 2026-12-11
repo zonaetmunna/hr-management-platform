@@ -2,8 +2,12 @@ import { StatCard } from "@/components/shared/stat-card"
 import { Clock, MessageCircle, MessageSquare, ThumbsUp } from "lucide-react"
 import { feedbackFromTeam, feedbackToTeam } from "@/components/dashboard/team-lead/feedback/mock-data"
 
-const positiveFeedbackCount = feedbackToTeam.filter((f) => f.type === "Positive" && f.status === "Delivered").length
-const constructiveFeedbackCount = feedbackToTeam.filter((f) => f.type === "Constructive" && f.status === "Delivered").length
+const positiveFeedbackCount = feedbackToTeam.filter(
+  (f) => f.type === "Positive" && f.status === "Delivered",
+).length
+const constructiveFeedbackCount = feedbackToTeam.filter(
+  (f) => f.type === "Constructive" && f.status === "Delivered",
+).length
 const draftFeedbackCount = feedbackToTeam.filter((f) => f.status === "Draft").length
 
 export function FeedbackStatCards() {

@@ -30,7 +30,9 @@ export function EmployeeProfile() {
         <div className="text-center">
           <h3 className="text-xl font-medium">Error loading profile</h3>
           <p className="text-muted-foreground mt-2">{error}</p>
-          <Button onClick={fetchProfileData} className="mt-4">Try Again</Button>
+          <Button onClick={fetchProfileData} className="mt-4">
+            Try Again
+          </Button>
         </div>
       </div>
     )

@@ -12,7 +12,7 @@ export async function GET(request: Request) {
     if (!parsed.success) {
       return NextResponse.json(
         { error: "Invalid query parameters", details: parsed.error.errors },
-        { status: 400 }
+        { status: 400 },
       )
     }
 
@@ -29,15 +29,12 @@ export async function POST(request: Request) {
     if (!parsed.success) {
       return NextResponse.json(
         { error: "Invalid document data", details: parsed.error.errors },
-        { status: 400 }
+        { status: 400 },
       )
     }
 
     const document = await createDocument(tenant, parsed.data)
-    return NextResponse.json(
-      { document, message: "Document record created successfully" },
-      { status: 201 }
-    )
+    return NextResponse.json({ document, message: "Document record created successfully" }, { status: 201 })
   } catch (error) {
     return errorResponse(error, "Error creating document record:")
   }

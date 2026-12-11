@@ -36,7 +36,10 @@ const emptyValues: SalaryStructureFormValues = {
   departmentId: "",
 }
 
-export function useSalaryStructureForm(structure: SalaryStructure | null, onOpenChange: (open: boolean) => void) {
+export function useSalaryStructureForm(
+  structure: SalaryStructure | null,
+  onOpenChange: (open: boolean) => void,
+) {
   const createSalaryStructure = useCreateSalaryStructure()
   const updateSalaryStructure = useUpdateSalaryStructure(structure?.id || "")
 

@@ -46,7 +46,7 @@ export async function getMyAttendance(tenant: Tenant, month: string | null) {
   const firstDayOfMonth = new Date(currentYear, currentMonth, 1)
   const lastDayOfMonth = new Date(currentYear, currentMonth + 1, 0)
   const currentMonthRecords = records.filter(
-    (record) => new Date(record.date) >= firstDayOfMonth && new Date(record.date) <= lastDayOfMonth
+    (record) => new Date(record.date) >= firstDayOfMonth && new Date(record.date) <= lastDayOfMonth,
   )
   const workingDays = getWorkingDaysCount(firstDayOfMonth, lastDayOfMonth)
   const present = countByStatus(currentMonthRecords, "present")

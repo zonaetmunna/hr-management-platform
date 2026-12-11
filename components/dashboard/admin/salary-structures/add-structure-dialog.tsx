@@ -39,7 +39,12 @@ export function AddStructureDialog() {
       <InputRow id="max-salary" label="Maximum Salary" type="number" min="0" />
       <SelectRow id="currency" label="Currency" placeholder="Select currency" options={currencyOptions} />
       <SelectRow id="frequency" label="Frequency" placeholder="Select frequency" options={frequencyOptions} />
-      <SelectRow id="department" label="Department" placeholder="Select department" options={departmentOptions} />
+      <SelectRow
+        id="department"
+        label="Department"
+        placeholder="Select department"
+        options={departmentOptions}
+      />
     </AddRecordDialog>
   )
 }

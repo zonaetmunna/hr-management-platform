@@ -17,7 +17,11 @@ const passwordPolicyOptions = [
 export function SecurityTab() {
   return (
     <TabsContent value="security" className="space-y-4">
-      <SettingsCard title="Security Settings" description="Configure system security options." footer={<SaveButton />}>
+      <SettingsCard
+        title="Security Settings"
+        description="Configure system security options."
+        footer={<SaveButton />}
+      >
         <SettingSelect
           id="password-policy"
           label="Password Policy"
@@ -39,7 +43,11 @@ export function SecurityTab() {
         />
       </SettingsCard>
 
-      <SettingsCard title="Access Control" description="Manage system access and permissions." footer={<SaveButton />}>
+      <SettingsCard
+        title="Access Control"
+        description="Manage system access and permissions."
+        footer={<SaveButton />}
+      >
         <SettingField id="ip-restrictions" label="IP Restrictions">
           <Textarea
             id="ip-restrictions"

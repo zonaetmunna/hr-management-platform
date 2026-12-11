@@ -10,7 +10,8 @@ import { LeaveHistoryCard } from "@/components/dashboard/employee/employee-leave
 import { LeaveRequestDialog } from "@/components/dashboard/employee/employee-leaves/leave-request-dialog"
 
 export function EmployeeLeaves() {
-  const { leaves, leaveBalances, isLoading, error, isFormOpen, setIsFormOpen, form, onSubmit } = useEmployeeLeaves()
+  const { leaves, leaveBalances, isLoading, error, isFormOpen, setIsFormOpen, form, onSubmit } =
+    useEmployeeLeaves()
 
   if (isLoading) {
     return <div>Loading...</div>

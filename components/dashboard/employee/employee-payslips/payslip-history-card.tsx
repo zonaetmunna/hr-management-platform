@@ -62,14 +62,12 @@ export function PayslipHistoryCard({ year, payslips, isLoading, onDownload }: Pa
                   <TableCell>{formatCurrency(payslip.deductions)}</TableCell>
                   <TableCell>{formatCurrency(payslip.netAmount)}</TableCell>
                   <TableCell>
-                    <StatusBadge tone={STATUS_TONES[payslip.status] ?? "neutral"}>{payslip.status}</StatusBadge>
+                    <StatusBadge tone={STATUS_TONES[payslip.status] ?? "neutral"}>
+                      {payslip.status}
+                    </StatusBadge>
                   </TableCell>
                   <TableCell className="text-right">
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      onClick={() => onDownload(payslip.id)}
-                    >
+                    <Button variant="outline" size="sm" onClick={() => onDownload(payslip.id)}>
                       <Download className="mr-2 h-4 w-4" />
                       Download
                     </Button>

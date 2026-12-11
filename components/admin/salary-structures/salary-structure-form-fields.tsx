@@ -135,7 +135,9 @@ export function SalaryStructureFormFields({ control, departments }: SalaryStruct
             <FormControl>
               <Input placeholder="Transport, Housing, Phone" {...field} />
             </FormControl>
-            <FormDescription>Comma separated list of allowances (e.g. Transport, Housing, Phone)</FormDescription>
+            <FormDescription>
+              Comma separated list of allowances (e.g. Transport, Housing, Phone)
+            </FormDescription>
             <FormMessage />
           </FormItem>
         )}

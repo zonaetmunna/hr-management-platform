@@ -13,7 +13,11 @@ export function PersonalInfoCard({ profile }: { profile: ProfileData }) {
     { key: "phone", icon: Phone, text: profile.phone || "Not specified" },
     { key: "address", icon: MapPin, text: profile.address || "Not specified" },
     { key: "department", icon: Briefcase, text: profile.department || "Not assigned" },
-    { key: "joinDate", icon: Calendar, text: `Joined ${profile.joinDate ? format(new Date(profile.joinDate), "MMMM yyyy") : "N/A"}` },
+    {
+      key: "joinDate",
+      icon: Calendar,
+      text: `Joined ${profile.joinDate ? format(new Date(profile.joinDate), "MMMM yyyy") : "N/A"}`,
+    },
   ]
 
   return (
@@ -24,7 +28,9 @@ export function PersonalInfoCard({ profile }: { profile: ProfileData }) {
       <CardContent className="flex flex-col items-center text-center dark:bg-card/60">
         <Avatar className="h-24 w-24 mb-4 border-2 border-primary/10 dark:border-sidebar-primary/30">
           <AvatarImage src={profile.avatar} alt={profile.name} />
-          <AvatarFallback className="text-lg bg-primary/5 dark:bg-sidebar-primary/20">{profile.initials}</AvatarFallback>
+          <AvatarFallback className="text-lg bg-primary/5 dark:bg-sidebar-primary/20">
+            {profile.initials}
+          </AvatarFallback>
         </Avatar>
         <h3 className="text-xl font-bold">{profile.name}</h3>
         <p className="text-sm text-muted-foreground mb-4">{profile.position}</p>

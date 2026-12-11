@@ -10,7 +10,9 @@ export default function TeamLeadFeedbackPage() {
     <div className="space-y-6 p-6">
       <div>
         <h2 className="text-3xl font-bold tracking-tight">Team Feedback</h2>
-        <p className="text-muted-foreground">Provide and receive feedback to help your team grow and improve.</p>
+        <p className="text-muted-foreground">
+          Provide and receive feedback to help your team grow and improve.
+        </p>
       </div>
 
       <FeedbackStatCards />

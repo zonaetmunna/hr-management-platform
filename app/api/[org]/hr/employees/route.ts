@@ -13,8 +13,14 @@ const employeeFilterSchema = z.object({
   department: z.string().optional(),
   role: z.enum(ROLES).optional(),
   search: z.string().optional(),
-  page: z.string().transform(val => parseInt(val, 10)).optional(),
-  limit: z.string().transform(val => parseInt(val, 10)).optional(),
+  page: z
+    .string()
+    .transform((val) => parseInt(val, 10))
+    .optional(),
+  limit: z
+    .string()
+    .transform((val) => parseInt(val, 10))
+    .optional(),
 })
 
 export async function GET(request: Request) {
@@ -24,50 +30,50 @@ export async function GET(request: Request) {
     // Parse URL and query parameters
     const url = new URL(request.url)
     const searchParams = Object.fromEntries(url.searchParams.entries())
-    
+
     // Default values
     const defaultPage = 1
     const defaultLimit = 10
-    
+
     // Validate query parameters
     const validationResult = employeeFilterSchema.safeParse(searchParams)
-    
+
     if (!validationResult.success) {
       return NextResponse.json(
         { error: "Invalid query parameters", details: validationResult.error.errors },
-        { status: 400 }
+        { status: 400 },
       )
     }
-    
+
     // Extract parameters
     const { department, role, search, page = defaultPage, limit = defaultLimit } = validationResult.data
-    
+
     // Build the where clause for filtering
     const where: Prisma.UserWhereInput = {}
-    
+
     if (department) {
       where.departmentId = department
     }
-    
+
     if (role) {
       where.memberships = { some: { organizationId: organization.id, role } }
     }
-    
+
     if (search) {
       where.OR = [
-        { name: { contains: search, mode: 'insensitive' } },
-        { email: { contains: search, mode: 'insensitive' } },
-        { position: { contains: search, mode: 'insensitive' } }
+        { name: { contains: search, mode: "insensitive" } },
+        { email: { contains: search, mode: "insensitive" } },
+        { position: { contains: search, mode: "insensitive" } },
       ]
     }
-    
+
     // Get total count for pagination
     const totalEmployees = await db.user.count({ where })
-    
+
     // Calculate pagination values
     const skip = (page - 1) * limit
     const totalPages = Math.ceil(totalEmployees / limit)
-    
+
     // Fetch employees
     const employees = await db.user.findMany({
       where,
@@ -80,32 +86,32 @@ export async function GET(request: Request) {
         createdAt: true,
         memberships: {
           where: { organizationId: organization.id },
-          select: { role: true }
+          select: { role: true },
         },
         department: {
           select: {
             id: true,
-            name: true
-          }
-        }
+            name: true,
+          },
+        },
       },
       orderBy: {
-        name: 'asc'
+        name: "asc",
       },
       skip,
-      take: limit
+      take: limit,
     })
-    
+
     // Add employee initials for avatar fallback
     const employeesWithInitials = employees.map((employee) => {
       const { memberships, ...rest } = employee
       return {
         ...rest,
         role: memberships[0]?.role,
-        initials: getInitials(employee.name)
+        initials: getInitials(employee.name),
       }
     })
-    
+
     // Construct response with pagination data
     const response = {
       employees: employeesWithInitials,
@@ -113,10 +119,10 @@ export async function GET(request: Request) {
         total: totalEmployees,
         page,
         limit,
-        totalPages
-      }
+        totalPages,
+      },
     }
-    
+
     return NextResponse.json(response)
   } catch (error) {
     return errorResponse(error, "Error fetching employees:")
@@ -131,7 +137,7 @@ export async function POST(request: Request) {
     if (!parsed.success) {
       return NextResponse.json(
         { error: "Invalid employee data", details: parsed.error.errors },
-        { status: 400 }
+        { status: 400 },
       )
     }
 

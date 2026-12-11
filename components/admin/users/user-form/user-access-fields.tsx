@@ -1,4 +1,11 @@
-import { FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form"
+import {
+  FormControl,
+  FormDescription,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import type { UseFormReturn } from "react-hook-form"
 import type { UserFormDepartment, UserFormValues } from "@/components/admin/users/user-form/user-form-schema"
@@ -54,9 +61,7 @@ export function UserAccessFields({ form, departments }: UserAccessFieldsProps) {
                 ))}
               </SelectContent>
             </Select>
-            <FormDescription>
-              Optional - Assign the user to a department
-            </FormDescription>
+            <FormDescription>Optional - Assign the user to a department</FormDescription>
             <FormMessage />
           </FormItem>
         )}

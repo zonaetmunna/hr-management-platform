@@ -24,7 +24,8 @@ export function LeaveHistory({ leaveId }: { leaveId: string }) {
           <span className="font-medium">{LEAVE_STATUS_LABELS[change.toStatus]}</span>
           <span className="text-muted-foreground">
             {" "}
-            by {change.changedBy.name ?? "unknown"} on {format(new Date(change.createdAt), "MMM d, yyyy HH:mm")}
+            by {change.changedBy.name ?? "unknown"} on{" "}
+            {format(new Date(change.createdAt), "MMM d, yyyy HH:mm")}
           </span>
           {change.note && <p className="text-muted-foreground">&ldquo;{change.note}&rdquo;</p>}
         </li>

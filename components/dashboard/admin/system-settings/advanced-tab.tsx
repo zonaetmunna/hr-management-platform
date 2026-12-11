@@ -26,7 +26,11 @@ export function AdvancedTab() {
 
   return (
     <TabsContent value="advanced" className="space-y-4">
-      <SettingsCard title="Advanced Settings" description="Configure advanced system options." footer={<SaveButton />}>
+      <SettingsCard
+        title="Advanced Settings"
+        description="Configure advanced system options."
+        footer={<SaveButton />}
+      >
         <SettingSwitch
           id="maintenance-mode"
           label="Maintenance Mode"

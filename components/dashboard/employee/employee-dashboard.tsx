@@ -7,7 +7,11 @@ import { StatCard } from "@/components/shared/stat-card"
 import { FileListCard } from "@/components/dashboard/employee/employee-dashboard/file-list-card"
 import { GoalsCard } from "@/components/dashboard/employee/employee-dashboard/goals-card"
 import { LeaveRequestsCard } from "@/components/dashboard/employee/employee-dashboard/leave-requests-card"
-import { DOCUMENTS, RECENT_PAYSLIPS, STATS } from "@/components/dashboard/employee/employee-dashboard/mock-data"
+import {
+  DOCUMENTS,
+  RECENT_PAYSLIPS,
+  STATS,
+} from "@/components/dashboard/employee/employee-dashboard/mock-data"
 import { UpcomingEventsCard } from "@/components/dashboard/employee/employee-dashboard/upcoming-events-card"
 
 export function EmployeeDashboard() {

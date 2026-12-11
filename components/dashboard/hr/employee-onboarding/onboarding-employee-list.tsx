@@ -4,7 +4,10 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Progress } from "@/components/ui/progress"
 import { getInitials } from "@/lib/format"
 import { ChevronRight, UserPlus } from "lucide-react"
-import { onboardingEmployees, type OnboardingEmployee } from "@/components/dashboard/hr/employee-onboarding/mock-data"
+import {
+  onboardingEmployees,
+  type OnboardingEmployee,
+} from "@/components/dashboard/hr/employee-onboarding/mock-data"
 import { OnboardingStatusBadge } from "@/components/dashboard/hr/employee-onboarding/onboarding-status-badge"
 
 interface OnboardingEmployeeListProps {

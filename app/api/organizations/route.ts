@@ -8,7 +8,10 @@ export async function POST(request: Request) {
     const userId = await requireUserId()
     const parsed = createOrganizationSchema.safeParse(await request.json())
     if (!parsed.success) {
-      return NextResponse.json({ error: "Invalid organization", details: parsed.error.errors }, { status: 400 })
+      return NextResponse.json(
+        { error: "Invalid organization", details: parsed.error.errors },
+        { status: 400 },
+      )
     }
 
     const organization = await createOrganization(userId, parsed.data)

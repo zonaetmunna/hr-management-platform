@@ -7,10 +7,30 @@ export const PAYROLL_TOTAL = 875450
 
 export function mockUpcomingEvents() {
   return [
-    { id: 1, type: "birthday", title: "John Smith's Birthday", date: new Date(Date.now() + 2 * DAY_MS).toISOString() },
-    { id: 2, type: "event", title: "Company Town Hall", date: new Date(Date.now() + 4 * DAY_MS).toISOString() },
-    { id: 3, type: "review", title: "Quarterly Performance Reviews", date: new Date(Date.now() + 7 * DAY_MS).toISOString() },
-    { id: 4, type: "event", title: "New Employee Orientation", date: new Date(Date.now() + 9 * DAY_MS).toISOString() },
+    {
+      id: 1,
+      type: "birthday",
+      title: "John Smith's Birthday",
+      date: new Date(Date.now() + 2 * DAY_MS).toISOString(),
+    },
+    {
+      id: 2,
+      type: "event",
+      title: "Company Town Hall",
+      date: new Date(Date.now() + 4 * DAY_MS).toISOString(),
+    },
+    {
+      id: 3,
+      type: "review",
+      title: "Quarterly Performance Reviews",
+      date: new Date(Date.now() + 7 * DAY_MS).toISOString(),
+    },
+    {
+      id: 4,
+      type: "event",
+      title: "New Employee Orientation",
+      date: new Date(Date.now() + 9 * DAY_MS).toISOString(),
+    },
   ]
 }
 

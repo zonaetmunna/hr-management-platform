@@ -54,19 +54,22 @@ export function TodayAttendanceCard({ todayRecord, onCheckIn, onCheckOut }: Toda
           <div className="mt-4 text-sm text-muted-foreground">
             {todayRecord.checkIn && (
               <p>
-                Check-in: {format(new Date(todayRecord.checkIn), "hh:mm a")}
-                {" "} | Status:
-                <span className={
-                  todayRecord.status === "present" ? "text-green-500" :
-                  todayRecord.status === "late" ? "text-amber-500" : "text-red-500"
-                }>
-                  {" "}{capitalize(todayRecord.status)}
+                Check-in: {format(new Date(todayRecord.checkIn), "hh:mm a")} | Status:
+                <span
+                  className={
+                    todayRecord.status === "present"
+                      ? "text-green-500"
+                      : todayRecord.status === "late"
+                        ? "text-amber-500"
+                        : "text-red-500"
+                  }
+                >
+                  {" "}
+                  {capitalize(todayRecord.status)}
                 </span>
               </p>
             )}
-            {todayRecord.checkOut && (
-              <p>Check-out: {format(new Date(todayRecord.checkOut), "hh:mm a")}</p>
-            )}
+            {todayRecord.checkOut && <p>Check-out: {format(new Date(todayRecord.checkOut), "hh:mm a")}</p>}
           </div>
         )}
       </CardContent>

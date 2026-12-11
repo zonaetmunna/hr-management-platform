@@ -13,7 +13,9 @@ export function TeamLeadDashboard() {
     <div className="space-y-6">
       <div>
         <h2 className="text-3xl font-bold tracking-tight">Team Lead Dashboard</h2>
-        <p className="text-muted-foreground">Welcome back! Here&apos;s what&apos;s happening with your team.</p>
+        <p className="text-muted-foreground">
+          Welcome back! Here&apos;s what&apos;s happening with your team.
+        </p>
       </div>
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">

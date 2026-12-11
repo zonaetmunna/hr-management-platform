@@ -8,7 +8,10 @@ import * as z from "zod"
 const INVITE_TTL_DAYS = 7
 
 export const createInviteSchema = z.object({
-  email: z.string().email().transform((email) => email.toLowerCase()),
+  email: z
+    .string()
+    .email()
+    .transform((email) => email.toLowerCase()),
   role: z.enum(ROLES),
 })
 

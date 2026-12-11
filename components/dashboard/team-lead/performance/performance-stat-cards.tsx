@@ -19,14 +19,24 @@ export function PerformanceStatCards() {
       <StatCard
         title="Projects Status"
         icon={PieChart}
-        value={<>{teamMetrics.projectsOnTrack}/{teamMetrics.totalProjects}</>}
+        value={
+          <>
+            {teamMetrics.projectsOnTrack}/{teamMetrics.totalProjects}
+          </>
+        }
         description="Projects on track"
       >
         <div className="mt-3 flex gap-2">
-          <Badge variant="outline" className="bg-green-100 dark:bg-green-900/20 text-green-800 dark:text-green-400">
+          <Badge
+            variant="outline"
+            className="bg-green-100 dark:bg-green-900/20 text-green-800 dark:text-green-400"
+          >
             {teamMetrics.projectsOnTrack} On Track
           </Badge>
-          <Badge variant="outline" className="bg-yellow-100 dark:bg-yellow-900/20 text-yellow-800 dark:text-yellow-400">
+          <Badge
+            variant="outline"
+            className="bg-yellow-100 dark:bg-yellow-900/20 text-yellow-800 dark:text-yellow-400"
+          >
             {teamMetrics.projectsAtRisk} At Risk
           </Badge>
         </div>

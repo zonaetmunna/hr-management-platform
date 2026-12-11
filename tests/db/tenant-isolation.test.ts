@@ -55,31 +55,37 @@ describe("RLS policies (raw SQL, no Prisma filter)", () => {
   })
 
   it("only returns rows of the org in app.org_id", async () => {
-    const rows = await asTenant(acme.organization.id, (tx) =>
-      tx.$queryRaw<{ reason: string }[]>`SELECT reason FROM "Leave"`,
+    const rows = await asTenant(
+      acme.organization.id,
+      (tx) => tx.$queryRaw<{ reason: string }[]>`SELECT reason FROM "Leave"`,
     )
     expect(rows.map((r) => r.reason)).toEqual(["acme trip"])
   })
 
   it("cannot update or delete another org's rows", async () => {
-    const updated = await asTenant(acme.organization.id, (tx) =>
-      tx.$executeRaw`UPDATE "Leave" SET reason = 'hacked' WHERE id = ${globexLeaveId}`,
+    const updated = await asTenant(
+      acme.organization.id,
+      (tx) => tx.$executeRaw`UPDATE "Leave" SET reason = 'hacked' WHERE id = ${globexLeaveId}`,
     )
-    const deleted = await asTenant(acme.organization.id, (tx) =>
-      tx.$executeRaw`DELETE FROM "Leave" WHERE id = ${globexLeaveId}`,
+    const deleted = await asTenant(
+      acme.organization.id,
+      (tx) => tx.$executeRaw`DELETE FROM "Leave" WHERE id = ${globexLeaveId}`,
     )
     expect(updated).toBe(0)
     expect(deleted).toBe(0)
 
-    const stillThere = await asTenant(globex.organization.id, (tx) =>
-      tx.$queryRaw<{ reason: string }[]>`SELECT reason FROM "Leave" WHERE id = ${globexLeaveId}`,
+    const stillThere = await asTenant(
+      globex.organization.id,
+      (tx) => tx.$queryRaw<{ reason: string }[]>`SELECT reason FROM "Leave" WHERE id = ${globexLeaveId}`,
     )
     expect(stillThere).toEqual([{ reason: "globex trip" }])
   })
 
   it("rejects inserting a row for another org", async () => {
-    const insert = asTenant(acme.organization.id, (tx) =>
-      tx.$executeRaw`
+    const insert = asTenant(
+      acme.organization.id,
+      (tx) =>
+        tx.$executeRaw`
         INSERT INTO "Department" (id, "organizationId", name, "updatedAt")
         VALUES ('dept-x', ${globex.organization.id}, 'Planted', now())`,
     )
@@ -89,8 +95,10 @@ describe("RLS policies (raw SQL, no Prisma filter)", () => {
   it("rejects moving a row into another org", async () => {
     const acmeDb = tenantDb(acme.organization.id)
     const [leave] = await acmeDb.leave.findMany()
-    const move = asTenant(acme.organization.id, (tx) =>
-      tx.$executeRaw`UPDATE "Leave" SET "organizationId" = ${globex.organization.id} WHERE id = ${leave.id}`,
+    const move = asTenant(
+      acme.organization.id,
+      (tx) =>
+        tx.$executeRaw`UPDATE "Leave" SET "organizationId" = ${globex.organization.id} WHERE id = ${leave.id}`,
     )
     await expect(move).rejects.toThrow(/row-level security/)
   })

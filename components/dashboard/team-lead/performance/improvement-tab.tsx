@@ -41,7 +41,9 @@ export function ImprovementTab() {
                             <span>
                               {label} ({value}%)
                             </span>
-                            <span className={value < IMPROVEMENT_THRESHOLD ? "text-red-500" : "text-green-500"}>
+                            <span
+                              className={value < IMPROVEMENT_THRESHOLD ? "text-red-500" : "text-green-500"}
+                            >
                               {value < IMPROVEMENT_THRESHOLD ? "Needs Improvement" : "Satisfactory"}
                             </span>
                           </div>

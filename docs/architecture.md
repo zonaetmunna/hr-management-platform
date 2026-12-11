@@ -2,15 +2,15 @@
 
 ## Parts
 
-| Part | What it does |
-| --- | --- |
-| `middleware.ts` | Checks the NextAuth JWT, makes sure the user belongs to the org in the URL, checks the section role, and sets the `x-org-slug` request header. |
-| `lib/tenant.ts` | `getTenant()` reads the slug header, checks the membership in the database and returns `{ organization, role, userId, db }`. `requireRole(...)` does the same and rejects other roles. |
-| `lib/db.ts` | `tenantDb(orgId)`: a Prisma client extension that adds `organizationId` to every query on tenant tables and sets `app.org_id` for RLS. `withTenantTransaction()` for multi-step writes. |
-| `prisma/migrations/*_rls` | Row Level Security policies on every tenant table. |
-| `server/` | Business logic, one folder per domain. Routes call these and stay thin. |
-| `app/api/[org]/...` | Route handlers. Parse input, call `requireRole`, call a service, return JSON. |
-| `app/[org]/...` | Pages. `app/[org]/layout.tsx` loads the tenant and passes slug, name and role to the client through `TenantProvider`. |
+| Part                      | What it does                                                                                                                                                                            |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `middleware.ts`           | Checks the NextAuth JWT, makes sure the user belongs to the org in the URL, checks the section role, and sets the `x-org-slug` request header.                                          |
+| `lib/tenant.ts`           | `getTenant()` reads the slug header, checks the membership in the database and returns `{ organization, role, userId, db }`. `requireRole(...)` does the same and rejects other roles.  |
+| `lib/db.ts`               | `tenantDb(orgId)`: a Prisma client extension that adds `organizationId` to every query on tenant tables and sets `app.org_id` for RLS. `withTenantTransaction()` for multi-step writes. |
+| `prisma/migrations/*_rls` | Row Level Security policies on every tenant table.                                                                                                                                      |
+| `server/`                 | Business logic, one folder per domain. Routes call these and stay thin.                                                                                                                 |
+| `app/api/[org]/...`       | Route handlers. Parse input, call `requireRole`, call a service, return JSON.                                                                                                           |
+| `app/[org]/...`           | Pages. `app/[org]/layout.tsx` loads the tenant and passes slug, name and role to the client through `TenantProvider`.                                                                   |
 
 ## Folder map
 
