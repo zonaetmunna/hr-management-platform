@@ -9,7 +9,7 @@ import {
     CardTitle,
 } from "@/components/ui/card";
 import { Loader2 } from "lucide-react";
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useOrgApi } from "@/hooks/use-org-api";
 
 interface Project {
@@ -27,13 +27,8 @@ export function ProjectManagement() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => {
-    fetchProjects();
-  }, []);
-
-  const fetchProjects = async () => {
+  const fetchProjects = useCallback(async () => {
     try {
-      // TODO: Replace with actual API call
       const response = await fetch(apiPath('/projects'));
       if (!response.ok) {
         throw new Error('Failed to fetch projects');
@@ -45,7 +40,11 @@ export function ProjectManagement() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [apiPath]);
+
+  useEffect(() => {
+    fetchProjects();
+  }, [fetchProjects]);
 
   if (loading) {
     return (

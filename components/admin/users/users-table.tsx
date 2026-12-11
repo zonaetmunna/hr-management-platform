@@ -17,7 +17,7 @@ import {
   TableRow,
 } from "@/components/ui/table"
 import { MoreHorizontal, Pencil, Trash2 } from "lucide-react"
-import { useEffect, useState } from "react"
+import { useCallback, useEffect, useState } from "react"
 import { UserForm } from "./user-form"
 import { useOrgApi } from "@/hooks/use-org-api"
 import { ROLE_LABELS, type Role } from "@/lib/roles"
@@ -39,11 +39,7 @@ export function UsersTable() {
   const [selectedUser, setSelectedUser] = useState<User | null>(null)
   const [isFormOpen, setIsFormOpen] = useState(false)
 
-  useEffect(() => {
-    fetchUsers()
-  }, [])
-
-  async function fetchUsers() {
+  const fetchUsers = useCallback(async () => {
     try {
       const response = await fetch(apiPath("/admin/users"))
       if (!response.ok) {
@@ -56,7 +52,11 @@ export function UsersTable() {
     } finally {
       setLoading(false)
     }
-  }
+  }, [apiPath])
+
+  useEffect(() => {
+    fetchUsers()
+  }, [fetchUsers])
 
   async function handleDelete(id: string) {
     if (!confirm("Are you sure you want to delete this user?")) return

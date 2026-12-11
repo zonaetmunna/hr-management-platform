@@ -1,9 +1,9 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useCallback, useEffect, useState } from "react"
 import { toast } from "sonner"
 
-import type { Payslip, YearSummary } from "@/components/dashboard/employee/employee-payslips/types"
+import type { ApiPayslip, Payslip, YearSummary } from "@/components/dashboard/employee/employee-payslips/types"
 import { useOrgApi } from "@/hooks/use-org-api"
 
 export function useEmployeePayslips() {
@@ -22,11 +22,7 @@ export function useEmployeePayslips() {
   const [availableYears, setAvailableYears] = useState<string[]>([])
   const [error, setError] = useState<string | null>(null)
 
-  useEffect(() => {
-    fetchPayslips(year)
-  }, [year])
-
-  async function fetchPayslips(year: string) {
+  const fetchPayslips = useCallback(async (year: string) => {
     try {
       setIsLoading(true)
 
@@ -38,7 +34,7 @@ export function useEmployeePayslips() {
 
       const data = await response.json()
 
-      const formattedPayslips = data.payslips.map((payslip: any) => ({
+      const formattedPayslips = data.payslips.map((payslip: ApiPayslip) => ({
         ...payslip,
         issueDate: new Date(payslip.issueDate),
       }))
@@ -53,7 +49,11 @@ export function useEmployeePayslips() {
       toast.error("Failed to load payslips")
       setIsLoading(false)
     }
-  }
+  }, [apiPath])
+
+  useEffect(() => {
+    fetchPayslips(year)
+  }, [fetchPayslips, year])
 
   // Download is not wired to a PDF endpoint yet; it only confirms the click.
   function handleDownload(payslipId: string) {

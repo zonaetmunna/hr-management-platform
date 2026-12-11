@@ -5,8 +5,10 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { format } from "date-fns"
 import { Clock } from "lucide-react"
 
+import type { ApiAttendance } from "@/components/dashboard/employee/employee-attendance/types"
+
 interface TodayAttendanceCardProps {
-  todayRecord: any
+  todayRecord: ApiAttendance | null
   onCheckIn: () => void
   onCheckOut: () => void
 }

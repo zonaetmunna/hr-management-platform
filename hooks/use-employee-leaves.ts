@@ -1,12 +1,12 @@
 "use client"
 
 import { zodResolver } from "@hookform/resolvers/zod"
-import { useEffect, useState } from "react"
+import { useCallback, useEffect, useState } from "react"
 import { useForm } from "react-hook-form"
 import { toast } from "sonner"
 
 import { leaveFormSchema, type LeaveFormValues } from "@/components/dashboard/employee/employee-leaves/leave-form-schema"
-import type { Leave, LeaveBalances } from "@/components/dashboard/employee/employee-leaves/types"
+import type { ApiLeave, Leave, LeaveBalances } from "@/components/dashboard/employee/employee-leaves/types"
 import { useOrgApi } from "@/hooks/use-org-api"
 
 export function useEmployeeLeaves() {
@@ -29,11 +29,7 @@ export function useEmployeeLeaves() {
     },
   })
 
-  useEffect(() => {
-    fetchLeaves()
-  }, [])
-
-  async function fetchLeaves() {
+  const fetchLeaves = useCallback(async () => {
     try {
       setIsLoading(true)
       const response = await fetch(apiPath("/employee/leaves"))
@@ -44,7 +40,7 @@ export function useEmployeeLeaves() {
 
       const data = await response.json()
 
-      const formattedLeaves = data.leaves.map((leave: any) => ({
+      const formattedLeaves = data.leaves.map((leave: ApiLeave) => ({
         ...leave,
         startDate: new Date(leave.startDate),
         endDate: new Date(leave.endDate),
@@ -59,7 +55,11 @@ export function useEmployeeLeaves() {
     } finally {
       setIsLoading(false)
     }
-  }
+  }, [apiPath])
+
+  useEffect(() => {
+    fetchLeaves()
+  }, [fetchLeaves])
 
   async function onSubmit(values: LeaveFormValues) {
     try {

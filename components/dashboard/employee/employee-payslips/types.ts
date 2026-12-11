@@ -9,6 +9,8 @@ export type Payslip = {
   deductions: number
 }
 
+export type ApiPayslip = Omit<Payslip, "issueDate"> & { issueDate: string }
+
 export type YearSummary = {
   totalEarnings: number
   totalDeductions: number

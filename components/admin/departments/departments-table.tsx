@@ -17,7 +17,7 @@ import {
   TableRow,
 } from "@/components/ui/table"
 import { MoreHorizontal, Pencil, Trash2 } from "lucide-react"
-import { useEffect, useState } from "react"
+import { useCallback, useEffect, useState } from "react"
 import { DepartmentForm } from "./department-form"
 import { useOrgApi } from "@/hooks/use-org-api"
 
@@ -37,11 +37,7 @@ export function DepartmentsTable() {
   const [selectedDepartment, setSelectedDepartment] = useState<Department | null>(null)
   const [isFormOpen, setIsFormOpen] = useState(false)
 
-  useEffect(() => {
-    fetchDepartments()
-  }, [])
-
-  async function fetchDepartments() {
+  const fetchDepartments = useCallback(async () => {
     try {
       const response = await fetch(apiPath("/admin/departments"))
       if (!response.ok) {
@@ -54,7 +50,11 @@ export function DepartmentsTable() {
     } finally {
       setLoading(false)
     }
-  }
+  }, [apiPath])
+
+  useEffect(() => {
+    fetchDepartments()
+  }, [fetchDepartments])
 
   async function handleDelete(id: string) {
     if (!confirm("Are you sure you want to delete this department?")) return

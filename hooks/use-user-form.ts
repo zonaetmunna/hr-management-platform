@@ -8,7 +8,7 @@ import {
   type UserFormValues,
 } from "@/components/admin/users/user-form/user-form-schema"
 import { zodResolver } from "@hookform/resolvers/zod"
-import { useEffect, useState } from "react"
+import { useCallback, useEffect, useState } from "react"
 import { useForm } from "react-hook-form"
 import { useOrgApi } from "@/hooks/use-org-api"
 
@@ -31,10 +31,6 @@ export function useUserForm({ user, onOpenChange, onSuccess }: UseUserFormOption
   })
 
   useEffect(() => {
-    fetchDepartments()
-  }, [])
-
-  useEffect(() => {
     if (user) {
       form.reset({
         name: user.name || "",
@@ -48,7 +44,7 @@ export function useUserForm({ user, onOpenChange, onSuccess }: UseUserFormOption
     }
   }, [user, form])
 
-  async function fetchDepartments() {
+  const fetchDepartments = useCallback(async () => {
     try {
       const response = await fetch(apiPath("/admin/departments"))
       if (!response.ok) {
@@ -59,7 +55,11 @@ export function useUserForm({ user, onOpenChange, onSuccess }: UseUserFormOption
     } catch (error) {
       console.error("Error fetching departments:", error)
     }
-  }
+  }, [apiPath])
+
+  useEffect(() => {
+    fetchDepartments()
+  }, [fetchDepartments])
 
   async function onSubmit(values: UserFormValues) {
     setLoading(true)

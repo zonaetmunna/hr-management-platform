@@ -1,5 +1,5 @@
 export interface AttendanceRecord {
-  id: number
+  id: string
   date: string
   checkIn: string
   checkOut: string
@@ -19,4 +19,13 @@ export interface MonthSummary {
 export interface AttendanceSummary {
   currentMonth: MonthSummary
   previousMonth: MonthSummary
+}
+
+// Attendance row as the API returns it (dates are ISO strings).
+export interface ApiAttendance {
+  id: string
+  date: string
+  checkIn: string | null
+  checkOut: string | null
+  status: string
 }

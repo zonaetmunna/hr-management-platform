@@ -34,20 +34,13 @@ export function useAdminDashboardStats() {
       } catch (err) {
         console.error("Error fetching dashboard stats:", err)
         setError(err instanceof Error ? err.message : "An error occurred")
-        // Demo fallback so the dashboard is not empty without the API.
-        setStats({
-          totalUsers: 840,
-          totalDepartments: 5,
-          pendingLeaves: 24,
-          totalPayroll: 1240000,
-        })
       } finally {
         setLoading(false)
       }
     }
 
     fetchStats()
-  }, [])
+  }, [apiPath])
 
   return { stats, loading, error }
 }

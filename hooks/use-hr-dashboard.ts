@@ -1,6 +1,5 @@
 "use client"
 
-import { mockDashboardData } from "@/components/dashboard/hr/hr-dashboard/mock-data"
 import type { HrDashboardData } from "@/components/dashboard/hr/hr-dashboard/types"
 import { useEffect, useState } from "react"
 import { useOrgApi } from "@/hooks/use-org-api"
@@ -31,12 +30,8 @@ export function useHrDashboard() {
       }
     }
 
-    // Show the mock data right away, then replace it with the API response.
-    setDashboardData(mockDashboardData)
-    setIsLoading(false)
-
     fetchDashboardData()
-  }, [])
+  }, [apiPath])
 
   return { dashboardData, isLoading, error }
 }

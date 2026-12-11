@@ -1,11 +1,14 @@
 "use client"
 
 import { format } from "date-fns"
-import { useEffect, useState } from "react"
-import { toast } from "react-hot-toast"
+import { useCallback, useEffect, useState } from "react"
+import { toast } from "sonner"
 
-import { mockAttendanceData, mockSummary } from "@/components/dashboard/employee/employee-attendance/mock-data"
-import type { AttendanceRecord, AttendanceSummary } from "@/components/dashboard/employee/employee-attendance/types"
+import type {
+  ApiAttendance,
+  AttendanceRecord,
+  AttendanceSummary,
+} from "@/components/dashboard/employee/employee-attendance/types"
 import { useOrgApi } from "@/hooks/use-org-api"
 import { MONTH_NAMES } from "@/lib/format"
 
@@ -37,54 +40,42 @@ export function useEmployeeAttendance() {
     previousMonth: { ...emptyMonthSummary },
   })
   const [isLoading, setIsLoading] = useState(true)
-  const [todayRecord, setTodayRecord] = useState<any>(null)
+  const [todayRecord, setTodayRecord] = useState<ApiAttendance | null>(null)
 
-  useEffect(() => {
-    fetchAttendance()
-  }, [month])
-
-  async function fetchAttendance() {
+  const fetchAttendance = useCallback(async () => {
     try {
       setIsLoading(true)
-
-      if (process.env.NODE_ENV === "development") {
-        await new Promise(resolve => setTimeout(resolve, 500))
-        setAttendanceData(mockAttendanceData)
-        setSummary(mockSummary)
-        setTodayRecord(null)
-        setIsLoading(false)
-        return
-      }
-
       const [monthName, year] = month.split(" ")
-      const monthNumber = MONTH_NAMES.indexOf(monthName) + 1
-
-      const response = await fetch(apiPath(`/employee/attendance?month=${year}-${monthNumber.toString().padStart(2, "0")}`))
-
+      const monthNumber = String(MONTH_NAMES.indexOf(monthName) + 1).padStart(2, "0")
+      const response = await fetch(apiPath(`/employee/attendance?month=${year}-${monthNumber}`))
       if (!response.ok) {
         throw new Error("Failed to fetch attendance data")
       }
 
       const data = await response.json()
-
-      const formattedAttendance = data.records.map((record: any) => ({
+      const records: AttendanceRecord[] = data.records.map((record: ApiAttendance) => ({
         id: record.id,
         date: format(new Date(record.date), "yyyy-MM-dd"),
         checkIn: record.checkIn ? format(new Date(record.checkIn), "hh:mm a") : "--:--",
         checkOut: record.checkOut ? format(new Date(record.checkOut), "hh:mm a") : "--:--",
         status: record.status.charAt(0).toUpperCase() + record.status.slice(1),
         workHours: calculateWorkHours(record.checkIn, record.checkOut),
-      })) as AttendanceRecord[]
+      }))
 
-      setAttendanceData(formattedAttendance)
+      setAttendanceData(records)
       setSummary(data.summary)
       setTodayRecord(data.todayRecord)
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : "An error occurred"
       toast.error(`Failed to load attendance data: ${errorMessage}`)
+    } finally {
       setIsLoading(false)
     }
-  }
+  }, [apiPath, month])
+
+  useEffect(() => {
+    fetchAttendance()
+  }, [fetchAttendance])
 
   async function recordAttendance(method: "POST" | "PUT", fallbackError: string, successMessage: string) {
     try {
