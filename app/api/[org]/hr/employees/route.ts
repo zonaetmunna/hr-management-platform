@@ -4,6 +4,7 @@ import { ROLES } from "@/lib/roles"
 import { requireRole } from "@/lib/tenant"
 import { createMemberSchema } from "@/server/members/member-schema"
 import { createMember } from "@/server/members/member-service"
+import type { Prisma } from "@prisma/client"
 import { NextResponse } from "next/server"
 import * as z from "zod"
 
@@ -42,7 +43,7 @@ export async function GET(request: Request) {
     const { department, role, search, page = defaultPage, limit = defaultLimit } = validationResult.data
     
     // Build the where clause for filtering
-    const where: any = {} 
+    const where: Prisma.UserWhereInput = {}
     
     if (department) {
       where.departmentId = department

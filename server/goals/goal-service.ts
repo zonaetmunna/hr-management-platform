@@ -1,7 +1,17 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import { HttpError } from "@/lib/http-error"
 import type { Tenant } from "@/lib/tenant"
-import type { User } from "@prisma/client"
+import type { Prisma, User } from "@prisma/client"
+
+export type GoalInput = {
+  id?: string
+  userId?: string
+  title?: string
+  description?: string
+  category?: string
+  target?: string | null
+  progress?: number
+  status?: string
+}
 
 export type GoalFilter = {
   category: string | null
@@ -28,7 +38,7 @@ async function assertCanChangeGoal(tenant: Tenant, user: User, goalUserId: strin
 export async function listGoals(tenant: Tenant, user: User, filter: GoalFilter) {
   const { role } = tenant
   const { category, status, targetUserId } = filter
-  const whereCondition: any = {}
+  const whereCondition: Prisma.GoalWhereInput = {}
 
   if (targetUserId && (role === "OWNER" || role === "HR_ADMIN" || role === "MANAGER")) {
     if (role === "MANAGER" && !await isInTeam(tenant, user, targetUserId)) {
@@ -50,16 +60,19 @@ export async function listGoals(tenant: Tenant, user: User, filter: GoalFilter) 
   if (targetUserId && targetUserId !== user.id) return { goals }
 
   const totalGoals = goals.length
-  const completedGoals = goals.filter((goal: any) => goal.status === "Completed").length
-  const inProgressGoals = goals.filter((goal: any) => goal.status === "In Progress").length
+  const completedGoals = goals.filter((goal) => goal.status === "Completed").length
+  const inProgressGoals = goals.filter((goal) => goal.status === "In Progress").length
   const overallProgress = totalGoals > 0
-    ? Math.round(goals.reduce((acc: number, goal: any) => acc + goal.progress, 0) / totalGoals)
+    ? Math.round(goals.reduce((acc, goal) => acc + goal.progress, 0) / totalGoals)
     : 0
 
   return { goals, stats: { totalGoals, completedGoals, inProgressGoals, overallProgress } }
 }
 
-export async function createGoal(tenant: Tenant, user: User, data: any) {
+export async function createGoal(tenant: Tenant, user: User, data: GoalInput) {
+  if (!data.title || !data.description || !data.category) {
+    throw new HttpError(400, "Title, description and category are required")
+  }
   const { role } = tenant
   let targetUserId = user.id
 
@@ -84,7 +97,7 @@ export async function createGoal(tenant: Tenant, user: User, data: any) {
   })
 }
 
-export async function updateGoal(tenant: Tenant, user: User, data: any) {
+export async function updateGoal(tenant: Tenant, user: User, data: GoalInput & { id: string }) {
   const existingGoal = await tenant.db.goal.findUnique({ where: { id: data.id } })
   if (!existingGoal) throw new HttpError(404, "Goal not found")
 
@@ -93,12 +106,12 @@ export async function updateGoal(tenant: Tenant, user: User, data: any) {
   return tenant.db.goal.update({
     where: { id: data.id },
     data: {
-      title: data.title !== undefined ? data.title : existingGoal.title,
-      description: data.description !== undefined ? data.description : existingGoal.description,
-      category: data.category !== undefined ? data.category : existingGoal.category,
-      target: data.target !== undefined ? data.target : existingGoal.target,
-      progress: data.progress !== undefined ? data.progress : existingGoal.progress,
-      status: data.status !== undefined ? data.status : existingGoal.status,
+      title: data.title ?? existingGoal.title,
+      description: data.description ?? existingGoal.description,
+      category: data.category ?? existingGoal.category,
+      target: data.target ?? existingGoal.target,
+      progress: data.progress ?? existingGoal.progress,
+      status: data.status ?? existingGoal.status,
     },
   })
 }

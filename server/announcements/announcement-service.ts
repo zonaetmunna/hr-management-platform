@@ -1,7 +1,14 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import { HttpError } from "@/lib/http-error"
 import type { Tenant } from "@/lib/tenant"
-import type { User } from "@prisma/client"
+import type { Prisma, User } from "@prisma/client"
+
+export type AnnouncementInput = {
+  title?: string
+  content?: string
+  author?: string
+  category?: string
+  isImportant?: boolean
+}
 
 export type AnnouncementFilter = {
   category: string | null
@@ -9,7 +16,7 @@ export type AnnouncementFilter = {
 }
 
 export function listAnnouncements({ db }: Tenant, filter: AnnouncementFilter) {
-  const whereCondition: any = {}
+  const whereCondition: Prisma.AnnouncementWhereInput = {}
   if (filter.category) whereCondition.category = filter.category
   if (filter.isImportant) whereCondition.isImportant = true
 
@@ -20,7 +27,10 @@ export function listAnnouncements({ db }: Tenant, filter: AnnouncementFilter) {
   })
 }
 
-export function createAnnouncement({ db, organization }: Tenant, user: User, data: any) {
+export function createAnnouncement({ db, organization }: Tenant, user: User, data: AnnouncementInput) {
+  if (!data.title || !data.content || !data.category) {
+    throw new HttpError(400, "Title, content and category are required")
+  }
   return db.announcement.create({
     data: {
       organizationId: organization.id,

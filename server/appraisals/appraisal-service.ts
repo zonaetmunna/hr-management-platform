@@ -1,7 +1,13 @@
 import { getInitials } from "@/lib/format"
 import { HttpError } from "@/lib/http-error"
 import type { Tenant } from "@/lib/tenant"
-import { APPRAISAL_STATUSES, type AppraisalFilter, type AppraisalInput } from "@/server/appraisals/appraisal-schema"
+import {
+  APPRAISAL_STATUSES,
+  type AppraisalFilter,
+  type AppraisalInput,
+  type AppraisalUpdate,
+} from "@/server/appraisals/appraisal-schema"
+import type { Prisma } from "@prisma/client"
 
 const DEFAULT_PAGE = 1
 const DEFAULT_LIMIT = 20
@@ -20,7 +26,7 @@ const personWithDepartment = {
 export async function listAppraisals({ db }: Tenant, filter: AppraisalFilter) {
   const { userId, department, giverId, status, type, page = DEFAULT_PAGE, limit = DEFAULT_LIMIT } = filter
 
-  const where: any = {}
+  const where: Prisma.FeedbackWhereInput = {}
   // userId filters on the person being appraised.
   if (userId) where.receiverId = userId
   if (giverId) where.giverId = giverId
@@ -86,11 +92,11 @@ export async function createAppraisal({ db, organization }: Tenant, input: Appra
   })
 }
 
-export async function updateAppraisal({ db }: Tenant, body: any) {
+export async function updateAppraisal({ db }: Tenant, body: AppraisalUpdate) {
   const existingAppraisal = await db.feedback.findUnique({ where: { id: body.id } })
   if (!existingAppraisal) throw new HttpError(404, "Appraisal not found")
 
-  const updateData: any = {}
+  const updateData: Prisma.FeedbackUpdateInput = {}
   if (body.title !== undefined) updateData.title = body.title
   if (body.content !== undefined) updateData.content = body.content
   if (body.status !== undefined) {

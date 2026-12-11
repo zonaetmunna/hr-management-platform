@@ -180,8 +180,16 @@ export default function EmployeeGoalsPage() {
   )
 }
 
-// Helper component for displaying goals
-function GoalCard({ goal }: { goal: any }) {
+interface GoalItem {
+  title: string
+  description: string
+  category: string
+  target: string
+  progress: number
+  status: string
+}
+
+function GoalCard({ goal }: { goal: GoalItem }) {
   const getStatusColor = (status: string) => {
     switch (status) {
       case 'Completed':

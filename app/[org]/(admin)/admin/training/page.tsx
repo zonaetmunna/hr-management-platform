@@ -1,4 +1,3 @@
-/* eslint-disable react/no-unescaped-entities */
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Heading } from "@/components/ui/heading"
 
@@ -17,7 +16,7 @@ export default function AdminTrainingPage() {
       <Card>
         <CardHeader>
           <CardTitle>Training Dashboard</CardTitle>
-          <CardDescription>Manage your organization's training initiatives</CardDescription>
+          <CardDescription>Manage your organization&apos;s training initiatives</CardDescription>
         </CardHeader>
         <CardContent>
           <p>Training management dashboard content will be displayed here.</p>

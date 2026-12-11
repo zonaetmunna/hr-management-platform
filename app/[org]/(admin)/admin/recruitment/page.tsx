@@ -1,4 +1,3 @@
-/* eslint-disable react/no-unescaped-entities */
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Heading } from "@/components/ui/heading"
 
@@ -17,7 +16,7 @@ export default function AdminRecruitmentPage() {
       <Card>
         <CardHeader>
           <CardTitle>Recruitment Dashboard</CardTitle>
-          <CardDescription>Manage your organization's recruitment processes</CardDescription>
+          <CardDescription>Manage your organization&apos;s recruitment processes</CardDescription>
         </CardHeader>
         <CardContent>
           <p>Recruitment management dashboard content will be displayed here.</p>

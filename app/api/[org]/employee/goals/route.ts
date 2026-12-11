@@ -24,16 +24,7 @@ export async function POST(request: NextRequest) {
   try {
     const tenant = await getTenant()
     const user = await findCurrentUser(tenant)
-    const data = await request.json()
-
-    if (!data.title || !data.description || !data.category) {
-      return NextResponse.json(
-        { error: "Missing required fields: title, description, category" },
-        { status: 400 }
-      )
-    }
-
-    return NextResponse.json(await createGoal(tenant, user, data), { status: 201 })
+    return NextResponse.json(await createGoal(tenant, user, await request.json()), { status: 201 })
   } catch (error) {
     return errorResponse(error, "Error creating goal:")
   }

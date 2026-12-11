@@ -36,7 +36,14 @@ const WHERE_OPERATIONS = new Set([
   "upsert",
 ])
 
-type QueryArgs = Record<string, any>
+type Row = Record<string, unknown>
+
+interface QueryArgs {
+  where?: Row
+  data?: Row | Row[]
+  create?: Row
+  [key: string]: unknown
+}
 
 function scopeArgs(organizationId: string, model: string, operation: string, args: QueryArgs) {
   const scoped: QueryArgs = { ...args }
@@ -57,11 +64,11 @@ function scopeArgs(organizationId: string, model: string, operation: string, arg
     scoped.where = { ...args.where, organizationId }
   }
   if (operation === "create") {
-    scoped.data = { ...args.data, organizationId }
+    scoped.data = { ...(args.data as Row), organizationId }
   }
-  if (operation === "createMany") {
+  if (operation === "createMany" && args.data) {
     const rows = Array.isArray(args.data) ? args.data : [args.data]
-    scoped.data = rows.map((row: QueryArgs) => ({ ...row, organizationId }))
+    scoped.data = rows.map((row) => ({ ...row, organizationId }))
   }
   if (operation === "upsert") {
     scoped.create = { ...args.create, organizationId }

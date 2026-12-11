@@ -116,8 +116,16 @@ export default function EmployeeAnnouncementsPage() {
   )
 }
 
-// Helper component for displaying announcements
-function AnnouncementCard({ announcement }: { announcement: any }) {
+interface AnnouncementItem {
+  title: string
+  content: string
+  date: string
+  author: string
+  category: string
+  isImportant: boolean
+}
+
+function AnnouncementCard({ announcement }: { announcement: AnnouncementItem }) {
   const icon = announcement.isImportant ? Info : 
               announcement.category === "Events" ? Calendar : BellRing
   

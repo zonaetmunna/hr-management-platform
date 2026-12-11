@@ -35,16 +35,7 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    const data = await request.json()
-
-    if (!data.title || !data.content || !data.category) {
-      return NextResponse.json(
-        { error: "Missing required fields: title, content, category" },
-        { status: 400 }
-      )
-    }
-
-    return NextResponse.json(await createAnnouncement(tenant, user, data), { status: 201 })
+    return NextResponse.json(await createAnnouncement(tenant, user, await request.json()), { status: 201 })
   } catch (error) {
     return errorResponse(error, "Error creating announcement:")
   }

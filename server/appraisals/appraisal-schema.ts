@@ -31,5 +31,13 @@ export const appraisalSchema = z.object({
   ).optional(),
 })
 
+export type AppraisalUpdate = {
+  id: string
+  title?: string
+  content?: string
+  status?: string
+  dueDate?: string | null
+}
+
 export type AppraisalFilter = z.infer<typeof appraisalFilterSchema>
 export type AppraisalInput = z.infer<typeof appraisalSchema>
