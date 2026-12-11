@@ -26,7 +26,6 @@ interface CreateSalaryStructureData {
   departmentId: string
 }
 
-// Fetch all salary structures
 export function useSalaryStructures() {
   const apiPath = useOrgApi()
   return useQuery({
@@ -41,7 +40,6 @@ export function useSalaryStructures() {
   })
 }
 
-// Fetch a single salary structure by ID
 export function useSalaryStructure(id: string) {
   const apiPath = useOrgApi()
   return useQuery({
@@ -57,7 +55,6 @@ export function useSalaryStructure(id: string) {
   })
 }
 
-// Create a new salary structure
 export function useCreateSalaryStructure() {
   const apiPath = useOrgApi()
   const queryClient = useQueryClient()
@@ -90,7 +87,6 @@ export function useCreateSalaryStructure() {
   })
 }
 
-// Update a salary structure
 export function useUpdateSalaryStructure(id: string) {
   const apiPath = useOrgApi()
   const queryClient = useQueryClient()
@@ -124,7 +120,6 @@ export function useUpdateSalaryStructure(id: string) {
   })
 }
 
-// Delete a salary structure
 export function useDeleteSalaryStructure() {
   const apiPath = useOrgApi()
   const queryClient = useQueryClient()

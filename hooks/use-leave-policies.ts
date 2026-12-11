@@ -22,7 +22,6 @@ interface CreateLeavePolicyData {
   description?: string
 }
 
-// Fetch all leave policies
 export function useLeavePolicies() {
   const apiPath = useOrgApi()
   return useQuery({
@@ -37,7 +36,6 @@ export function useLeavePolicies() {
   })
 }
 
-// Fetch a single leave policy by ID
 export function useLeavePolicy(id: string) {
   const apiPath = useOrgApi()
   return useQuery({
@@ -53,7 +51,6 @@ export function useLeavePolicy(id: string) {
   })
 }
 
-// Create a new leave policy
 export function useCreateLeavePolicy() {
   const apiPath = useOrgApi()
   const queryClient = useQueryClient()
@@ -86,7 +83,6 @@ export function useCreateLeavePolicy() {
   })
 }
 
-// Update a leave policy
 export function useUpdateLeavePolicy(id: string) {
   const apiPath = useOrgApi()
   const queryClient = useQueryClient()
@@ -120,7 +116,6 @@ export function useUpdateLeavePolicy(id: string) {
   })
 }
 
-// Delete a leave policy
 export function useDeleteLeavePolicy() {
   const apiPath = useOrgApi()
   const queryClient = useQueryClient()

@@ -72,7 +72,6 @@ export default function EmployeeGoalsPage() {
   const completedGoals = goals.filter((g) => g.status === "Completed")
   const inProgressGoals = goals.filter((g) => g.status === "In Progress")
 
-  // Calculate overall progress
   const overallProgress = goals.length
     ? Math.round(goals.reduce((acc, goal) => acc + goal.progress, 0) / goals.length)
     : 0

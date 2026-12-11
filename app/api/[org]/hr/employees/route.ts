@@ -27,15 +27,12 @@ export async function GET(request: Request) {
   try {
     const { db, organization } = await requireRole("OWNER", "HR_ADMIN")
 
-    // Parse URL and query parameters
     const url = new URL(request.url)
     const searchParams = Object.fromEntries(url.searchParams.entries())
 
-    // Default values
     const defaultPage = 1
     const defaultLimit = 10
 
-    // Validate query parameters
     const validationResult = employeeFilterSchema.safeParse(searchParams)
 
     if (!validationResult.success) {
@@ -45,10 +42,8 @@ export async function GET(request: Request) {
       )
     }
 
-    // Extract parameters
     const { department, role, search, page = defaultPage, limit = defaultLimit } = validationResult.data
 
-    // Build the where clause for filtering
     const where: Prisma.UserWhereInput = {}
 
     if (department) {
@@ -67,14 +62,11 @@ export async function GET(request: Request) {
       ]
     }
 
-    // Get total count for pagination
     const totalEmployees = await db.user.count({ where })
 
-    // Calculate pagination values
     const skip = (page - 1) * limit
     const totalPages = Math.ceil(totalEmployees / limit)
 
-    // Fetch employees
     const employees = await db.user.findMany({
       where,
       select: {

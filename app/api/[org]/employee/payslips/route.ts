@@ -35,13 +35,11 @@ export async function GET(request: Request) {
       whereClause.year = year
     }
 
-    // Get payslips from the database
     const payslips = await db.payslip.findMany({
       where: whereClause,
       orderBy: [{ year: "desc" }, { month: "desc" }],
     })
 
-    // Calculate year summary (totals for the filtered year or current year)
     const summaryYear = yearParam ? parseInt(yearParam, 10) : new Date().getFullYear()
 
     const yearPayslips = payslips.filter((p: { year: number }) => p.year === summaryYear)
@@ -56,7 +54,6 @@ export async function GET(request: Request) {
       pensionPaid: 0,
     }
 
-    // Calculate totals
     if (yearPayslips.length > 0) {
       yearSummary.totalEarnings = yearPayslips.reduce(
         (sum: number, p: Payslip) => sum + p.basicSalary + p.allowances,
@@ -71,7 +68,6 @@ export async function GET(request: Request) {
       yearSummary.pensionPaid = yearSummary.totalDeductions * 0.3
     }
 
-    // Format payslips for better readability
     const formattedPayslips = payslips.map((p: Payslip) => {
       return {
         id: p.id,
@@ -91,7 +87,6 @@ export async function GET(request: Request) {
       }
     })
 
-    // Get available years for filtering
     const availableYears = [...new Set(payslips.map((p: Payslip) => p.year))].sort(
       (a, b) => (b as number) - (a as number),
     )

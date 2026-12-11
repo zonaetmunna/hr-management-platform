@@ -35,7 +35,6 @@ export function SalaryStructuresTable() {
     deleteSalaryStructure.mutate(id)
   }
 
-  // Format currency
   const formatCurrency = (amount: number) => {
     return new Intl.NumberFormat("en-US", {
       style: "currency",

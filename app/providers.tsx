@@ -10,7 +10,6 @@ interface ProvidersProps {
 }
 
 export function Providers({ children }: ProvidersProps) {
-  // Create a client for React Query that will persist between renders but not across multiple tabs/browser sessions
   const [queryClient] = useState(
     () =>
       new QueryClient({

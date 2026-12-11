@@ -9,7 +9,6 @@ export interface Department {
   employeeCount: number
 }
 
-// Fetch all departments
 export function useDepartments() {
   const apiPath = useOrgApi()
   return useQuery({

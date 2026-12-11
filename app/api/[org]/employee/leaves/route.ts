@@ -8,7 +8,6 @@ export async function GET() {
   try {
     const { db, userId } = await getTenant()
 
-    // Get all leave requests for the user
     const leaves = await db.leave.findMany({
       where: {
         userId,
@@ -18,7 +17,7 @@ export async function GET() {
       },
     })
 
-    // Get leave balances (in a real app, this would be calculated based on company policy)
+    // Fixed numbers until leave balances come from stored policies.
     const leaveBalances = {
       annual: {
         total: 30,
