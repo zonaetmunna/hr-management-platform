@@ -29,20 +29,23 @@ hooks/                   client hooks, incl. use-org-api for /api/<org> URLs
 lib/                     prisma client, tenant db extension, getTenant/requireRole, auth, roles
 server/                  services: leaves, invites, members, organizations, payroll
 prisma/                  schema, migrations (incl. the RLS migration), seed
+tests/                   unit tests and database tests (RLS, leave approvals, payroll CSV)
+docker/                  init script for the app role and databases
 middleware.ts            session + membership check, sets the org header
 ```
 
 ## Quick start
 
 ```bash
-pnpm install
-cp .env.example .env        # then fill in DATABASE_URL and NEXTAUTH_SECRET
-pnpm prisma:migrate:dev
-pnpm prisma:seed
-pnpm dev
+pnpm install --frozen-lockfile
+cp .env.example .env              # then set NEXTAUTH_SECRET
+pnpm db:up                        # Postgres in Docker on port 15450
+pnpm prisma:migrate:reset --force # migrate and seed the orgs "acme" and "globex"
+pnpm dev -p 15451
 ```
 
-Open http://localhost:3000 and sign in as `owner@acme.test` / `password123`.
+Open http://localhost:15451 and sign in as `owner@acme.test` or `owner@globex.test` / `password123`.
+`pnpm test` runs the RLS, leave approval and payroll CSV tests against the same Postgres.
 
 ## Docs
 

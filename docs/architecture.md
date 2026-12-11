@@ -35,12 +35,18 @@ server/onboarding/    onboarding-schema, onboarding-service, onboarding-mock
 server/goals/         goal-service
 server/support/       ticket-types, ticket-service
 server/announcements/ announcement-service
-server/users/         current-user (load the signed-in user inside a tenant)
+server/users/         current-user, profile-service (the employee's own profile)
+server/departments/   department-service
+server/leave-policies/, server/salary-structures/   fixed sample lists (no tables yet)
 components/shared/    StatCard, StatusBadge, TableToolbar, RowActionsMenu, TrendNote
 components/dashboard/<role>/<screen>.tsx       composes a screen from its <screen>/ folder
 components/dashboard/<role>/<screen>/          sections, dialogs, tables, mock-data.ts, types.ts
 hooks/                fetching and form state per screen (use-hr-dashboard, use-employee-leaves, ...)
 lib/                  prisma, db, tenant, auth, roles, session, http-error, api-error, csv, format
+prisma/               schema, migrations (incl. RLS), seed (orgs "acme" and "globex")
+docker/init-db.sql    creates the hr_app role and the dev and test databases
+tests/unit/           pure logic: leave state machine, CSV cells
+tests/db/             against real Postgres as hr_app: tenant isolation, leave approvals, payroll CSV
 ```
 
 ## Request flow
@@ -91,6 +97,11 @@ row in the same transaction as the status update.
   bug. Policies use `current_setting('app.org_id', true)`, which is NULL when unset, so a
   query without a tenant sees nothing instead of everything. `FORCE ROW LEVEL SECURITY` makes
   the policies apply to the table owner too, which is usually the role Prisma connects with.
+- **The app never connects as a superuser.** Superusers and roles with `BYPASSRLS` skip every
+  policy, `FORCE` or not. Locally the app and migrations use `hr_app` (created by
+  `docker/init-db.sql`), which owns the tables but has neither. The database tests check this
+  and then try to read and write another org's rows with raw SQL. In production, point
+  `DATABASE_URL` at a role like that too; the default `postgres` user would silently turn RLS off.
 - **`set_config(..., true)` inside a transaction.** `true` makes the setting local to the
   transaction, so it can't leak to the next request that reuses the pooled connection.
 - **Users are global, memberships are per org.** One login can belong to many companies with a
