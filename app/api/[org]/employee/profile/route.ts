@@ -1,99 +1,11 @@
 import { errorResponse } from "@/lib/api-error"
-import { getInitials } from "@/lib/format"
 import { getTenant } from "@/lib/tenant"
+import { getProfile, profileUpdateSchema, updateProfile } from "@/server/users/profile-service"
 import { NextResponse } from "next/server"
-import { z } from "zod"
 
 export async function GET() {
   try {
-    const { db, userId } = await getTenant()
-
-    // Get user profile with department
-    const user = await db.user.findUnique({
-      where: {
-        id: userId,
-      },
-      include: {
-        department: true,
-      },
-    })
-
-    if (!user) {
-      return new NextResponse("User not found", { status: 404 })
-    }
-
-    // Get additional information like education and experience (mock data for now)
-    // In a real app, these would be separate models related to the user
-    const education = [
-      {
-        id: 1,
-        degree: "Master of Computer Science",
-        institution: "Stanford University",
-        year: "2015-2019",
-      },
-      {
-        id: 2,
-        degree: "Bachelor of Engineering",
-        institution: "MIT",
-        year: "2011-2015",
-      },
-    ]
-
-    const experience = [
-      {
-        id: 1,
-        position: "Senior Developer",
-        company: "Current Company",
-        duration: "2020 - Present",
-      },
-      {
-        id: 2,
-        position: "Software Engineer",
-        company: "Previous Company",
-        duration: "2015 - 2020",
-      },
-    ]
-
-    const skills = ["JavaScript", "React", "Node.js", "TypeScript", "AWS", "Docker"]
-
-    // Get documents related to the user
-    const documents = await db.document.findMany({
-      where: {
-        userId,
-      },
-      orderBy: {
-        dateUploaded: "desc",
-      },
-    })
-
-    // Format the response
-    const profile = {
-      id: user.id,
-      name: user.name,
-      email: user.email,
-      avatar: user.avatar || "/placeholder.svg",
-      initials: user.name ? getInitials(user.name) : "NA",
-      position: user.position,
-      department: user.department?.name,
-      departmentId: user.departmentId,
-      phone: user.phone || null, // This field doesn't exist in the schema but we'll include it
-      address: user.address || null, // This field doesn't exist in the schema but we'll include it
-      joinDate: user.createdAt,
-      status: "Active",
-      education,
-      experience,
-      skills,
-      documents: documents.map(doc => ({
-        id: doc.id,
-        name: doc.name,
-        type: doc.category,
-        size: doc.size,
-        date: doc.dateUploaded,
-        url: doc.url,
-      })),
-    }
-
-    return NextResponse.json(profile)
+    return NextResponse.json(await getProfile(await getTenant()))
   } catch (error) {
     return errorResponse(error, "[EMPLOYEE_PROFILE_GET]")
   }
@@ -101,50 +13,13 @@ export async function GET() {
 
 export async function PUT(request: Request) {
   try {
-    const { db, userId } = await getTenant()
-
-    const body = await request.json()
-
-    // Validate the request body
-    const profileSchema = z.object({
-      name: z.string().optional(),
-      position: z.string().optional(),
-      phone: z.string().optional(),
-      address: z.string().optional(),
-      avatar: z.string().optional(),
-      bio: z.string().optional(),
-    })
-
-    const validationResult = profileSchema.safeParse(body)
-
-    if (!validationResult.success) {
-      return new NextResponse(JSON.stringify(validationResult.error), { status: 400 })
+    const tenant = await getTenant()
+    const parsed = profileUpdateSchema.safeParse(await request.json())
+    if (!parsed.success) {
+      return NextResponse.json({ error: "Invalid profile", details: parsed.error.errors }, { status: 400 })
     }
-
-    // Get only the fields we want to update
-    const updatedData = validationResult.data
-
-    // Update the user profile
-    const updatedUser = await db.user.update({
-      where: {
-        id: userId,
-      },
-      data: updatedData,
-    })
-
-    // Format the response (simplified for brevity)
-    const profile = {
-      id: updatedUser.id,
-      name: updatedUser.name,
-      email: updatedUser.email,
-      avatar: updatedUser.avatar || "/placeholder.svg",
-      initials: updatedUser.name ? getInitials(updatedUser.name) : "NA",
-      position: updatedUser.position,
-    }
-
-    return NextResponse.json(profile)
+    return NextResponse.json(await updateProfile(tenant, parsed.data))
   } catch (error) {
     return errorResponse(error, "[EMPLOYEE_PROFILE_PUT]")
   }
 }
- 

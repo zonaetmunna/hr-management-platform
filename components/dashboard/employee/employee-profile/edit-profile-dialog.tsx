@@ -15,17 +15,8 @@ import {
 } from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { Textarea } from "@/components/ui/textarea"
 
 import type { ProfileFormData } from "@/components/dashboard/employee/employee-profile/types"
-
-const FIELDS: { id: keyof ProfileFormData; label: string; multiline?: boolean }[] = [
-  { id: "name", label: "Name" },
-  { id: "email", label: "Email" },
-  { id: "phone", label: "Phone" },
-  { id: "address", label: "Address" },
-  { id: "bio", label: "Bio", multiline: true },
-]
 
 interface EditProfileDialogProps {
   open: boolean
@@ -47,25 +38,15 @@ export function EditProfileDialog({ open, onOpenChange, formData, onInputChange,
       <DialogContent className="sm:max-w-[625px]">
         <DialogHeader>
           <DialogTitle>Edit Profile</DialogTitle>
-          <DialogDescription>Update your personal information.</DialogDescription>
+          <DialogDescription>Update the name your team sees.</DialogDescription>
         </DialogHeader>
         <div className="grid gap-4 py-4">
-          {FIELDS.map(({ id, label, multiline }) => {
-            const Field = multiline ? Textarea : Input
-            return (
-              <div key={id} className="grid grid-cols-4 items-center gap-4">
-                <Label htmlFor={id} className="text-right">
-                  {label}
-                </Label>
-                <Field
-                  id={id}
-                  value={formData[id]}
-                  onChange={onInputChange}
-                  className="col-span-3"
-                />
-              </div>
-            )
-          })}
+          <div className="grid grid-cols-4 items-center gap-4">
+            <Label htmlFor="name" className="text-right">
+              Name
+            </Label>
+            <Input id="name" value={formData.name} onChange={onInputChange} className="col-span-3" />
+          </div>
         </div>
         <DialogFooter>
           <Button variant="outline" onClick={() => onOpenChange(false)}>

@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState, type ChangeEvent } from "react"
+import { useCallback, useEffect, useState, type ChangeEvent } from "react"
 import { toast } from "sonner"
 
 import type { ProfileData, ProfileFormData } from "@/components/dashboard/employee/employee-profile/types"
@@ -12,19 +12,9 @@ export function useEmployeeProfile() {
   const [profileData, setProfileData] = useState<ProfileData | null>(null)
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
-  const [formData, setFormData] = useState<ProfileFormData>({
-    name: "",
-    email: "",
-    phone: "",
-    address: "",
-    bio: "",
-  })
+  const [formData, setFormData] = useState<ProfileFormData>({ name: "" })
 
-  useEffect(() => {
-    fetchProfileData()
-  }, [])
-
-  async function fetchProfileData() {
+  const fetchProfileData = useCallback(async () => {
     try {
       setIsLoading(true)
       const response = await fetch(apiPath("/employee/profile"))
@@ -36,13 +26,7 @@ export function useEmployeeProfile() {
       const data = await response.json()
       setProfileData(data)
 
-      setFormData({
-        name: data.name || "",
-        email: data.email || "",
-        phone: data.phone || "",
-        address: data.address || "",
-        bio: data.bio || "",
-      })
+      setFormData({ name: data.name || "" })
 
       setIsLoading(false)
     } catch (error) {
@@ -50,7 +34,11 @@ export function useEmployeeProfile() {
       toast.error("Failed to load profile data")
       setIsLoading(false)
     }
-  }
+  }, [apiPath])
+
+  useEffect(() => {
+    fetchProfileData()
+  }, [fetchProfileData])
 
   async function handleProfileUpdate() {
     try {

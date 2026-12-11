@@ -1,7 +1,7 @@
 import { HttpError } from "@/lib/http-error"
 import type { Tenant } from "@/lib/tenant"
-import type { Ticket, TicketData, TicketWhereCondition } from "@/server/support/ticket-types"
-import type { User } from "@prisma/client"
+import type { TicketData } from "@/server/support/ticket-types"
+import type { Prisma, User } from "@prisma/client"
 
 export type TicketFilter = {
   status: string | null
@@ -43,7 +43,7 @@ export async function getTicket({ db, role }: Tenant, user: User, ticketId: stri
 // Staff see every ticket; people in a department see that department's tickets
 // plus their own; everyone else only sees tickets they created.
 export async function listTickets({ db, role }: Tenant, user: User, filter: TicketFilter) {
-  let whereCondition: TicketWhereCondition = {}
+  let whereCondition: Prisma.SupportTicketWhereInput = {}
   if (filter.status) whereCondition.status = filter.status
   if (filter.department) whereCondition.department = filter.department
 
@@ -72,8 +72,8 @@ export async function listTickets({ db, role }: Tenant, user: User, filter: Tick
     orderBy: { updatedAt: "desc" },
   })
 
-  const activeTickets = tickets.filter((ticket: Ticket) => ticket.status !== "Resolved").length
-  const resolvedTickets = tickets.filter((ticket: Ticket) => ticket.status === "Resolved").length
+  const activeTickets = tickets.filter((ticket) => ticket.status !== "Resolved").length
+  const resolvedTickets = tickets.filter((ticket) => ticket.status === "Resolved").length
 
   return {
     tickets,
@@ -123,7 +123,7 @@ export async function updateTicket({ db, organization, role }: Tenant, user: Use
   }
 
   // Status, priority and assignee are only changed by staff or the assignee.
-  const updateData: Partial<Ticket> = {}
+  const updateData: Prisma.SupportTicketUncheckedUpdateInput = {}
   if (isStaff(role) || existingTicket.assignedId === user.id) {
     if (data.status !== undefined) updateData.status = data.status
     if (data.priority !== undefined) updateData.priority = data.priority

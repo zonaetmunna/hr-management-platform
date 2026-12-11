@@ -32,8 +32,8 @@ export async function getEmployeeDashboard({ db, userId }: Tenant) {
       take: 3,
     }),
     db.goal.findMany({
-      where: { userId, status: "in-progress" },
-      orderBy: { deadline: "asc" },
+      where: { userId, status: "In Progress" },
+      orderBy: { createdAt: "desc" },
       take: 3,
     }),
     db.announcement.findMany({

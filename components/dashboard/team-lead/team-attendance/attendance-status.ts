@@ -17,7 +17,7 @@ export function getStatusStyle(status: string) {
   return STATUS_STYLES[status] ?? LATE_STYLE
 }
 
-export const STATUS_FILTER_OPTIONS = [
+export const STATUS_FILTER_OPTIONS: ({ value: string; label: string } & Partial<StatusStyle>)[] = [
   { value: "all", label: "All Status" },
   { value: "present", label: "Present", ...STATUS_STYLES.Present },
   { value: "absent", label: "Absent", ...STATUS_STYLES.Absent },
